@@ -15,7 +15,7 @@ const showcaseData = {
       offsetY: "-60px",
       zoom: 1.55,
       player: {
-        cover: "assets/images/lifeline-cutout.png",
+        cover: "assets/images/iconoApex.jpg",
         tracks: [
           {
             name: "Apex Main Theme",
@@ -23,6 +23,27 @@ const showcaseData = {
             src: "assets/audio/apex-theme.mp3",
             quote: "“La curita del equipo.”",
             note: "Echandome unas risas con mi support favorito."
+          },
+          {
+            name: "Season 3",
+            album: "NF - The Search",
+            src: "assets/audio/Season3NFTheSearch.mp3",
+            quote: "“La curita del equipo.”",
+            note: "Que voy a decir de este temazo, gracias a esta temporada conocí a NF, escuchandolas en bucle y que después te enseñé."
+          },
+          {
+            name: "Season 4",
+            album: "Bishop Briggs - Jekyll & Hide",
+            src: "assets/audio/Season4BishopBriggsJekyll&Hide.mp3",
+            quote: "“La curita del equipo.”",
+            note: "Tal vez no sea una canción conocida, pero creo que es un temazo, la conocí en unas de las mejores tempradas de apex, la salida de revenant fue increible."
+          },
+          {
+            name: "Post Malone",
+            album: "Post Malone - Something Real",
+            src: "assets/audio/PostMaloneSomethingReal.mp3",
+            quote: "“La curita del equipo.”",
+            note: "Gracias a este evento conocí a Post Malone, un artistazo."
           }
         ]
       }
@@ -42,7 +63,7 @@ const showcaseData = {
       offsetY: "0px",
       zoom: 1.45,
       player: {
-        cover: "assets/images/clove-cutout.png",
+        cover: "assets/images/iconoValorant.jpg",
         tracks: [
           {
             name: "Die For You",
@@ -69,7 +90,7 @@ const showcaseData = {
       offsetY: "0px",
       zoom: 1.3,
       player: {
-        cover: "assets/images/mercy-cutout.png",
+        cover: "assets/images/iconoOverwatch.jpg",
         tracks: [
           {
             name: "Kiriko Main Theme Song",
@@ -96,7 +117,7 @@ const showcaseData = {
       offsetY: "0px",
       zoom: 1.05,
       player: {
-        cover: "assets/images/caitlyn-cutout.png",
+        cover: "assets/images/iconoLOL.png",
         tracks: [
           {
             name: "True Damage GIANTS",
@@ -146,12 +167,33 @@ const showcaseData = {
         "assets/images/concierto-3.jpg"
       ],
       player: {
-        cover: "assets/images/theweeknd-estatua.jpg",
+        cover: "assets/images/iconoTheWeeknd.png",
         tracks: [
           {
             name: "São Paulo",
             album: "Hurry Up Tomorrow",
             src: "assets/audio/TheWeeknd-SãoPaulo.mp3",
+            quote: "“Una noche inolvidable, muchísimas gracias por haberlo preparado todo.”",
+            note: "Ha sido nuestro primer concierto juntos, lo único malo, el listón lo hemos dejado muy alto para los siguientes."
+          },
+          {
+            name: "After Hours",
+            album: "After Hours",
+            src: "assets/audio/TheWeekndAfterHours.mp3",
+            quote: "“Una noche inolvidable, muchísimas gracias por haberlo preparado todo.”",
+            note: "Ha sido nuestro primer concierto juntos, lo único malo, el listón lo hemos dejado muy alto para los siguientes."
+          },
+          {
+            name: "Timeless",
+            album: "the Weeknd · Playboi Carti",
+            src: "assets/audio/TheWeekndPlayboiCartiTimeless.mp3",
+            quote: "“Una noche inolvidable, muchísimas gracias por haberlo preparado todo.”",
+            note: "Ha sido nuestro primer concierto juntos, lo único malo, el listón lo hemos dejado muy alto para los siguientes."
+          },
+          {
+            name: "Starboy",
+            album: "The Weeknd · Daft Punk",
+            src: "assets/audio/TheWeekndStarboy.mp3",
             quote: "“Una noche inolvidable, muchísimas gracias por haberlo preparado todo.”",
             note: "Ha sido nuestro primer concierto juntos, lo único malo, el listón lo hemos dejado muy alto para los siguientes."
           }
@@ -174,7 +216,7 @@ const showcaseData = {
       offsetY: "-25px",
       zoom: 1.05,
       player: {
-        cover: "assets/images/nf-cover.jpg",
+        cover: "assets/images/iconoNF.jpg",
         tracks: [
           {
             name: "When I Grow Up",
@@ -215,16 +257,22 @@ const showcaseData = {
       offsetY: "-100px",
       zoom: 1.45,
       player: {
-        cover: "assets/images/lisa-cutout.png",
+        cover: "assets/images/iconoLisa.jpg",
         tracks: [
           {
             name: "SaWaDiKa",
             album: "LISA",
             src: "assets/audio/SaWaDiKa.mp3",
             quote: "“cariño quieres otro álbum?”",
-            note: "Ilusionada con cada canción."
+            note: "¿Qué?, ¿cómo que soy retrsado?, ¿que esa no es Lisa?, ¿sí no?, yo la busqué en Google y me salió esa."
           },
-          
+          {
+            name: "BORN AGAIN",
+            album: "LISA",
+            src: "assets/audio/BORNAGAIN.mp3",
+            quote: "“cariño quieres otro álbum?”",
+            note: "¿Qué?, ¿cómo que soy retrsado?, ¿que esa no es Lisa?, ¿sí no?, yo la busqué en Google y me salió esa."
+          }
         ]
       }
     },
@@ -233,9 +281,9 @@ const showcaseData = {
       watermark: "K/DA",
       subtitle: "POP/STARS · BANDA SONORA",
       title: "MORE & POP/STARS",
-      desc: "Un lolete?",
+      desc: "Bua que guapa está la música del lol no? luego el juego es una mierda.",
       giantName: "K/DA",
-      quote: "“You know who it is.”",
+      quote: "“Bua que guapa está la música del lol no? luego el juego es una mierda.”",
       tag: "BANDA SONORA",
       img: "assets/images/kda-cutout.png",
       posX: "50%",
@@ -243,21 +291,21 @@ const showcaseData = {
       offsetY: "50px",
       zoom: 0.75,
       player: {
-        cover: "assets/images/kda-cutout.png",
+        cover: "assets/images/iconoKDA.jpg",
         tracks: [
           {
             name: "POP/STARS",
             album: "K/DA",
             src: "assets/audio/kda-popstars.mp3",
             quote: "“LLevame contigo Elelynn”",
-            note: "Un lolete?"
+            note: "Bua que guapa está la música del lol no? luego el juego es una mierda."
           },
           {
             name: "MORE",
             album: "K/DA",
             src: "assets/audio/kda-more.mp3",
             quote: "“LLevame contigo Elelynn”",
-            note: "Un lolete?"
+            note: "Bua que guapa está la música del lol no? luego el juego es una mierda."
           }
         ]
       }
@@ -277,14 +325,28 @@ const showcaseData = {
       offsetY: "-80px",
       zoom: 1.5,
       player: {
-        cover: "assets/images/illojuan-orslok-cutout.png",
+        cover: "assets/images/iconoLosDiozes.jpg",
         tracks: [
+          {
+            name: "La Piolín",
+            album: "Los Diozes",
+            src: "assets/audio/LA PIOLÍN.mp3",
+            quote: "Steisy, está to' crazy",
+            note: "-Primo, ¿te acuerdas de la tetona de la feria que tenia novio? -Sí -Me ha dicho esta tarde de quedar, tráeme las llaves de la Piolín ya, corre que estoy cachondo perdido"
+          },
           {
             name: "Mardoza",
             album: "Los Diozes",
-            src: "assets/audio/diozes-mardoza.mp3",
+            src: "assets/audio/MARDOSA.mp3",
             quote: "Steisy, está to' crazy",
             note: "¿Qué pasa, guarrindonga? Que tienes más peligro que un mono con escopeta Pero vaya pedazo de te-Mambo"
+          },
+          {
+            name: "Tú kiere",
+            album: "Los Diozes",
+            src: "assets/audio/TUKIERE.mp3",
+            quote: "Steisy, está to' crazy",
+            note: "Si me abre su corazón, yo me siento un vagabundo en el Zara Home."
           }
         ]
       }
@@ -292,7 +354,7 @@ const showcaseData = {
     {
       label: "Dua Lipa",
       watermark: "DUA LIPA",
-      subtitle: "INCONFUNDIBLE · TEMAZOS",
+      subtitle: "Ella no pregunta por copyright · Pero está bien buena",
       title: "FUTURE NOSTALGIA",
       desc: "Importante para ti. Me alegra que te haga feliz.",
       giantName: "DUA LIPA",
@@ -301,7 +363,7 @@ const showcaseData = {
       img: "assets/images/dualipa-cutout.png",
       posX: "50%",
       posY: "0%",
-      offsetY: "-15px",
+      offsetY: "-45px",
       zoom: 1.0,
       player: {
         cover: "assets/images/dualipa-cutout.png",
@@ -309,9 +371,43 @@ const showcaseData = {
           {
             name: "Levitating",
             album: "Future Nostalgia",
-            src: "assets/audio/dualipa-levitating.mp3",
-            quote: "“Levitating en bucle.”",
-            note: "Importante para ti. Me alegra que te haga feliz."
+            src: "assets/audio/LevitatingFeaturingDaBaby.mp3",
+            quote: "“Qué su música no es copiada”",
+            note: "¿Cuantas veces me has mandado a la mierda por criticarla?"
+          }
+        ]
+      }
+    },
+    {
+      label: "Jennie",
+      watermark: "JENNIE",
+      subtitle: "CANCIONES · TEMAZO",
+      title: "FUTURE NOSTALGIA",
+      desc: "Importante para ti. Me alegra que te haga feliz.",
+      giantName: "JENNIE",
+      quote: "“Levitating en bucle.”",
+      tag: "BANDA SONORA",
+      img: "assets/images/JENNIE-cutout.png",
+      posX: "50%",
+      posY: "80%",
+      offsetY: "-15px",
+      zoom: 1,
+      player: {
+        cover: "assets/images/iconoJennie.jpg",
+        tracks: [
+          {
+            name: "Like Jennie",
+            album: "JENNIE",
+            src: "assets/audio/JENNIElikeJENNIE.mp3",
+            quote: "“No me conozco muchas más”",
+            note: "Cada canción nueva me la enseñas, y me alegra que te haga feliz."
+          },
+          {
+            name: "One Of The Girls",
+            album: "The Weeknd, JENNIE & Lily Rose Depp",
+            src: "assets/audio/JENNIEOneOfTheGirls.mp3",
+            quote: "“No me conozco muchas más”",
+            note: "Cada canción nueva me la enseñas, y me alegra que te haga feliz."
           }
         ]
       }
@@ -561,9 +657,26 @@ function renderShowcase(animate, reelContainer, stageEl, autoPlay = false) {
     if (imgEl) {
       imgEl.src = item.img;
       imgEl.alt = item.giantName;
-      imgEl.style.objectPosition = `${item.posX || "50%"} ${item.posY || "0%"}`;
-      imgEl.style.height = `${(item.zoom || 1.5) * 100}%`;
-      imgEl.style.marginTop = item.offsetY || "0px";
+
+      if (item.giantName === "JENNIE") {
+        imgEl.style.width = "auto";
+        imgEl.style.maxWidth = "100%";
+        imgEl.style.height = "100%";
+        imgEl.style.objectFit = "contain";
+        imgEl.style.objectPosition = `${item.posX || "50%"} ${item.posY || "80%"}`;
+        imgEl.style.marginTop = item.offsetY || "0px";
+        imgEl.style.transform = `scale(${item.zoom || 0.78})`;
+        imgEl.style.transformOrigin = "center bottom";
+      } else {
+        imgEl.style.width = "";
+        imgEl.style.maxWidth = "";
+        imgEl.style.objectFit = "";
+        imgEl.style.transform = "";
+        imgEl.style.transformOrigin = "";
+        imgEl.style.objectPosition = `${item.posX || "50%"} ${item.posY || "0%"}`;
+        imgEl.style.height = `${(item.zoom || 1.5) * 100}%`;
+        imgEl.style.marginTop = item.offsetY || "0px";
+      }
     }
 
     if (galleryEl) {
