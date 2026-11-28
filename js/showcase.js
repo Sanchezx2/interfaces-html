@@ -285,7 +285,7 @@ const showcaseData = {
             album: "LISA",
             src: "assets/audio/BORNAGAIN.mp3",
             quote: "“cariño quieres otro álbum?”",
-            note: "¿Qué?, ¿cómo que soy retrsado?, ¿que esa no es Lisa?, ¿sí no?, yo la busqué en Google y me salió esa."
+            note: "¿Qué?, ¿cómo que soy retrasado?, ¿que esa no es Lisa?, ¿sí no?, yo la busqué en Google y me salió esa."
           }
         ]
       }
@@ -420,6 +420,13 @@ const showcaseData = {
             name: "One Of The Girls",
             album: "The Weeknd, JENNIE & Lily Rose Depp",
             src: "assets/audio/JENNIEOneOfTheGirls.mp3",
+            quote: "“No me conozco muchas más”",
+            note: "Cada canción nueva me la enseñas, y me alegra que te haga feliz."
+          },
+          {
+            name: "Less than a Lover",
+            album: "JENNIE",
+            src: "assets/audio/Less than a Lover.mp3",
             quote: "“No me conozco muchas más”",
             note: "Cada canción nueva me la enseñas, y me alegra que te haga feliz."
           }
