@@ -325,12 +325,12 @@ const showcaseData = {
       }
     },
     {
-      label: "IlloJuan & Orslok",
+      label: "LOS DIOZES",
       watermark: "LOS DIOZES",
       subtitle: "TEMAZO · LOS DIOZES",
       title: "Mardoza",
       desc: "¿Qué pasa, guarrindonga? Que tienes más peligro que un mono con escopeta Pero vaya pedazo de te-Mambo",
-      giantName: "LOS DIOZES",
+      giantName: "IlloJuan & Spok",
       quote: "Steisy, está to' crazy",
       tag: "A mi parienta le ha comido el pussy amazing",
       img: "assets/images/illojuan-orslok-cutout.png",
