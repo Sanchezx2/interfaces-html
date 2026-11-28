@@ -129,11 +129,11 @@ const printedPhotosData = [
   },
   {
     src: "assets/images/pizza.jpeg",
-    note: "Una noche inovidable",
-    subnote: "Postconcierto :)",
+    note: "Me encanto hacer la pizza contigo.",
+    subnote: "Te amo.",
     rot: "4deg"
   },
-   {
+  {
     src: "assets/images/FotoJuntos.jpeg",
     note: "Tengo a la mujer más bonita del mundo.",
     subnote: "Te amo pequeña",
@@ -156,6 +156,14 @@ const printedPhotosData = [
 let activeGameAudio = null;
 let activeGamePlayBtn = null;
 let activeGameBarFill = null;
+let wishlistVolume = 0.8;
+
+export function setWishlistVolume(vol) {
+  wishlistVolume = Math.min(1, Math.max(0, Number(vol)));
+  if (activeGameAudio) {
+    activeGameAudio.volume = wishlistVolume;
+  }
+}
 
 function resetActiveGameUI() {
   if (activeGamePlayBtn) {
@@ -272,6 +280,7 @@ function renderGamesToTry() {
       }
 
       const audio = new Audio(track.src);
+      audio.volume = wishlistVolume;
       audio._ownerRow = row;
       activeGameAudio = audio;
       activeGamePlayBtn = playBtn;
@@ -314,6 +323,7 @@ function renderGamesToTry() {
         return;
       }
       if (activeGameAudio.paused) {
+        activeGameAudio.volume = wishlistVolume;
         activeGameAudio.play().then(() => {
           playBtn.textContent = "❚❚";
           playBtn.classList.add("is-playing");

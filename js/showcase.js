@@ -388,6 +388,13 @@ const showcaseData = {
             src: "assets/audio/LevitatingFeaturingDaBaby.mp3",
             quote: "“Qué su música no es copiada”",
             note: "¿Cuantas veces me has mandado a la mierda por criticarla?"
+          },
+          {
+            name: "Training Season",
+            album: "Dua Lipa",
+            src: "assets/audio/TrainingSeason.mp3",
+            quote: "“Qué su música no es copiada”",
+            note: "¿Cuantas veces me has mandado a la mierda por criticarla?"
           }
         ]
       }
@@ -445,6 +452,14 @@ let nfPlaying = false;
 let nfAudio = null;
 let nfManualPause = false;
 let nfAutoAdvanceOneByOne = true;
+let masterVolume = 0.8;
+
+export function setGlobalVolume(vol) {
+  masterVolume = Math.min(1, Math.max(0, Number(vol)));
+  if (nfAudio) {
+    nfAudio.volume = masterVolume;
+  }
+}
 
 function clearShowcaseTimer() {
   clearInterval(showcaseTimer);
@@ -518,6 +533,7 @@ function renderNfPlayer(item, reelContainer, stageEl, autoPlay = false) {
     nfAudio = new Audio();
     nfAudio.preload = "metadata";
   }
+  nfAudio.volume = masterVolume;
 
   if (activeTrack.src) {
     nfAudio.src = activeTrack.src;
@@ -575,6 +591,7 @@ function renderNfPlayer(item, reelContainer, stageEl, autoPlay = false) {
 
   const startPlayback = () => {
     if (!activeTrack.src) return;
+    nfAudio.volume = masterVolume;
     nfAudio.play().then(() => {
       nfManualPause = false;
       setPlayingUI(true);
@@ -686,7 +703,7 @@ function renderShowcase(animate, reelContainer, stageEl, autoPlay = false) {
         imgEl.style.objectFit = "contain";
         imgEl.style.objectPosition = `${item.posX || "50%"} ${item.posY || "80%"}`;
         imgEl.style.marginTop = item.offsetY || "0px";
-        imgEl.style.transform = `scale(${item.zoom || 0.78})`;
+        imgEl.style.transform = `scale(${item.zoom || 1})`;
         imgEl.style.transformOrigin = "center bottom";
       } else {
         imgEl.style.width = "";
