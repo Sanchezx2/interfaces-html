@@ -67,10 +67,24 @@ const showcaseData = {
         tracks: [
           {
             name: "Die For You",
-            album: "Valorant OST",
+            album: "Champions 2021",
             src: "assets/audio/Die_For_You.mp3",
+            quote: "“Casi me da un infarto viendote jugar.”",
+            note: "Pero tirate ulti que estamos en la última ronda"
+          },
+          {
+            name: "Fire Again",
+            album: "Champions 2022",
+            src: "assets/audio/FireAgainChampions2022.mp3",
             quote: "“Aún no he terminado.”",
-            note: "El corazón a mil viendote jugar."
+            note: "Pero tirate ulti que estamos en la última ronda"
+          },
+          {
+            name: "If The Sun Burns Out Tonight",
+            album: "Champions 2026",
+            src: "assets/audio/IfTheSunBurnsOutTonightChampions2026.mp3",
+            quote: "“Aún no he terminado.”",
+            note: "Pero tirate ulti que estamos en la última ronda"
           }
         ]
       }

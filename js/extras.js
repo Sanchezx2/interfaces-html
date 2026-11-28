@@ -3,14 +3,14 @@ const gamesToTryData = [
     badge: "MUNDO ABIERTO · FANTASÍA",
     title: "The Elder Scrolls V: Skyrim",
     desc: "Perdernos por montañas nevadas, auroras boreales y misiones secundarias que salen solas mientras suena su banda sonora.",
-    img: "assets/images/skyrim-game.jpg",
+    img: "assets/images/Skyrim.jpeg",
     player: {
-      cover: "assets/images/skyrim-cover.jpg",
+      cover: "assets/images/iconoSkyrim.jpg",
       tracks: [
         {
           name: "Dragonborn (Dovakin)",
           album: "Skyrim OST · Jeremy Soule",
-          src: "assets/audio/skyrim-dragonborn.mp3"
+          src: "assets/audio/SkyrimTheSongoftheDragonborn.mp3"
         },
         {
           name: "Secunda",
@@ -21,17 +21,81 @@ const gamesToTryData = [
     }
   },
   {
-    badge: "AVENTURA · HISTORIA",
-    title: "Segundo Juego por Probar",
-    desc: "Cambia este texto, la imagen y la canción por el siguiente juego que quieras enseñarle.",
-    img: "assets/images/juego-2.jpg",
+    badge: "MUNDO ABIERTO · FUTURISTA",
+    title: "Cyberpunk 2077",
+    desc: "Me encantaria recorrer Night City contigo, con su música de fondo y sus luces de neón. Una historia que nos atrapa.",
+    img: "assets/images/Cyberpunk2077.jpg",
     player: {
-      cover: "assets/images/juego-2-cover.jpg",
+      cover: "assets/images/iconoCyberpunk.jpg",
       tracks: [
         {
-          name: "Tema Principal",
-          album: "Banda Sonora Original",
-          src: "assets/audio/juego-2-theme.mp3"
+          name: "I Really Want to Stay At Your House",
+          album: "Cyberpunk: Edgerunners",
+          src: "assets/audio/CyberpunkEdgerunnerIReallyWanttoStayAtYourHouse.mp3"
+        }
+      ]
+    }
+  },
+  {
+    badge: "RST · FUTURISTA",
+    title: "Starcraft II",
+    desc: "Mejor RTS de la historia, me encantaría enseñrte a jugarlo :)",
+    img: "assets/images/StarcraftII.png",
+    player: {
+      cover: "assets/images/iconoStarcraftII.jpg",
+      tracks: [
+        {
+          name: "StarCraft - Terran Theme 1",
+          album: "Blizzard Entertainment · StarCraft II",
+          src: "assets/audio/StarCraft-TerranTheme1.mp3"
+        }
+      ]
+    }
+  },
+  {
+    badge: "SHOOTER · FUTURISTA",
+    title: "Titanfall 2",
+    desc: "Mejor RTS de la historia, me encantaría enseñrte a jugarlo :)",
+    img: "assets/images/Titanfall2.jpg",
+    player: {
+      cover: "assets/images/iconoTitanfall2.webp",
+      tracks: [
+        {
+          name: "Titanfall 2 - Soundtrack",
+          album: "Electronic Arts · Titanfall 2",
+          src: "assets/audio/Titanfall2Soundtrack.mp3"
+        }
+      ]
+    }
+  },
+  {
+    badge: "CIENCIA FICCIÓN · FUTURISTA",
+    title: "STAR WARS: BATTLEFRONT II",
+    desc: "Me encantó jugarlo conetigo y tengo ganas de jugar al 3º",
+    img: "assets/images/STARWARSBattlefrontII.jpeg",
+    player: {
+      cover: "assets/images/iconoSTARWARSBattlefrontII.png",
+      tracks: [
+        {
+          name: "STAR WARS: BATTLEFRONT II - Soundtrack",
+          album: "Electronic Arts · STAR WARS: BATTLEFRONT II",
+          src: "assets/audio/STARWARSREBELLIONANTHEM.mp3"
+        }
+      ]
+    }
+  },
+  {
+    badge: "CIENCIA FICCIÓN · POSTAPOCALÍPTICO",
+    title: "Fallout 4",
+    desc: "Otro juegazo de bethesda, me marcó también mucho de niño y creo que te gustaría.",
+    img: "assets/images/Fallout4.jpg",
+    player: {
+      cover: "assets/images/iconoFallout4.jpg",
+      tracks: [
+        {
+          name: "Fallout 4 - Soundtrack",
+          album: "Bethesda Softworks · Fallout 4",
+          src: "assets/audio/FalloutIDon'tWantToSetTheWorldOnFire.mp3"
         }
       ]
     }
@@ -41,21 +105,51 @@ const gamesToTryData = [
 const printedPhotosData = [
   {
     src: "assets/images/concierto-1.jpg",
-    note: "Noche de concierto · para siempre",
+    note: "Con mi niña en el palacio real",
     subnote: "Foto de móvil · Impresa",
     rot: "-2.5deg"
   },
   {
     src: "assets/images/concierto-2.jpg",
-    note: "Cantando cada tema juntos",
-    subnote: "Recuerdo pegado",
+    note: "Nuestro primer concierto juntos",
+    subnote: "Preconcierto",
     rot: "2deg"
   },
   {
     src: "assets/images/concierto-3.jpg",
-    note: "De las que no se olvidan",
-    subnote: "Nuestra banda sonora",
-    rot: "-1.5deg"
+    note: "Una noche inovidable",
+    subnote: "Postconcierto :)",
+    rot: "-3deg"
+  },
+  {
+    src: "assets/images/Españita.jpg",
+    note: "Vamoooo Españaaaaaa!!!!",
+    subnote: "ohhhh Ferraaan",
+    rot: "2deg"
+  },
+  {
+    src: "assets/images/pizza.jpeg",
+    note: "Una noche inovidable",
+    subnote: "Postconcierto :)",
+    rot: "4deg"
+  },
+   {
+    src: "assets/images/FotoJuntos.jpeg",
+    note: "Tengo a la mujer más bonita del mundo.",
+    subnote: "Te amo pequeña",
+    rot: "-2deg"
+  },
+  {
+    src: "assets/images/Cadiz.jpeg",
+    note: "2ª pizza junstos, ¿tenemos un problema con la comida?",
+    subnote: "Te amo gordita",
+    rot: "-2deg"
+  },
+  {
+    src: "assets/images/Feria.jpeg",
+    note: "Para que veas lo que hemos cambiado juntos",
+    subnote: "Te amo más cada día",
+    rot: "-2deg"
   }
 ];
 
