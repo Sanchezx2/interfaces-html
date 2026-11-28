@@ -15,7 +15,7 @@ const gamesToTryData = [
         {
           name: "Secunda",
           album: "Skyrim OST · Noche en Tamriel",
-          src: "assets/audio/skyrim-secunda.mp3"
+          src: "assets/audio/Secunda.mp3"
         }
       ]
     }
