@@ -53,6 +53,7 @@
 
     <!-- VISTA 02: VIAJE · AVENTURAS, VIDEOJUEGOS Y RECUERDOS -->
     <section class="view" id="view-viaje">
+      <div class="showcase-bg-photo" id="showcaseBgPhoto"></div>
       <div class="showcase-bg-watermark" id="showcaseWatermark">APEX</div>
 
       <!-- CARRETE SUPERIOR: CATEGORÍA + SLIDES -->
@@ -77,6 +78,7 @@
           <p class="body-text" id="showcaseDesc">
             Siempre cubriendo al equipo y levantando la partida cuando más se complica.
           </p>
+          <div class="nf-mp3-box" id="nfMp3Box" hidden></div>
         </div>
 
         <!-- Imagen central superpuesta al nombre gigante -->
@@ -85,7 +87,7 @@
           <div class="showcase-visual-fade"></div>
         </div>
 
-        <!-- Cita lateral derecha + galería exclusiva si el slide tiene fotos -->
+        <!-- Cita lateral derecha + galería de fotos impresas si el slide tiene fotos -->
         <div class="showcase-quote-box">
           <p class="showcase-quote" id="showcaseQuote">“Nunca te dejo atrás.”</p>
           <span class="showcase-tag" id="showcaseTag">CÁCERES ↔ VALENCIA</span>
@@ -98,11 +100,88 @@
       </div>
     </section>
 
-    <!-- VISTA 03: REGALO · REPRODUCTOR MP3 / C++ -->
+    <!-- VISTA 03: JUEGOS POR PROBAR, FOTOS IMPRESAS Y COSAS POR HACER -->
+    <section class="view view-scrollable" id="view-extras">
+      <div class="extras-bg"></div>
+      <div class="extras-content">
+
+        <!-- JUEGOS POR PROBAR INTERCALADOS CON MINI MP3 -->
+        <article class="extra-card">
+          <span class="eyebrow">03 · JUEGOS QUE QUIERO QUE PRUEBES</span>
+          <h2>AVENTURAS PENDIENTES</h2>
+          <p class="body-text extra-intro">
+            Juegos que me hace muchísima ilusión que pruebes o que juguemos juntos, cada uno con su banda sonora.
+          </p>
+
+          <div class="wishlist-games-list" id="wishlistGamesList"></div>
+        </article>
+
+        <!-- FOTOS IMPRESAS TIPO POLAROID -->
+        <article class="extra-card">
+          <span class="eyebrow">RECUERDOS DE MÓVIL</span>
+          <h2>FOTOS IMPRESAS</h2>
+          <p class="body-text extra-intro">
+            Fotos nuestras de móvil tratadas como impresiones reales: marco blanco grueso, cinta arriba y más presencia que en una esquina.
+          </p>
+
+          <div class="polaroid-grid" id="printedPhotosGrid"></div>
+        </article>
+
+        <!-- COSAS POR HACER / BUCKET LIST -->
+        <article class="extra-card">
+          <span class="eyebrow">COSAS PERSONALES</span>
+          <h2>MI LISTA DE COSAS POR HACER</h2>
+          <p class="body-text extra-intro">
+            Un espacio con scroll para ir marcando checks de la vida real y de lo que está por venir.
+          </p>
+
+          <ul class="bucket-list" id="personalBucketList">
+            <li class="bucket-row done">
+              <span class="bucket-box">✓</span>
+              <div class="bucket-text">
+                <strong>Encontrar a la mujer de mi vida</strong>
+                <span>Check marcado · Lo mejor de todo el recorrido.</span>
+              </div>
+            </li>
+            <li class="bucket-row done">
+              <span class="bucket-box">✓</span>
+              <div class="bucket-text">
+                <strong>Crear y publicar esta web en GitHub Pages</strong>
+                <span>Aprendiendo desde cero, probando y sin miedo a romper cosas.</span>
+              </div>
+            </li>
+            <li class="bucket-row">
+              <span class="bucket-box"></span>
+              <div class="bucket-text">
+                <strong>Hacer un viaje largo en coche sin prisas</strong>
+                <span>Paradas improvisadas, buena música y fotos de móvil.</span>
+              </div>
+            </li>
+            <li class="bucket-row">
+              <span class="bucket-box"></span>
+              <div class="bucket-text">
+                <strong>Terminar el reproductor MP3 en C++ con su instalador</strong>
+                <span>Con interfaz propia y listo para usar en el portátil.</span>
+              </div>
+            </li>
+            <li class="bucket-row">
+              <span class="bucket-box"></span>
+              <div class="bucket-text">
+                <strong>Volver a un concierto juntos y guardarlo aquí</strong>
+                <span>Más recuerdos impresos para la colección.</span>
+              </div>
+            </li>
+          </ul>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- VISTA 04: REGALO · REPRODUCTOR MP3 / C++ -->
     <section class="view" id="view-regalo">
       <div class="historia-bg"></div>
       <div class="historia-content">
-        <span class="eyebrow">03 · REGALO</span>
+        <span class="eyebrow">04 · REGALO</span>
         <h2>TU REPRODUCTOR MP3</h2>
 
         <div class="gift-panel">
@@ -134,12 +213,16 @@
       <span class="dock-num">02</span>
       <span class="dock-text">Viaje</span>
     </button>
-    <button class="dock-btn" data-target="view-regalo" type="button">
+    <button class="dock-btn" data-target="view-extras" type="button">
       <span class="dock-num">03</span>
+      <span class="dock-text">Juegos &amp; Más</span>
+    </button>
+    <button class="dock-btn" data-target="view-regalo" type="button">
+      <span class="dock-num">04</span>
       <span class="dock-text">Regalo</span>
     </button>
   </nav>
 
-  <script src="js/main.js"></script>
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>
