@@ -3,8 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
   <title>+ 5 años · y los que quedan...</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0d10'/%3E%3Cpath d='M32 50s-16-9.8-16-21.2C16 22.3 21.1 17 27.2 17c3.6 0 6.8 1.9 8.8 4.8C38 18.9 41.2 17 44.8 17 50.9 17 56 22.3 56 28.8 56 40.2 32 50 32 50z' transform='translate(-4 0)' fill='%23e59a6c'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/styles.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
 </head>
 <body>
 
@@ -16,7 +26,7 @@
       <input id="globalVolume" type="range" min="0" max="1" step="0.02" value="0.8" aria-label="Volumen general">
       <span id="globalVolumePct">80%</span>
     </div>
-    <div class="route-pill" id="routePill">Cáceres ↔ Valencia</div>
+    <button type="button" class="route-pill" id="routePill" title="Ver nuestra ruta">Cáceres ↔ Valencia</button>
   </header>
 
   <!-- CONTENEDOR DE VISTAS -->
@@ -39,7 +49,10 @@
             <div class="odometer-digits" id="odometerDigits">0000</div>
             <span class="odometer-unit-label">DÍAS</span>
           </div>
-          <p class="odometer-caption">Nuestra vida · EN RUTA</p>
+          <div class="odometer-footer">
+            <p class="odometer-caption">Nuestra vida · EN RUTA</p>
+            <button type="button" class="engine-trigger-btn" id="openEngineBtn" title="Inspeccionar motor bóxer 6 cilindros en 3D">Motor 911 · 3D</button>
+          </div>
         </div>
 
         <div class="telemetry-copy-unit">
@@ -126,7 +139,7 @@
           <span class="eyebrow">RECUERDOS DE MÓVIL</span>
           <h2>FOTOS IMPRESAS</h2>
           <p class="body-text extra-intro">
-            Fotos nuestras de móvil tratadas como impresiones reales: marco blanco grueso, cinta arriba y más presencia que en una esquina.
+            Fotos nuestras de móvil tratadas como impresiones reales: marco blanco grueso, cinta arriba y más presencia que en una esquina. Haz clic en cualquiera para ampliarla.
           </p>
 
           <div class="polaroid-grid" id="printedPhotosGrid"></div>
@@ -134,62 +147,28 @@
 
         <!-- COSAS POR HACER / BUCKET LIST -->
         <article class="extra-card">
-          <span class="eyebrow">COSAS PERSONALES</span>
-          <h2>MI LISTA DE COSAS POR HACER</h2>
-          <p class="body-text extra-intro">
-            Para que no se me olvide, tengo aquí mi lista.
-          </p>
-          <ul class="bucket-list" id="personalBucketList">
-            <li class="bucket-row done">
-              <span class="bucket-box">✓</span>
-              <div class="bucket-text">
-                <strong>Nacer</strong>
-                <span>Check marcado · Creo que es algo importante.</span>
-              </div>
-            </li>
-            <li class="bucket-row done">
-              <span class="bucket-box">✓</span>
-              <div class="bucket-text">
-                <strong>Encontrar a la mujer de mi vida</strong>
-                <span>Check marcado · Lo mejor de todo el recorrido.</span>
-              </div>
-            </li>
-            <li class="bucket-row done">
-              <span class="bucket-box">✓</span>
-              <div class="bucket-text">
-                <strong>Enseñar a mi novia todo lo que se de videojuegos.</strong>
-                <span>Muchísimas gracias por aguantarme, me hace mucha ilusión enseñarte cosas.</span>
-              </div>
-            </li>
-            <li class="bucket-row">
-              <span class="bucket-box"></span>
-              <div class="bucket-text">
-                <strong>Casarme y tener una casa con la mujer de mi vida</strong>
-                <span>Lo necesito ya.</span>
-              </div>
-            </li>
-            <li class="bucket-row">
-              <span class="bucket-box"></span>
-              <div class="bucket-text">
-                <strong>Inseminarla</strong>
-                <span>No voy a dar explicaciones al respecto.</span>
-              </div>
-            </li>
-            <li class="bucket-row">
-              <span class="bucket-box"></span>
-              <div class="bucket-text">
-                <strong>Comprar un deportivo</strong>
-                <span>Ojalá llegue ese día.</span>
-              </div>
-            </li>
-            <li class="bucket-row">
-              <span class="bucket-box"></span>
-              <div class="bucket-text">
-                <strong>Morir antes que ella</strong>
-                <span>No sé qué haría sin ti, te amo preciosa.</span>
-              </div>
-            </li>
-          </ul>
+          <div class="bucket-header">
+            <div>
+              <span class="eyebrow">COSAS PERSONALES</span>
+              <h2>MI LISTA DE COSAS POR HACER</h2>
+              <p class="body-text extra-intro">
+                Para que no se me olvide, tengo aquí mi lista. Puedes marcar objetivos o añadir planes nuevos.
+              </p>
+            </div>
+            <div class="bucket-toolbar">
+              <span class="bucket-counter" id="bucketCounter">0 / 0 completados</span>
+              <button type="button" class="bucket-action-btn" id="toggleAddBucketBtn">+ Añadir plan</button>
+              <button type="button" class="bucket-action-btn is-subtle" id="resetBucketBtn" title="Restaurar lista original">Restaurar</button>
+            </div>
+          </div>
+
+          <form class="bucket-add-form" id="bucketAddForm" hidden>
+            <input type="text" id="bucketTitleInput" placeholder="Nuevo plan juntos..." maxlength="120" required>
+            <input type="text" id="bucketNoteInput" placeholder="Pequeña nota (opcional)" maxlength="180">
+            <button type="submit" class="bucket-submit-btn">Guardar</button>
+          </form>
+
+          <ul class="bucket-list" id="personalBucketList"></ul>
         </article>
 
       </div>
@@ -240,6 +219,64 @@
       <span class="dock-text">Regalo</span>
     </button>
   </nav>
+
+  <!-- MODAL MOTOR BÓXER 3D (EASTER EGG) -->
+  <div class="app-modal-backdrop" id="engineModal" role="dialog" aria-modal="true" aria-labelledby="engineModalTitle" hidden>
+    <div class="app-modal-card engine-modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow">TELEMETRÍA 911 · THREE.JS</span>
+          <h3 id="engineModalTitle">Motor Bóxer 6 Cilindros</h3>
+        </div>
+        <button type="button" class="modal-close-btn" id="closeEngineModal" aria-label="Cerrar visor 3D">✕</button>
+      </div>
+      <div class="motor-canvas-wrap" id="motor-canvas"></div>
+      <div class="engine-controls">
+        <label for="rpmSlider">Acelerador</label>
+        <input type="range" id="rpmSlider" min="800" max="9000" step="100" value="2500">
+        <span class="rpm-readout" id="rpmReadout">2500 RPM</span>
+      </div>
+      <p class="modal-hint">Arrastra para rotar el bloque y usa la rueda para hacer zoom.</p>
+    </div>
+  </div>
+
+  <!-- MODAL MAPA RUTA CÁCERES <-> VALENCIA -->
+  <div class="app-modal-backdrop" id="routeModal" role="dialog" aria-modal="true" aria-labelledby="routeModalTitle" hidden>
+    <div class="app-modal-card route-modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow">NUESTRA RUTA</span>
+          <h3 id="routeModalTitle">Cáceres ↔ Valencia</h3>
+        </div>
+        <div class="route-head-right">
+          <span class="route-days-badge" id="routeDaysBadge">En ruta</span>
+          <button type="button" class="modal-close-btn" id="closeRouteModal" aria-label="Cerrar mapa">✕</button>
+        </div>
+      </div>
+      <div class="route-modal-body">
+        <div class="route-svg-host" id="routeSvgHost"></div>
+        <div class="route-spot-detail" id="routeSpotDetail"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL LIGHTBOX POLAROID -->
+  <div class="app-modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Visor de foto" hidden>
+    <div class="lightbox-card">
+      <button type="button" class="modal-close-btn lightbox-close" id="closeLightboxModal" aria-label="Cerrar foto">✕</button>
+      <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrevBtn" aria-label="Foto anterior">‹</button>
+      <figure class="lightbox-polaroid">
+        <img id="lightboxImg" src="" alt="">
+        <figcaption class="polaroid-note" id="lightboxNote"></figcaption>
+        <div class="polaroid-subnote" id="lightboxSubnote"></div>
+        <div class="lightbox-counter" id="lightboxCounter"></div>
+      </figure>
+      <button type="button" class="lightbox-nav lightbox-next" id="lightboxNextBtn" aria-label="Foto siguiente">›</button>
+    </div>
+  </div>
+
+  <!-- TOAST DISCRETO -->
+  <div class="app-toast" id="appToast" role="status" aria-live="polite" hidden></div>
 
   <script type="module" src="js/main.js"></script>
 </body>

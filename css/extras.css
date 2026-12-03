@@ -1,0 +1,389 @@
+/* --- VISTA 03: JUEGOS POR PROBAR, FOTOS Y LISTA (SCROLL VERTICAL) --- */
+.extras-bg {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 50% 15%, #19202b, #0b0d10 75%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.extras-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.extra-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 22px;
+  padding: 32px;
+  backdrop-filter: blur(14px);
+}
+
+.extra-card h2 {
+  font-size: clamp(28px, 3.2vw, 38px);
+  margin-bottom: 10px;
+}
+
+.extra-intro {
+  max-width: 680px;
+  margin-bottom: 24px;
+}
+
+/* Juegos por probar intercalados */
+.wishlist-games-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.wishlist-game-row {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  align-items: center;
+  gap: 28px;
+  padding: 22px;
+  border-radius: 18px;
+  background: rgba(11, 13, 16, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.wishlist-game-row.is-reversed .wishlist-game-media {
+  order: 2;
+}
+
+.wishlist-game-row.is-reversed .wishlist-game-player-col {
+  order: 1;
+}
+
+.wishlist-game-media {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.wishlist-game-img {
+  width: 180px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 1px solid var(--glass-border);
+  flex-shrink: 0;
+}
+
+.wishlist-game-heading h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.wishlist-game-heading .body-text {
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.wishlist-game-player-col .game-inline-player {
+  margin-top: 0;
+  max-width: 100%;
+}
+
+/* Polaroids grandes */
+.polaroid-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 28px;
+}
+
+.polaroid-item {
+  position: relative;
+  background: #f5f2ea;
+  color: #17191e;
+  padding: 14px 14px 42px;
+  border-radius: 4px;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55);
+  transform: rotate(var(--rot, -2deg));
+  cursor: pointer;
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.polaroid-item::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1.5deg);
+  width: 76px;
+  height: 20px;
+  background: rgba(246, 227, 155, 0.78);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+}
+
+.polaroid-item:hover,
+.polaroid-item:focus-visible {
+  transform: rotate(0deg) translateY(-6px);
+  box-shadow: 0 24px 44px rgba(0, 0, 0, 0.7);
+  outline: 2px solid var(--accent-cyan);
+}
+
+.polaroid-item img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 2px;
+  display: block;
+}
+
+.polaroid-note {
+  margin-top: 12px;
+  font-family: 'Caveat', cursive;
+  font-size: 24px;
+  line-height: 1.1;
+  color: #1f232b;
+}
+
+.polaroid-subnote {
+  margin-top: 4px;
+  font-size: 11px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #5c6270;
+}
+
+/* Lista personal interactiva */
+.bucket-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.bucket-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.bucket-counter {
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--accent-warm);
+  background: rgba(229, 154, 108, 0.12);
+  border: 1px solid rgba(229, 154, 108, 0.3);
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+
+.bucket-action-btn {
+  appearance: none;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(103, 195, 216, 0.4);
+  background: rgba(103, 195, 216, 0.14);
+  color: var(--accent-cyan);
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.bucket-action-btn:hover {
+  background: var(--accent-cyan);
+  color: #0b0d10;
+}
+
+.bucket-action-btn.is-subtle {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-muted);
+}
+
+.bucket-action-btn.is-subtle:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--text-main);
+}
+
+.bucket-add-form {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+  padding: 16px;
+  border-radius: 14px;
+  background: rgba(11, 13, 16, 0.62);
+  border: 1px solid rgba(103, 195, 216, 0.25);
+}
+
+.bucket-add-form[hidden] {
+  display: none;
+}
+
+.bucket-add-form input {
+  flex: 1 1 220px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(18, 22, 28, 0.9);
+  color: var(--text-main);
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+}
+
+.bucket-add-form input:focus {
+  outline: none;
+  border-color: var(--accent-cyan);
+}
+
+.bucket-submit-btn {
+  padding: 10px 20px;
+  border-radius: 10px;
+  border: none;
+  background: var(--accent-cyan);
+  color: #0b0d10;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bucket-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bucket-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  border-radius: 14px;
+  background: rgba(11, 13, 16, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+}
+
+.bucket-row:hover {
+  border-color: rgba(103, 195, 216, 0.35);
+  background: rgba(16, 20, 26, 0.78);
+}
+
+.bucket-box {
+  flex: 0 0 26px;
+  height: 26px;
+  border-radius: 7px;
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.bucket-row.done .bucket-box {
+  background: var(--accent-cyan);
+  border-color: var(--accent-cyan);
+  color: #0b0d10;
+}
+
+.bucket-row.done strong {
+  text-decoration: line-through;
+  color: var(--text-main);
+}
+
+.bucket-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.bucket-text strong {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.bucket-text span {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* --- VISTA 04: REGALO --- */
+.historia-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 25%, #1a1f29, #0b0d10 75%);
+  z-index: 0;
+}
+
+.historia-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1120px;
+}
+
+.historia-content h2 {
+  font-size: 44px;
+  margin-bottom: 28px;
+}
+
+.gift-panel {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 22px;
+  padding: 36px;
+  backdrop-filter: blur(14px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.gift-info {
+  max-width: 640px;
+}
+
+.memory-tag {
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--accent-warm);
+  margin-bottom: 12px;
+}
+
+.gift-info h3 {
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+.player-btn {
+  display: inline-block;
+  padding: 13px 24px;
+  border-radius: 999px;
+  background: rgba(103, 195, 216, 0.15);
+  border: 1px solid rgba(103, 195, 216, 0.45);
+  color: var(--accent-cyan);
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 1.2px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.player-btn:hover {
+  background: var(--accent-cyan);
+  color: #0b0d10;
+}

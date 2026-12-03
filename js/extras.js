@@ -1,190 +1,92 @@
-const gamesToTryData = [
-  {
-    badge: "MUNDO ABIERTO · FANTASÍA",
-    title: "The Elder Scrolls V: Skyrim",
-    desc: "Perdernos por montañas nevadas, auroras boreales y misiones secundarias que salen solas mientras suena su banda sonora.",
-    img: "assets/images/Skyrim.jpeg",
-    player: {
-      cover: "assets/images/iconoSkyrim.jpg",
-      tracks: [
-        {
-          name: "Dragonborn (Dovakin)",
-          album: "Skyrim OST · Jeremy Soule",
-          src: "assets/audio/SkyrimTheSongoftheDragonborn.mp3"
-        },
-        {
-          name: "Secunda",
-          album: "Skyrim OST · Noche en Tamriel",
-          src: "assets/audio/Secunda.mp3"
-        }
-      ]
-    }
-  },
-  {
-    badge: "MUNDO ABIERTO · FUTURISTA",
-    title: "Cyberpunk 2077",
-    desc: "Me encantaria recorrer Night City contigo, con su música de fondo y sus luces de neón. Una historia que nos atrapa.",
-    img: "assets/images/Cyberpunk2077.jpg",
-    player: {
-      cover: "assets/images/iconoCyberpunk.jpg",
-      tracks: [
-        {
-          name: "I Really Want to Stay At Your House",
-          album: "Cyberpunk: Edgerunners",
-          src: "assets/audio/CyberpunkEdgerunnerIReallyWanttoStayAtYourHouse.mp3"
-        }
-      ]
-    }
-  },
-  {
-    badge: "RST · FUTURISTA",
-    title: "Starcraft II",
-    desc: "Mejor RTS de la historia, me encantaría enseñrte a jugarlo :)",
-    img: "assets/images/StarcraftII.png",
-    player: {
-      cover: "assets/images/iconoStarcraftII.jpg",
-      tracks: [
-        {
-          name: "StarCraft - Terran Theme 1",
-          album: "Blizzard Entertainment · StarCraft II",
-          src: "assets/audio/StarCraft-TerranTheme1.mp3"
-        }
-      ]
-    }
-  },
-  {
-    badge: "SHOOTER · FUTURISTA",
-    title: "Titanfall 2",
-    desc: "Mejor RTS de la historia, me encantaría enseñrte a jugarlo :)",
-    img: "assets/images/Titanfall2.jpg",
-    player: {
-      cover: "assets/images/iconoTitanfall2.webp",
-      tracks: [
-        {
-          name: "Titanfall 2 - Soundtrack",
-          album: "Electronic Arts · Titanfall 2",
-          src: "assets/audio/Titanfall2Soundtrack.mp3"
-        }
-      ]
-    }
-  },
-  {
-    badge: "CIENCIA FICCIÓN · FUTURISTA",
-    title: "STAR WARS: BATTLEFRONT II",
-    desc: "Me encantó jugarlo conetigo y tengo ganas de jugar al 3º",
-    img: "assets/images/STARWARSBattlefrontII.jpeg",
-    player: {
-      cover: "assets/images/iconoSTARWARSBattlefrontII.png",
-      tracks: [
-        {
-          name: "STAR WARS: BATTLEFRONT II - Soundtrack",
-          album: "Electronic Arts · STAR WARS: BATTLEFRONT II",
-          src: "assets/audio/STARWARSREBELLIONANTHEM.mp3"
-        }
-      ]
-    }
-  },
-  {
-    badge: "CIENCIA FICCIÓN · POSTAPOCALÍPTICO",
-    title: "Fallout 4",
-    desc: "Otro juegazo de bethesda, me marcó también mucho de niño y creo que te gustaría.",
-    img: "assets/images/Fallout4.jpg",
-    player: {
-      cover: "assets/images/iconoFallout4.jpg",
-      tracks: [
-        {
-          name: "Fallout 4 - Soundtrack",
-          album: "Bethesda Softworks · Fallout 4",
-          src: "assets/audio/FalloutIDon'tWantToSetTheWorldOnFire.mp3"
-        }
-      ]
-    }
-  }
-];
+import { gamesToTryData, printedPhotosData, defaultBucketList } from "./data/extrasData.js";
+import {
+  playTrack,
+  togglePlayPause,
+  getCurrentAudioOwner,
+  bindProgressBarSeek,
+  formatTime
+} from "./audioPlayer.js";
 
-const printedPhotosData = [
-  {
-    src: "assets/images/concierto-1.jpg",
-    note: "Con mi niña en el palacio real",
-    subnote: "Foto de móvil · Impresa",
-    rot: "-2.5deg"
-  },
-  {
-    src: "assets/images/concierto-2.jpg",
-    note: "Nuestro primer concierto juntos",
-    subnote: "Preconcierto",
-    rot: "2deg"
-  },
-  {
-    src: "assets/images/concierto-3.jpg",
-    note: "Una noche inovidable",
-    subnote: "Postconcierto :)",
-    rot: "-3deg"
-  },
-  {
-    src: "assets/images/Españita.jpg",
-    note: "Vamoooo Españaaaaaa!!!!",
-    subnote: "ohhhh Ferraaan",
-    rot: "2deg"
-  },
-  {
-    src: "assets/images/pizza.jpeg",
-    note: "Me encanto hacer la pizza contigo.",
-    subnote: "Te amo.",
-    rot: "4deg"
-  },
-  {
-    src: "assets/images/FotoJuntos.jpeg",
-    note: "Tengo a la mujer más bonita del mundo.",
-    subnote: "Te amo pequeña",
-    rot: "-2deg"
-  },
-  {
-    src: "assets/images/Cadiz.jpeg",
-    note: "2ª pizza junstos, ¿tenemos un problema con la comida?",
-    subnote: "Te amo gordita",
-    rot: "-2deg"
-  },
-  {
-    src: "assets/images/Feria.jpeg",
-    note: "Para que veas lo que hemos cambiado juntos",
-    subnote: "Te amo más cada día",
-    rot: "-2deg"
-  }
-];
+const BUCKET_STORAGE_KEY = "lucia_bucket_v1";
 
-let activeGameAudio = null;
-let activeGamePlayBtn = null;
-let activeGameBarFill = null;
-let wishlistVolume = 0.8;
+// --- LIGHTBOX COMPARTIDO ---
+let lightboxPhotos = [];
+let lightboxIndex = 0;
 
-export function setWishlistVolume(vol) {
-  wishlistVolume = Math.min(1, Math.max(0, Number(vol)));
-  if (activeGameAudio) {
-    activeGameAudio.volume = wishlistVolume;
+function renderLightboxFrame() {
+  const modal = document.getElementById("lightboxModal");
+  if (!modal || !lightboxPhotos.length) return;
+
+  const photo = lightboxPhotos[lightboxIndex];
+  const imgEl = document.getElementById("lightboxImg");
+  const noteEl = document.getElementById("lightboxNote");
+  const subEl = document.getElementById("lightboxSubnote");
+  const countEl = document.getElementById("lightboxCounter");
+
+  if (imgEl) {
+    imgEl.src = photo.src;
+    imgEl.alt = photo.note || "Recuerdo";
   }
+  if (noteEl) noteEl.textContent = photo.note || "";
+  if (subEl) subEl.textContent = photo.subnote || "";
+  if (countEl) countEl.textContent = `${lightboxIndex + 1} / ${lightboxPhotos.length}`;
 }
 
-function resetActiveGameUI() {
-  if (activeGamePlayBtn) {
-    activeGamePlayBtn.textContent = "▶";
-    activeGamePlayBtn.classList.remove("is-playing");
-  }
-  if (activeGameBarFill) {
-    activeGameBarFill.style.width = "0%";
-  }
+export function openLightbox(photosArray, startIndex = 0) {
+  const modal = document.getElementById("lightboxModal");
+  if (!modal || !Array.isArray(photosArray) || !photosArray.length) return;
+
+  lightboxPhotos = photosArray;
+  lightboxIndex = Math.max(0, Math.min(startIndex, photosArray.length - 1));
+  renderLightboxFrame();
+  modal.hidden = false;
 }
 
-export function stopWishlistAudio() {
-  if (activeGameAudio) {
-    activeGameAudio.pause();
-    activeGameAudio.currentTime = 0;
-  }
-  resetActiveGameUI();
-  activeGamePlayBtn = null;
-  activeGameBarFill = null;
+export function closeLightbox() {
+  const modal = document.getElementById("lightboxModal");
+  if (modal) modal.hidden = true;
 }
 
+export function isLightboxOpen() {
+  const modal = document.getElementById("lightboxModal");
+  return Boolean(modal && !modal.hidden);
+}
+
+function stepLightbox(delta) {
+  if (!lightboxPhotos.length) return;
+  lightboxIndex = (lightboxIndex + delta + lightboxPhotos.length) % lightboxPhotos.length;
+  renderLightboxFrame();
+}
+
+function initLightboxControls() {
+  const modal = document.getElementById("lightboxModal");
+  const closeBtn = document.getElementById("closeLightboxModal");
+  const prevBtn = document.getElementById("lightboxPrevBtn");
+  const nextBtn = document.getElementById("lightboxNextBtn");
+
+  if (!modal) return;
+
+  closeBtn?.addEventListener("click", closeLightbox);
+  prevBtn?.addEventListener("click", () => stepLightbox(-1));
+  nextBtn?.addEventListener("click", () => stepLightbox(1));
+
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) closeLightbox();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (!isLightboxOpen()) return;
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      stepLightbox(-1);
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      stepLightbox(1);
+    }
+  });
+}
+
+// --- JUEGOS PENDIENTES CON REPRODUCTOR UNIFICADO ---
 function renderGamesToTry() {
   const container = document.getElementById("wishlistGamesList");
   if (!container) return;
@@ -224,10 +126,14 @@ function renderGamesToTry() {
                   <div class="nf-mp3-track" data-role="track-title">${firstTrack.name}</div>
                   <div class="nf-mp3-album" data-role="track-album">${firstTrack.album}</div>
                 </div>
+                <canvas class="mp3-visualizer" data-role="visualizer" width="90" height="24" aria-hidden="true"></canvas>
                 <button type="button" class="nf-mp3-play" data-role="play-btn" aria-label="Reproducir o pausar">▶</button>
               </div>
-              <div class="nf-mp3-bar">
-                <div class="nf-mp3-bar-fill" data-role="bar-fill" style="width: 0%"></div>
+              <div class="nf-mp3-progress-row">
+                <div class="nf-mp3-bar" data-role="progress-bar" title="Haz clic para saltar a otro segundo">
+                  <div class="nf-mp3-bar-fill" data-role="bar-fill" style="width: 0%"></div>
+                </div>
+                <span class="nf-mp3-times" data-role="times">00:00 / 00:00</span>
               </div>
               ${
                 tracks.length > 1
@@ -258,109 +164,236 @@ function renderGamesToTry() {
     const tracks = game.player?.tracks || [];
     if (!tracks.length) return;
 
+    const ownerId = `wishlist-game-${gIdx}`;
     let currentTrackIdx = 0;
+
     const playBtn = row.querySelector('[data-role="play-btn"]');
+    const barEl = row.querySelector('[data-role="progress-bar"]');
     const barFill = row.querySelector('[data-role="bar-fill"]');
+    const timesEl = row.querySelector('[data-role="times"]');
+    const canvasEl = row.querySelector('[data-role="visualizer"]');
     const trackTitle = row.querySelector('[data-role="track-title"]');
     const trackAlbum = row.querySelector('[data-role="track-album"]');
     const pills = row.querySelectorAll(".nf-track-pill");
 
-    const loadTrack = (idx, autoPlay) => {
+    const updateTrackMetadata = (idx) => {
       currentTrackIdx = idx;
       const track = tracks[currentTrackIdx];
       if (trackTitle) trackTitle.textContent = track.name;
       if (trackAlbum) trackAlbum.textContent = track.album;
-
       pills.forEach((p, i) => p.classList.toggle("active", i === currentTrackIdx));
-
-      if (activeGameAudio && activeGameAudio._ownerRow === row) {
-        activeGameAudio.pause();
-      } else {
-        stopWishlistAudio();
-      }
-
-      const audio = new Audio(track.src);
-      audio.volume = wishlistVolume;
-      audio._ownerRow = row;
-      activeGameAudio = audio;
-      activeGamePlayBtn = playBtn;
-      activeGameBarFill = barFill;
-
-      audio.ontimeupdate = () => {
-        if (!audio.duration || !barFill) return;
-        const pct = Math.min(100, Math.max(0, (audio.currentTime / audio.duration) * 100));
-        barFill.style.width = `${pct}%`;
-      };
-
-      audio.onended = () => {
-        if (currentTrackIdx + 1 < tracks.length) {
-          loadTrack(currentTrackIdx + 1, true);
-        } else {
-          resetActiveGameUI();
-        }
-      };
-
-      if (autoPlay) {
-        audio.play().then(() => {
-          playBtn.textContent = "❚❚";
-          playBtn.classList.add("is-playing");
-        }).catch(() => {
-          playBtn.textContent = "▶";
-          playBtn.classList.remove("is-playing");
-        });
-      } else {
-        playBtn.textContent = "▶";
-        playBtn.classList.remove("is-playing");
-        if (barFill) barFill.style.width = "0%";
-      }
     };
 
-    loadTrack(0, false);
+    const setPlayUI = (playing) => {
+      if (!playBtn) return;
+      playBtn.textContent = playing ? "❚❚" : "▶";
+      playBtn.classList.toggle("is-playing", playing);
+    };
 
-    playBtn.addEventListener("click", () => {
-      if (!activeGameAudio || activeGameAudio._ownerRow !== row) {
-        loadTrack(currentTrackIdx, true);
-        return;
-      }
-      if (activeGameAudio.paused) {
-        activeGameAudio.volume = wishlistVolume;
-        activeGameAudio.play().then(() => {
-          playBtn.textContent = "❚❚";
-          playBtn.classList.add("is-playing");
-        }).catch(() => {});
+    const startTrack = (idx) => {
+      updateTrackMetadata(idx);
+      const track = tracks[currentTrackIdx];
+      playTrack({
+        src: track.src,
+        owner: ownerId,
+        onCanvas: canvasEl,
+        onPlayState: (playing) => setPlayUI(playing),
+        onProgress: (current, duration, pct) => {
+          if (barFill) barFill.style.width = `${pct}%`;
+          if (timesEl) timesEl.textContent = `${formatTime(current)} / ${formatTime(duration)}`;
+        },
+        onEnded: () => {
+          if (currentTrackIdx + 1 < tracks.length) {
+            startTrack(currentTrackIdx + 1);
+          } else {
+            if (barFill) barFill.style.width = "0%";
+            if (timesEl) timesEl.textContent = "00:00 / 00:00";
+            setPlayUI(false);
+          }
+        }
+      });
+    };
+
+    bindProgressBarSeek(barEl, () => getCurrentAudioOwner() === ownerId);
+
+    playBtn?.addEventListener("click", () => {
+      if (getCurrentAudioOwner() === ownerId) {
+        togglePlayPause();
       } else {
-        activeGameAudio.pause();
-        playBtn.textContent = "▶";
-        playBtn.classList.remove("is-playing");
+        startTrack(currentTrackIdx);
       }
     });
 
     pills.forEach((pill) => {
       pill.addEventListener("click", () => {
         const idx = parseInt(pill.dataset.trackIndex, 10);
-        loadTrack(idx, true);
+        startTrack(idx);
       });
     });
   });
 }
 
+// --- POLAROIDS IMPRESAS ---
 function renderPrintedPhotos() {
   const grid = document.getElementById("printedPhotosGrid");
   if (!grid) return;
 
   grid.innerHTML = printedPhotosData
     .map(
-      (p) => `
-      <figure class="polaroid-item" style="--rot: ${p.rot}">
+      (p, idx) => `
+      <figure
+        class="polaroid-item"
+        style="--rot: ${p.rot}"
+        data-photo-index="${idx}"
+        tabindex="0"
+        role="button"
+        aria-label="Ampliar foto: ${p.note}"
+      >
         <img src="${p.src}" alt="${p.note}" loading="lazy">
         <figcaption class="polaroid-note">${p.note}</figcaption>
         <div class="polaroid-subnote">${p.subnote}</div>
       </figure>`
     )
     .join("");
+
+  grid.querySelectorAll(".polaroid-item").forEach((card) => {
+    const idx = parseInt(card.dataset.photoIndex, 10);
+    card.addEventListener("click", () => openLightbox(printedPhotosData, idx));
+    card.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openLightbox(printedPhotosData, idx);
+      }
+    });
+  });
+}
+
+// --- BUCKET LIST INTERACTIVA ---
+function loadBucketState() {
+  try {
+    const raw = localStorage.getItem(BUCKET_STORAGE_KEY);
+    if (!raw) return defaultBucketList.map((item) => ({ ...item }));
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed) || !parsed.length) {
+      return defaultBucketList.map((item) => ({ ...item }));
+    }
+    return parsed;
+  } catch {
+    return defaultBucketList.map((item) => ({ ...item }));
+  }
+}
+
+function saveBucketState(items) {
+  try {
+    localStorage.setItem(BUCKET_STORAGE_KEY, JSON.stringify(items));
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+function initBucketList() {
+  const listEl = document.getElementById("personalBucketList");
+  const counterEl = document.getElementById("bucketCounter");
+  const toggleFormBtn = document.getElementById("toggleAddBucketBtn");
+  const addForm = document.getElementById("bucketAddForm");
+  const titleInput = document.getElementById("bucketTitleInput");
+  const noteInput = document.getElementById("bucketNoteInput");
+  const resetBtn = document.getElementById("resetBucketBtn");
+
+  if (!listEl) return;
+
+  let items = loadBucketState();
+
+  const renderBucket = () => {
+    const doneCount = items.filter((i) => i.done).length;
+    if (counterEl) {
+      counterEl.textContent = `${doneCount} / ${items.length} completados`;
+    }
+
+    listEl.innerHTML = items
+      .map(
+        (item, idx) => `
+        <li
+          class="bucket-row ${item.done ? "done" : ""}"
+          data-bucket-index="${idx}"
+          role="checkbox"
+          aria-checked="${item.done ? "true" : "false"}"
+          tabindex="0"
+        >
+          <span class="bucket-box">${item.done ? "✓" : ""}</span>
+          <div class="bucket-text">
+            <strong>${escapeHtml(item.title)}</strong>
+            <span>${escapeHtml(item.subtitle || "Añadido a nuestra lista")}</span>
+          </div>
+        </li>`
+      )
+      .join("");
+
+    listEl.querySelectorAll(".bucket-row").forEach((row) => {
+      const idx = parseInt(row.dataset.bucketIndex, 10);
+      const toggleItem = () => {
+        items[idx].done = !items[idx].done;
+        saveBucketState(items);
+        renderBucket();
+      };
+      row.addEventListener("click", toggleItem);
+      row.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          toggleItem();
+        }
+      });
+    });
+  };
+
+  toggleFormBtn?.addEventListener("click", () => {
+    if (!addForm) return;
+    addForm.hidden = !addForm.hidden;
+    if (!addForm.hidden) {
+      titleInput?.focus();
+    }
+  });
+
+  addForm?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const title = titleInput?.value.trim();
+    const subtitle = noteInput?.value.trim();
+    if (!title) return;
+
+    items.push({
+      id: `custom-${Date.now()}`,
+      title,
+      subtitle: subtitle || "Nuevo plan por cumplir juntos.",
+      done: false
+    });
+    saveBucketState(items);
+    if (titleInput) titleInput.value = "";
+    if (noteInput) noteInput.value = "";
+    addForm.hidden = true;
+    renderBucket();
+  });
+
+  resetBtn?.addEventListener("click", () => {
+    items = defaultBucketList.map((item) => ({ ...item }));
+    saveBucketState(items);
+    renderBucket();
+  });
+
+  renderBucket();
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }
 
 export function initExtras() {
   renderGamesToTry();
   renderPrintedPhotos();
+  initBucketList();
+  initLightboxControls();
 }

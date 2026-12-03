@@ -1,0 +1,161 @@
+/* --- VISTA 01: INICIO --- */
+.bg-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.bg-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.76) contrast(1.05);
+}
+
+.bg-gradient-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(11, 13, 16, 0.22) 0%,
+    rgba(11, 13, 16, 0.42) 48%,
+    rgba(11, 13, 16, 0.94) 100%
+  );
+}
+
+.viaje-content-telemetry {
+  position: absolute;
+  bottom: 104px;
+  left: 48px;
+  right: 48px;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+/* --- CUENTAKILÓMETROS / ODÓMETRO (IZQUIERDA) --- */
+.odometer-unit {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 22px;
+  border-radius: 18px;
+  background: rgba(14, 18, 24, 0.74);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+}
+
+.odometer-eyebrow {
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--accent-cyan);
+}
+
+.odometer-frame {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.odometer-digits {
+  display: flex;
+  gap: 4px;
+}
+
+.odo-digit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 46px;
+  border-radius: 8px;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(10, 13, 17, 0.92) 48%,
+    rgba(10, 13, 17, 0.92) 52%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.65);
+  font-family: 'Inter', sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-main);
+}
+
+.odometer-unit-label {
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  font-weight: 600;
+  color: var(--accent-warm);
+}
+
+.odometer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.odometer-caption {
+  font-size: 11px;
+  letter-spacing: 1.8px;
+  color: var(--text-muted);
+}
+
+.engine-trigger-btn {
+  appearance: none;
+  background: rgba(103, 195, 216, 0.1);
+  border: 1px solid rgba(103, 195, 216, 0.3);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-family: 'Inter', sans-serif;
+  font-size: 10px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--accent-cyan);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.engine-trigger-btn:hover {
+  background: var(--accent-cyan);
+  border-color: var(--accent-cyan);
+  color: #0b0d10;
+}
+
+/* --- TEXTO DERECHA --- */
+.telemetry-copy-unit {
+  flex: 0 0 min(620px, 50vw);
+  margin-left: auto;
+  padding-bottom: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  gap: 12px;
+}
+
+.viaje-content-telemetry h1.main-title {
+  font-size: 52px;
+  margin-bottom: 0;
+}
+
+.viaje-content-telemetry p.tagline {
+  font-size: 12px;
+  letter-spacing: 3.5px;
+  color: #cbd0d8;
+  margin-bottom: 6px;
+  font-weight: 400;
+}
+
+.viaje-content-telemetry .body-text {
+  max-width: 490px;
+}

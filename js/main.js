@@ -1,12 +1,36 @@
 import { initNavigation } from "./navigation.js";
 import { initOdometer } from "./odometer.js";
-import { initShowcase, setGlobalVolume } from "./showcase.js";
-import { initExtras, setWishlistVolume } from "./extras.js";
+import { initShowcase } from "./showcase.js";
+import { initExtras, isLightboxOpen, closeLightbox } from "./extras.js";
+import { initEngineModal, isEngineModalOpen, closeEngineModal } from "./engine3d.js";
+import { initRouteModal, isRouteModalOpen, closeRouteModal } from "./routeMap.js";
+import { getMasterVolume, setMasterVolume, togglePlayPause } from "./audioPlayer.js";
+
+let toastTimer = null;
+
+function showToast(message) {
+  const toastEl = document.getElementById("appToast");
+  if (!toastEl) return;
+
+  toastEl.textContent = message;
+  toastEl.hidden = false;
+  toastEl.classList.add("is-visible");
+
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toastEl.classList.remove("is-visible");
+    setTimeout(() => {
+      toastEl.hidden = true;
+    }, 250);
+  }, 3600);
+}
 
 initNavigation();
 initOdometer();
 initShowcase();
 initExtras();
+initEngineModal();
+initRouteModal();
 
 const volumeSlider = document.getElementById("globalVolume");
 const volumePct = document.getElementById("globalVolumePct");
@@ -14,16 +38,48 @@ const volumePct = document.getElementById("globalVolumePct");
 if (volumeSlider) {
   const applyVolume = (val) => {
     const num = Math.min(1, Math.max(0, parseFloat(val)));
-    setGlobalVolume(num);
-    setWishlistVolume(num);
+    setMasterVolume(num);
     if (volumePct) {
       volumePct.textContent = `${Math.round(num * 100)}%`;
     }
   };
 
-  applyVolume(volumeSlider.value);
+  const savedVol = getMasterVolume();
+  volumeSlider.value = String(savedVol);
+  applyVolume(savedVol);
 
   volumeSlider.addEventListener("input", (e) => {
     applyVolume(e.target.value);
   });
 }
+
+const downloadBtn = document.getElementById("downloadBtn");
+downloadBtn?.addEventListener("click", (e) => {
+  e.preventDefault();
+  showToast("En cuanto compile el reproductor en C++ en tu portátil, aquí tendrás el instalador listo ♥");
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    if (isLightboxOpen()) {
+      closeLightbox();
+      return;
+    }
+    if (isEngineModalOpen()) {
+      closeEngineModal();
+      return;
+    }
+    if (isRouteModalOpen()) {
+      closeRouteModal();
+      return;
+    }
+  }
+
+  if (e.code === "Space") {
+    const activeTag = document.activeElement?.tagName;
+    if (["INPUT", "TEXTAREA", "BUTTON", "A", "SELECT"].includes(activeTag)) return;
+    if (isLightboxOpen() || isEngineModalOpen() || isRouteModalOpen()) return;
+    e.preventDefault();
+    togglePlayPause();
+  }
+});
