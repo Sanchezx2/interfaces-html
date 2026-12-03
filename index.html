@@ -49,6 +49,10 @@
             <div class="odometer-digits" id="odometerDigits">0000</div>
             <span class="odometer-unit-label">DÍAS</span>
           </div>
+          <div class="odometer-live-meta">
+            <span id="odometerLiveClock"></span>
+            <span id="nextAnniversaryNote"></span>
+          </div>
           <div class="odometer-footer">
             <p class="odometer-caption">Nuestra vida · EN RUTA</p>
             <button type="button" class="engine-trigger-btn" id="openEngineBtn" title="Inspeccionar motor bóxer 6 cilindros en 3D">Motor 911 · 3D</button>
@@ -65,6 +69,7 @@
             Un rincón hecho a medida para ti,
             donde cada recuerdo pesa tanto como cada curva.
           </p>
+          <button type="button" class="start-journey-btn" id="startJourneyBtn">Empezar el viaje →</button>
         </div>
       </div>
     </section>
@@ -116,6 +121,9 @@
         <!-- Nombre gigante por delante de la imagen -->
         <div class="showcase-giant-name" id="showcaseGiantName">LIFELINE</div>
       </div>
+
+      <button type="button" class="showcase-nav-arrow is-prev" id="showcasePrevBtn" aria-label="Ficha anterior">‹</button>
+      <button type="button" class="showcase-nav-arrow is-next" id="showcaseNextBtn" aria-label="Ficha siguiente">›</button>
     </section>
 
     <!-- VISTA 03: JUEGOS POR PROBAR, FOTOS IMPRESAS Y COSAS POR HACER -->
@@ -182,17 +190,48 @@
         <h2>TU REPRODUCTOR MP3</h2>
 
         <div class="gift-panel">
-          <div class="gift-info">
-            <span class="memory-tag">Proyecto en desarrollo · C++</span>
-            <h3>Reproductor de música para tu portátil</h3>
-            <p class="body-text">
-              Estoy haciendo un reproductor de música en C++ para tu portátil, con el que podrás escuchar tus canciones favoritas sin necesidad de instalar nada más.
-              Por supuesto, sin anuncios ni publicidad, podrás poner tus canciones favoritas y crear listas de reproducción a tu gusto.
-              Aquí tendrás listo el acceso de descarga y los detalles en cuanto esté compilado.
-            </p>
+          <div class="gift-main-col">
+            <div class="gift-info">
+              <span class="memory-tag">Proyecto en desarrollo · C++</span>
+              <h3>Reproductor de música para tu portátil</h3>
+              <p class="body-text">
+                Estoy haciendo un reproductor de música en C++ para tu portátil, con el que podrás escuchar tus canciones favoritas sin necesidad de instalar nada más.
+                Por supuesto, sin anuncios ni publicidad, podrás poner tus canciones favoritas y crear listas de reproducción a tu gusto.
+                Aquí tendrás listo el acceso de descarga y los detalles en cuanto esté compilado.
+              </p>
+            </div>
+            <div class="cpp-feature-pills">
+              <span>C++ Nativo</span>
+              <span>Sin anuncios</span>
+              <span>100% Offline</span>
+              <span>Tus Playlists</span>
+            </div>
+            <div class="gift-actions">
+              <a href="#proximamente" id="downloadBtn" class="player-btn">Próximamente · Reproductor MP3</a>
+            </div>
           </div>
-          <div class="gift-actions">
-            <a href="#proximamente" id="downloadBtn" class="player-btn">Próximamente · Reproductor MP3</a>
+
+          <div class="cpp-preview-mockup" aria-hidden="true">
+            <div class="cpp-win-bar">
+              <div class="cpp-win-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="cpp-win-title">LuciaPlayer.exe · C++20</span>
+            </div>
+            <div class="cpp-win-body">
+              <div class="cpp-now-playing">
+                <span class="cpp-badge">SONANDO EN LOCAL</span>
+                <strong>After Hours · The Weeknd</strong>
+                <div class="cpp-eq-bars">
+                  <span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+              <ul class="cpp-playlist-preview">
+                <li class="is-active"><span>01 · After Hours</span><small>06:01</small></li>
+                <li><span>02 · When I Grow Up</span><small>03:32</small></li>
+                <li><span>03 · Levitating</span><small>03:23</small></li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>

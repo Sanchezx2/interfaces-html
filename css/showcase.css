@@ -1,11 +1,18 @@
 /* --- VISTA 02: VIAJE · SHOWCASE EDITORIAL --- */
 #view-viaje {
-  background: radial-gradient(circle at 62% 45%, #161b24 0%, var(--bg-dark) 72%);
+  --stage-accent: 103, 195, 216;
+  background: radial-gradient(
+    circle at 60% 44%,
+    rgba(var(--stage-accent), 0.17) 0%,
+    #141922 36%,
+    var(--bg-dark) 75%
+  );
   flex-direction: column;
   justify-content: flex-start;
   gap: 18px;
   padding: 88px 48px 104px;
   overflow: hidden;
+  transition: background 0.55s ease;
 }
 
 .showcase-bg-watermark {
@@ -143,15 +150,7 @@
   height: 2px;
   width: 0%;
   background: var(--accent-cyan);
-}
-
-.reel-item.active .reel-progress {
-  animation: reelFill 60s linear forwards;
-}
-
-@keyframes reelFill {
-  from { width: 0%; }
-  to { width: 100%; }
+  transition: width 0.25s linear;
 }
 
 /* Escenario principal */
@@ -186,10 +185,11 @@
 }
 
 .showcase-title {
-  font-size: clamp(28px, 3.2vw, 44px);
+  font-size: clamp(24px, 2.8vw, 40px);
   margin-bottom: 6px;
   line-height: 1.1;
-  white-space: nowrap;
+  white-space: normal;
+  text-wrap: balance;
 }
 
 .showcase-copy .body-text {
@@ -262,6 +262,34 @@
   opacity: 0.92;
 }
 
+.nf-mp3-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.nf-mp3-step {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-muted);
+  font-size: 11px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.nf-mp3-step:hover {
+  color: var(--text-main);
+  border-color: rgba(103, 195, 216, 0.5);
+  background: rgba(103, 195, 216, 0.14);
+}
+
 .nf-mp3-play {
   width: 36px;
   height: 36px;
@@ -314,6 +342,44 @@
   color: var(--text-muted);
   white-space: nowrap;
   user-select: none;
+}
+
+.nf-mp3-subbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.nf-mp3-upnext {
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.nf-auto-toggle {
+  appearance: none;
+  flex-shrink: 0;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-muted);
+  font-family: 'Inter', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.nf-auto-toggle.is-on {
+  border-color: rgba(103, 195, 216, 0.45);
+  background: rgba(103, 195, 216, 0.14);
+  color: var(--accent-cyan);
 }
 
 .nf-mp3-tracks {
@@ -482,4 +548,40 @@
   white-space: nowrap;
   pointer-events: none;
   user-select: none;
+}
+
+/* Flechas laterales discretas */
+.showcase-nav-arrow {
+  position: absolute;
+  top: 54%;
+  transform: translateY(-50%);
+  z-index: 6;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(14, 18, 24, 0.65);
+  backdrop-filter: blur(10px);
+  color: var(--text-muted);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.showcase-nav-arrow.is-prev {
+  left: 14px;
+}
+
+.showcase-nav-arrow.is-next {
+  right: 14px;
+}
+
+.showcase-nav-arrow:hover {
+  color: var(--text-main);
+  border-color: var(--accent-cyan);
+  background: rgba(103, 195, 216, 0.16);
 }

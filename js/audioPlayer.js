@@ -1,4 +1,5 @@
 const VOLUME_STORAGE_KEY = "lucia_volume_v1";
+const BASE_TITLE = document.title || "+ 5 años · y los que quedan...";
 
 function loadSavedVolume() {
   try {
@@ -19,6 +20,7 @@ audio.volume = masterVolume;
 
 let currentOwner = null;
 let currentCallbacks = null;
+let currentMeta = null;
 let activeCanvas = null;
 
 // Web Audio API (lazy init on first user playback)
@@ -28,6 +30,15 @@ let sourceNode = null;
 let freqData = null;
 let visualizerRaf = null;
 let webAudioDisabled = false;
+
+function updateDocumentTitle(playing) {
+  if (playing && currentMeta?.title) {
+    const artistPart = currentMeta.artist ? ` · ${currentMeta.artist}` : "";
+    document.title = `▶ ${currentMeta.title}${artistPart} — + 5 años`;
+  } else {
+    document.title = BASE_TITLE;
+  }
+}
 
 function ensureAudioGraph() {
   if (webAudioDisabled || audioCtx) return;
@@ -119,7 +130,6 @@ function startVisualizerLoop() {
         ctx.fillRect(x, h - barH, barWidth, barH);
       }
     } else {
-      // Gentle fallback pulse if Web Audio is unavailable
       const t = performance.now() * 0.006;
       for (let i = 0; i < barCount; i++) {
         const norm = 0.25 + 0.5 * Math.abs(Math.sin(t + i * 0.45));
@@ -153,7 +163,7 @@ export function setMasterVolume(vol) {
   try {
     localStorage.setItem(VOLUME_STORAGE_KEY, String(masterVolume));
   } catch {
-    // Ignore storage quota/privacy restrictions
+    // Ignore storage restrictions
   }
 }
 
@@ -170,24 +180,22 @@ export function pauseCurrent() {
     audio.pause();
   }
   stopVisualizerLoop();
-  if (currentCallbacks?.onPlayState) {
-    currentCallbacks.onPlayState(false);
-  }
+  updateDocumentTitle(false);
+  currentCallbacks?.onPlayState?.(false, "manual-pause");
 }
 
 export function stopAllAudio() {
+  const prevCallbacks = currentCallbacks;
   audio.pause();
   audio.currentTime = 0;
   stopVisualizerLoop();
-  if (currentCallbacks?.onPlayState) {
-    currentCallbacks.onPlayState(false);
-  }
-  if (currentCallbacks?.onProgress) {
-    currentCallbacks.onProgress(0, audio.duration || 0, 0);
-  }
   currentOwner = null;
   currentCallbacks = null;
+  currentMeta = null;
   activeCanvas = null;
+  updateDocumentTitle(false);
+  prevCallbacks?.onPlayState?.(false, "stopped");
+  prevCallbacks?.onProgress?.(0, audio.duration || 0, 0);
 }
 
 export function seekToRatio(ratio) {
@@ -195,9 +203,7 @@ export function seekToRatio(ratio) {
   const clamped = Math.min(1, Math.max(0, Number(ratio)));
   audio.currentTime = clamped * audio.duration;
   const pct = clamped * 100;
-  if (currentCallbacks?.onProgress) {
-    currentCallbacks.onProgress(audio.currentTime, audio.duration, pct);
-  }
+  currentCallbacks?.onProgress?.(audio.currentTime, audio.duration, pct);
 }
 
 export function bindProgressBarSeek(barEl, isOwnerActiveFn) {
@@ -211,12 +217,12 @@ export function bindProgressBarSeek(barEl, isOwnerActiveFn) {
   });
 }
 
-export function playTrack({ src, owner, onProgress, onPlayState, onEnded, onCanvas }) {
+export function playTrack({ src, owner, meta = null, onProgress, onPlayState, onEnded, onCanvas }) {
   if (!src) return;
 
   const isSameOwner = currentOwner === owner && audio.src;
   if (!isSameOwner && currentCallbacks?.onPlayState) {
-    currentCallbacks.onPlayState(false);
+    currentCallbacks.onPlayState(false, "replaced");
   }
 
   const targetUrl = new URL(src, window.location.href).href;
@@ -224,6 +230,7 @@ export function playTrack({ src, owner, onProgress, onPlayState, onEnded, onCanv
 
   currentOwner = owner;
   currentCallbacks = { onProgress, onPlayState, onEnded };
+  currentMeta = meta;
   activeCanvas = onCanvas || null;
   if (activeCanvas) {
     drawIdleVisualizer(activeCanvas);
@@ -242,11 +249,13 @@ export function playTrack({ src, owner, onProgress, onPlayState, onEnded, onCanv
 
   audio.play().then(() => {
     if (currentOwner !== owner) return;
-    currentCallbacks?.onPlayState?.(true);
+    updateDocumentTitle(true);
+    currentCallbacks?.onPlayState?.(true, "play");
     startVisualizerLoop();
   }).catch(() => {
     if (currentOwner !== owner) return;
-    currentCallbacks?.onPlayState?.(false);
+    updateDocumentTitle(false);
+    currentCallbacks?.onPlayState?.(false, "blocked");
     stopVisualizerLoop();
   });
 }
@@ -261,10 +270,12 @@ export function togglePlayPause() {
       audioCtx.resume().catch(() => {});
     }
     audio.play().then(() => {
-      currentCallbacks?.onPlayState?.(true);
+      updateDocumentTitle(true);
+      currentCallbacks?.onPlayState?.(true, "play");
       startVisualizerLoop();
     }).catch(() => {
-      currentCallbacks?.onPlayState?.(false);
+      updateDocumentTitle(false);
+      currentCallbacks?.onPlayState?.(false, "blocked");
     });
     return true;
   }
@@ -289,6 +300,7 @@ audio.addEventListener("loadedmetadata", () => {
 audio.addEventListener("ended", () => {
   stopVisualizerLoop();
   const cb = currentCallbacks;
-  if (cb?.onPlayState) cb.onPlayState(false);
-  if (cb?.onEnded) cb.onEnded();
+  updateDocumentTitle(false);
+  cb?.onPlayState?.(false, "ended");
+  cb?.onEnded?.();
 });

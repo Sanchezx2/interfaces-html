@@ -2,6 +2,7 @@ export const showcaseData = {
   juegos: [
     {
       label: "Apex · Lifeline",
+      accent: "224, 90, 71",
       watermark: "APEX",
       subtitle: "APEX LEGENDS · APOYO",
       title: "APOYO TÁCTICO",
@@ -50,6 +51,7 @@ export const showcaseData = {
     },
     {
       label: "Valorant · Clove",
+      accent: "180, 108, 255",
       watermark: "VALORANT",
       subtitle: "VALORANT · CONTROLADOR",
       title: "SIN MIEDO AL CLUTCH",
@@ -91,6 +93,7 @@ export const showcaseData = {
     },
     {
       label: "Overwatch · Mercy",
+      accent: "242, 193, 78",
       watermark: "OVERWATCH",
       subtitle: "OVERWATCH · APOYO",
       title: "SIEMPRE EN EL AIRE",
@@ -118,6 +121,7 @@ export const showcaseData = {
     },
     {
       label: "League of Legends · Caitlyn",
+      accent: "74, 168, 255",
       watermark: "LEAGUE OF LEGENDS",
       subtitle: "LEAGUE OF LEGENDS · TIRADORA",
       title: "TIRO DE PRECISIÓN",
@@ -161,6 +165,7 @@ export const showcaseData = {
   musica: [
     {
       label: "The Weeknd",
+      accent: "217, 56, 72",
       watermark: "XO",
       subtitle: "CONCIERTO · RECUERDO",
       title: "AFTER HOURS",
@@ -216,6 +221,7 @@ export const showcaseData = {
     },
     {
       label: "NF",
+      accent: "127, 179, 213",
       watermark: "NF",
       subtitle: "CANCIONES · RECUERDO",
       title: "When I Grow Up",
@@ -258,6 +264,7 @@ export const showcaseData = {
     },
     {
       label: "LISA",
+      accent: "232, 126, 161",
       watermark: "LISA",
       subtitle: "CANCIONES · RECUERDO",
       title: "SaWaDiKa",
@@ -292,6 +299,7 @@ export const showcaseData = {
     },
     {
       label: "K/DA",
+      accent: "168, 85, 247",
       watermark: "K/DA",
       subtitle: "POP/STARS · BANDA SONORA",
       title: "MORE & POP/STARS",
@@ -326,6 +334,7 @@ export const showcaseData = {
     },
     {
       label: "LOS DIOZES",
+      accent: "245, 158, 11",
       watermark: "LOS DIOZES",
       subtitle: "TEMAZO · LOS DIOZES",
       title: "Mardoza",
@@ -367,6 +376,7 @@ export const showcaseData = {
     },
     {
       label: "Dua Lipa",
+      accent: "236, 72, 153",
       watermark: "DUA LIPA",
       subtitle: "Ella no pregunta por copyright · Pero está bien buena",
       title: "FUTURE NOSTALGIA",
@@ -401,6 +411,7 @@ export const showcaseData = {
     },
     {
       label: "Jennie",
+      accent: "244, 114, 182",
       watermark: "JENNIE",
       subtitle: "CANCIONES · TEMAZO",
       title: "LIKE JENNIE",

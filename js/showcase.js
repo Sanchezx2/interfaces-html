@@ -15,7 +15,7 @@ let showcaseTimer = null;
 
 let nfTrackIndex = 0;
 let nfManualPause = false;
-const nfAutoAdvanceOneByOne = true;
+let autoAdvanceEnabled = true;
 
 function getShowcaseOwnerId() {
   return `showcase-${currentCategory}-${currentSlideIndex}-${nfTrackIndex}`;
@@ -26,20 +26,12 @@ function clearShowcaseTimer() {
   showcaseTimer = null;
 }
 
-function resetReelProgressAnimation(reelContainer) {
+function setReelProgressWidth(reelContainer, pct) {
   if (!reelContainer) return;
   const activeProgress = reelContainer.querySelector(".reel-item.active .reel-progress");
   if (!activeProgress) return;
-  activeProgress.style.animation = "none";
-  void activeProgress.offsetWidth;
-  activeProgress.style.animation = "";
-}
-
-function pauseReelVisual(reelContainer, paused) {
-  if (!reelContainer) return;
-  const activeProgress = reelContainer.querySelector(".reel-item.active .reel-progress");
-  if (!activeProgress) return;
-  activeProgress.style.animationPlayState = paused ? "paused" : "running";
+  const clamped = Math.min(100, Math.max(0, Number(pct) || 0));
+  activeProgress.style.width = `${clamped}%`;
 }
 
 export function stopShowcaseAudio() {
@@ -59,25 +51,42 @@ function goToNextSlide(reelContainer, stageEl, shouldPlay = true) {
   renderShowcase(true, reelContainer, stageEl, shouldPlay);
 }
 
+function goToPrevSlide(reelContainer, stageEl, shouldPlay = true) {
+  const items = showcaseData[currentCategory];
+  if (!items || items.length <= 1) return;
+  nfTrackIndex = 0;
+  nfManualPause = false;
+  currentSlideIndex = (currentSlideIndex - 1 + items.length) % items.length;
+  renderShowcase(true, reelContainer, stageEl, shouldPlay);
+}
+
+export function navigateShowcaseSlide(delta) {
+  const reelContainer = document.getElementById("showcaseReel");
+  const stageEl = document.getElementById("showcaseStage");
+  if (!reelContainer || !stageEl) return;
+  if (delta < 0) {
+    goToPrevSlide(reelContainer, stageEl, !nfManualPause);
+  } else {
+    goToNextSlide(reelContainer, stageEl, !nfManualPause);
+  }
+}
+
 function renderNfPlayer(item, reelContainer, stageEl, autoPlay = false) {
   const boxEl = document.getElementById("nfMp3Box");
   if (!boxEl) return;
 
   stopShowcaseAudio();
 
+  const items = showcaseData[currentCategory] || [];
   const hasTracks = item.player && Array.isArray(item.player.tracks) && item.player.tracks.length > 0;
 
   if (!hasTracks) {
     boxEl.hidden = true;
     boxEl.innerHTML = "";
-    if (nfAutoAdvanceOneByOne && !nfManualPause) {
-      resetReelProgressAnimation(reelContainer);
-      pauseReelVisual(reelContainer, false);
+    if (autoAdvanceEnabled && !nfManualPause) {
       showcaseTimer = setInterval(() => {
-        goToNextSlide(reelContainer, stageEl, nfAutoAdvanceOneByOne);
+        goToNextSlide(reelContainer, stageEl, true);
       }, 12000);
-    } else {
-      pauseReelVisual(reelContainer, true);
     }
     return;
   }
@@ -86,6 +95,16 @@ function renderNfPlayer(item, reelContainer, stageEl, autoPlay = false) {
   if (nfTrackIndex >= tracks.length) nfTrackIndex = 0;
   const activeTrack = tracks[nfTrackIndex];
   const ownerId = getShowcaseOwnerId();
+
+  const nextSlide = items.length > 1 ? items[(currentSlideIndex + 1) % items.length] : null;
+  const upNextText =
+    nfTrackIndex + 1 < tracks.length
+      ? `Siguiente · ${tracks[nfTrackIndex + 1].name}`
+      : nextSlide
+        ? `Siguiente ficha · ${nextSlide.label}`
+        : "Fin de la lista";
+
+  setReelProgressWidth(reelContainer, (nfTrackIndex / tracks.length) * 100);
 
   boxEl.hidden = false;
   boxEl.innerHTML = `
@@ -100,14 +119,24 @@ function renderNfPlayer(item, reelContainer, stageEl, autoPlay = false) {
         <div class="nf-mp3-track">${activeTrack.name}</div>
         <div class="nf-mp3-album">${activeTrack.album}</div>
       </div>
-      <canvas class="mp3-visualizer" id="nfVisualizer" width="84" height="24" aria-hidden="true"></canvas>
-      <button type="button" class="nf-mp3-play" id="nfPlayBtn" aria-label="Reproducir o pausar">▶</button>
+      <canvas class="mp3-visualizer" id="nfVisualizer" width="72" height="24" aria-hidden="true"></canvas>
+      <div class="nf-mp3-controls">
+        <button type="button" class="nf-mp3-step" id="nfPrevTrackBtn" aria-label="Pista anterior" title="Anterior">⏮</button>
+        <button type="button" class="nf-mp3-play" id="nfPlayBtn" aria-label="Reproducir o pausar">▶</button>
+        <button type="button" class="nf-mp3-step" id="nfNextTrackBtn" aria-label="Siguiente pista" title="Siguiente">⏭</button>
+      </div>
     </div>
     <div class="nf-mp3-progress-row">
       <div class="nf-mp3-bar" id="nfProgressBar" title="Haz clic para saltar a otro segundo">
         <div class="nf-mp3-bar-fill" id="nfBarFill" style="width: 0%"></div>
       </div>
       <span class="nf-mp3-times" id="nfTimes">00:00 / 00:00</span>
+    </div>
+    <div class="nf-mp3-subbar">
+      <span class="nf-mp3-upnext" title="${upNextText}">${upNextText}</span>
+      <button type="button" class="nf-auto-toggle ${autoAdvanceEnabled ? "is-on" : ""}" id="nfAutoToggleBtn" aria-pressed="${autoAdvanceEnabled}">
+        Auto: ${autoAdvanceEnabled ? "ON" : "OFF"}
+      </button>
     </div>
     <div class="nf-mp3-tracks">
       ${tracks
@@ -129,6 +158,9 @@ function renderNfPlayer(item, reelContainer, stageEl, autoPlay = false) {
   if (quoteEl) quoteEl.textContent = activeTrack.quote;
 
   const playBtn = document.getElementById("nfPlayBtn");
+  const prevTrackBtn = document.getElementById("nfPrevTrackBtn");
+  const nextTrackBtn = document.getElementById("nfNextTrackBtn");
+  const autoToggleBtn = document.getElementById("nfAutoToggleBtn");
   const progressBar = document.getElementById("nfProgressBar");
   const barFill = document.getElementById("nfBarFill");
   const timesEl = document.getElementById("nfTimes");
@@ -139,7 +171,6 @@ function renderNfPlayer(item, reelContainer, stageEl, autoPlay = false) {
       playBtn.textContent = playing ? "❚❚" : "▶";
       playBtn.classList.toggle("is-playing", playing);
     }
-    pauseReelVisual(reelContainer, !playing);
   };
 
   const startPlayback = () => {
@@ -147,24 +178,37 @@ function renderNfPlayer(item, reelContainer, stageEl, autoPlay = false) {
     playTrack({
       src: activeTrack.src,
       owner: ownerId,
+      meta: {
+        title: activeTrack.name,
+        artist: item.label
+      },
       onCanvas: canvasEl,
-      onPlayState: (playing) => {
-        nfManualPause = !playing;
+      onPlayState: (playing, reason) => {
+        if (reason === "manual-pause") {
+          nfManualPause = true;
+        } else if (playing) {
+          nfManualPause = false;
+        }
         setPlayingUI(playing);
       },
       onProgress: (current, duration, pct) => {
         if (barFill) barFill.style.width = `${pct}%`;
         if (timesEl) timesEl.textContent = `${formatTime(current)} / ${formatTime(duration)}`;
+        const trackRatio = duration > 0 ? current / duration : 0;
+        const slidePct = ((nfTrackIndex + trackRatio) / tracks.length) * 100;
+        setReelProgressWidth(reelContainer, slidePct);
       },
       onEnded: () => {
+        if (!autoAdvanceEnabled) {
+          setPlayingUI(false);
+          return;
+        }
         if (nfTrackIndex + 1 < tracks.length) {
           nfTrackIndex += 1;
-          resetReelProgressAnimation(reelContainer);
+          nfManualPause = false;
           renderNfPlayer(item, reelContainer, stageEl, true);
-        } else if (nfAutoAdvanceOneByOne) {
-          goToNextSlide(reelContainer, stageEl, true);
         } else {
-          setPlayingUI(false);
+          goToNextSlide(reelContainer, stageEl, true);
         }
       }
     });
@@ -183,11 +227,37 @@ function renderNfPlayer(item, reelContainer, stageEl, autoPlay = false) {
     }
   });
 
+  prevTrackBtn?.addEventListener("click", () => {
+    nfManualPause = false;
+    if (nfTrackIndex > 0) {
+      nfTrackIndex -= 1;
+      renderNfPlayer(item, reelContainer, stageEl, true);
+    } else {
+      goToPrevSlide(reelContainer, stageEl, true);
+    }
+  });
+
+  nextTrackBtn?.addEventListener("click", () => {
+    nfManualPause = false;
+    if (nfTrackIndex + 1 < tracks.length) {
+      nfTrackIndex += 1;
+      renderNfPlayer(item, reelContainer, stageEl, true);
+    } else {
+      goToNextSlide(reelContainer, stageEl, true);
+    }
+  });
+
+  autoToggleBtn?.addEventListener("click", () => {
+    autoAdvanceEnabled = !autoAdvanceEnabled;
+    autoToggleBtn.textContent = `Auto: ${autoAdvanceEnabled ? "ON" : "OFF"}`;
+    autoToggleBtn.classList.toggle("is-on", autoAdvanceEnabled);
+    autoToggleBtn.setAttribute("aria-pressed", String(autoAdvanceEnabled));
+  });
+
   boxEl.querySelectorAll(".nf-track-pill").forEach((pill) => {
     pill.addEventListener("click", () => {
       nfTrackIndex = parseInt(pill.dataset.track, 10);
       nfManualPause = false;
-      resetReelProgressAnimation(reelContainer);
       renderNfPlayer(item, reelContainer, stageEl, true);
     });
   });
@@ -224,6 +294,11 @@ function renderShowcase(animate, reelContainer, stageEl, autoPlay = false) {
   });
 
   const updateContent = () => {
+    const viewEl = document.getElementById("view-viaje");
+    if (viewEl) {
+      viewEl.style.setProperty("--stage-accent", item.accent || "103, 195, 216");
+    }
+
     const watermarkEl = document.getElementById("showcaseWatermark");
     const subtitleEl = document.getElementById("showcaseSubtitle");
     const titleEl = document.getElementById("showcaseTitle");
@@ -321,6 +396,32 @@ function renderShowcase(animate, reelContainer, stageEl, autoPlay = false) {
   }
 }
 
+function setupShowcaseParallax() {
+  const viewEl = document.getElementById("view-viaje");
+  const watermarkEl = document.getElementById("showcaseWatermark");
+  const visualWrapEl = document.querySelector("#view-viaje .showcase-visual");
+  if (!viewEl || !watermarkEl || !visualWrapEl) return;
+
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (prefersReducedMotion) return;
+
+  viewEl.addEventListener("mousemove", (e) => {
+    if (window.innerWidth <= 1024) return;
+    const rect = viewEl.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+
+    watermarkEl.style.transform = `translate(calc(-50% + ${(-nx * 24).toFixed(1)}px), calc(-50% + ${(-ny * 16).toFixed(1)}px))`;
+    visualWrapEl.style.transform = `translate(${(nx * 12).toFixed(1)}px, ${(ny * 8).toFixed(1)}px)`;
+  });
+
+  viewEl.addEventListener("mouseleave", () => {
+    watermarkEl.style.transform = "";
+    visualWrapEl.style.transform = "";
+  });
+}
+
 export function startShowcaseAutoplay() {
   const reelContainer = document.getElementById("showcaseReel");
   const stageEl = document.getElementById("showcaseStage");
@@ -333,6 +434,8 @@ export function initShowcase() {
   const reelContainer = document.getElementById("showcaseReel");
   const stageEl = document.getElementById("showcaseStage");
   const catButtons = document.querySelectorAll(".cat-tab");
+  const prevBtn = document.getElementById("showcasePrevBtn");
+  const nextBtn = document.getElementById("showcaseNextBtn");
   if (!reelContainer || !stageEl) return;
 
   catButtons.forEach((btn) => {
@@ -347,5 +450,16 @@ export function initShowcase() {
     });
   });
 
+  prevBtn?.addEventListener("click", () => {
+    nfManualPause = false;
+    goToPrevSlide(reelContainer, stageEl, true);
+  });
+
+  nextBtn?.addEventListener("click", () => {
+    nfManualPause = false;
+    goToNextSlide(reelContainer, stageEl, true);
+  });
+
+  setupShowcaseParallax();
   renderShowcase(false, reelContainer, stageEl, false);
 }

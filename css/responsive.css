@@ -170,8 +170,15 @@
   }
 
   .gift-panel {
-    flex-direction: column;
-    align-items: flex-start;
+    grid-template-columns: 1fr;
+  }
+
+  .cpp-preview-mockup {
+    width: 100%;
+  }
+
+  .showcase-nav-arrow {
+    display: none;
   }
 
   .route-modal-body {

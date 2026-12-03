@@ -36,7 +36,7 @@ function renderMapSvg(hostEl) {
     : `M ${caceres.x} ${caceres.y} Q 255 180 ${valencia.x} ${valencia.y}`;
 
   hostEl.innerHTML = `
-    <svg viewBox="0 0 500 420" class="iberia-svg" role="img" aria-label="Mapa estilizado Cáceres a Valencia">
+    <svg viewBox="0 0 500 420" class="iberia-svg" role="group" aria-label="Mapa estilizado Cáceres a Valencia">
       <defs>
         <linearGradient id="routeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
           <stop offset="0%" stop-color="#67c3d8" />

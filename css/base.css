@@ -187,6 +187,25 @@ html, body {
   overflow-x: hidden;
   display: block;
   padding: 96px 48px 140px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(103, 195, 216, 0.35) transparent;
+}
+
+.view.view-scrollable::-webkit-scrollbar {
+  width: 8px;
+}
+
+.view.view-scrollable::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.view.view-scrollable::-webkit-scrollbar-thumb {
+  background: rgba(103, 195, 216, 0.28);
+  border-radius: 999px;
+}
+
+.view.view-scrollable::-webkit-scrollbar-thumb:hover {
+  background: rgba(103, 195, 216, 0.5);
 }
 
 .eyebrow {
@@ -259,4 +278,13 @@ h1, h2 {
   font-size: 11px;
   color: var(--accent-cyan);
   font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

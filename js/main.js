@@ -1,6 +1,6 @@
-import { initNavigation } from "./navigation.js";
+import { initNavigation, navigateToView } from "./navigation.js";
 import { initOdometer } from "./odometer.js";
-import { initShowcase } from "./showcase.js";
+import { initShowcase, navigateShowcaseSlide } from "./showcase.js";
 import { initExtras, isLightboxOpen, closeLightbox } from "./extras.js";
 import { initEngineModal, isEngineModalOpen, closeEngineModal } from "./engine3d.js";
 import { initRouteModal, isRouteModalOpen, closeRouteModal } from "./routeMap.js";
@@ -31,6 +31,11 @@ initShowcase();
 initExtras();
 initEngineModal();
 initRouteModal();
+
+const startJourneyBtn = document.getElementById("startJourneyBtn");
+startJourneyBtn?.addEventListener("click", () => {
+  navigateToView("view-viaje");
+});
 
 const volumeSlider = document.getElementById("globalVolume");
 const volumePct = document.getElementById("globalVolumePct");
@@ -75,10 +80,22 @@ document.addEventListener("keydown", (e) => {
     }
   }
 
+  const activeTag = document.activeElement?.tagName;
+  const isTyping = ["INPUT", "TEXTAREA", "SELECT"].includes(activeTag);
+  const anyModalOpen = isLightboxOpen() || isEngineModalOpen() || isRouteModalOpen();
+
+  if (!anyModalOpen && !isTyping) {
+    const viajeActive = document.getElementById("view-viaje")?.classList.contains("active");
+    if (viajeActive && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
+      e.preventDefault();
+      navigateShowcaseSlide(e.key === "ArrowLeft" ? -1 : 1);
+      return;
+    }
+  }
+
   if (e.code === "Space") {
-    const activeTag = document.activeElement?.tagName;
     if (["INPUT", "TEXTAREA", "BUTTON", "A", "SELECT"].includes(activeTag)) return;
-    if (isLightboxOpen() || isEngineModalOpen() || isRouteModalOpen()) return;
+    if (anyModalOpen) return;
     e.preventDefault();
     togglePlayPause();
   }

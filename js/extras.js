@@ -98,7 +98,7 @@ function renderGamesToTry() {
       const firstTrack = tracks[0] || { name: "Sin pista", album: "" };
 
       return `
-        <div class="wishlist-game-row ${reverseClass}" data-game-index="${gIdx}">
+        <div class="wishlist-game-row reveal-item ${reverseClass}" data-game-index="${gIdx}">
           <div class="wishlist-game-media">
             <img
               src="${game.img}"
@@ -196,6 +196,10 @@ function renderGamesToTry() {
       playTrack({
         src: track.src,
         owner: ownerId,
+        meta: {
+          title: track.name,
+          artist: game.title
+        },
         onCanvas: canvasEl,
         onPlayState: (playing) => setPlayUI(playing),
         onProgress: (current, duration, pct) => {
@@ -242,7 +246,7 @@ function renderPrintedPhotos() {
     .map(
       (p, idx) => `
       <figure
-        class="polaroid-item"
+        class="polaroid-item reveal-item"
         style="--rot: ${p.rot}"
         data-photo-index="${idx}"
         tabindex="0"
@@ -266,6 +270,36 @@ function renderPrintedPhotos() {
       }
     });
   });
+}
+
+// --- REVEAL SUAVE EN SCROLL ---
+function setupExtrasReveal() {
+  const viewExtras = document.getElementById("view-extras");
+  const revealEls = document.querySelectorAll("#view-extras .reveal-item");
+  if (!revealEls.length) return;
+
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (prefersReducedMotion || typeof IntersectionObserver === "undefined") {
+    revealEls.forEach((el) => el.classList.add("is-visible"));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    {
+      root: window.innerWidth > 1024 ? viewExtras : null,
+      threshold: 0.08
+    }
+  );
+
+  revealEls.forEach((el) => observer.observe(el));
 }
 
 // --- BUCKET LIST INTERACTIVA ---
@@ -304,7 +338,7 @@ function initBucketList() {
 
   let items = loadBucketState();
 
-  const renderBucket = () => {
+  const renderBucket = (justCompletedIdx = -1) => {
     const doneCount = items.filter((i) => i.done).length;
     if (counterEl) {
       counterEl.textContent = `${doneCount} / ${items.length} completados`;
@@ -314,7 +348,7 @@ function initBucketList() {
       .map(
         (item, idx) => `
         <li
-          class="bucket-row ${item.done ? "done" : ""}"
+          class="bucket-row ${item.done ? "done" : ""} ${idx === justCompletedIdx ? "just-completed" : ""}"
           data-bucket-index="${idx}"
           role="checkbox"
           aria-checked="${item.done ? "true" : "false"}"
@@ -325,6 +359,11 @@ function initBucketList() {
             <strong>${escapeHtml(item.title)}</strong>
             <span>${escapeHtml(item.subtitle || "Añadido a nuestra lista")}</span>
           </div>
+          ${
+            item.custom
+              ? `<button type="button" class="bucket-delete-btn" data-delete-index="${idx}" aria-label="Eliminar plan personalizado" title="Eliminar plan">✕</button>`
+              : ""
+          }
         </li>`
       )
       .join("");
@@ -332,9 +371,10 @@ function initBucketList() {
     listEl.querySelectorAll(".bucket-row").forEach((row) => {
       const idx = parseInt(row.dataset.bucketIndex, 10);
       const toggleItem = () => {
-        items[idx].done = !items[idx].done;
+        const nowDone = !items[idx].done;
+        items[idx].done = nowDone;
         saveBucketState(items);
-        renderBucket();
+        renderBucket(nowDone ? idx : -1);
       };
       row.addEventListener("click", toggleItem);
       row.addEventListener("keydown", (e) => {
@@ -342,6 +382,16 @@ function initBucketList() {
           e.preventDefault();
           toggleItem();
         }
+      });
+    });
+
+    listEl.querySelectorAll(".bucket-delete-btn").forEach((delBtn) => {
+      delBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const delIdx = parseInt(delBtn.dataset.deleteIndex, 10);
+        items.splice(delIdx, 1);
+        saveBucketState(items);
+        renderBucket();
       });
     });
   };
@@ -364,7 +414,8 @@ function initBucketList() {
       id: `custom-${Date.now()}`,
       title,
       subtitle: subtitle || "Nuevo plan por cumplir juntos.",
-      done: false
+      done: false,
+      custom: true
     });
     saveBucketState(items);
     if (titleInput) titleInput.value = "";
@@ -394,6 +445,7 @@ function escapeHtml(str) {
 export function initExtras() {
   renderGamesToTry();
   renderPrintedPhotos();
+  setupExtrasReveal();
   initBucketList();
   initLightboxControls();
 }

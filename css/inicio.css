@@ -97,6 +97,22 @@
   color: var(--accent-warm);
 }
 
+.odometer-live-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-top: 2px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+#nextAnniversaryNote {
+  color: var(--accent-warm);
+  font-size: 11px;
+}
+
 .odometer-footer {
   display: flex;
   align-items: center;
@@ -158,4 +174,27 @@
 
 .viaje-content-telemetry .body-text {
   max-width: 490px;
+}
+
+.start-journey-btn {
+  appearance: none;
+  margin-top: 6px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(103, 195, 216, 0.45);
+  background: rgba(103, 195, 216, 0.14);
+  color: var(--accent-cyan);
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.22s ease, color 0.22s ease, transform 0.22s ease;
+}
+
+.start-journey-btn:hover {
+  background: var(--accent-cyan);
+  color: #0b0d10;
+  transform: translateX(3px);
 }
