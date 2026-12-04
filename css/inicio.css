@@ -1,11 +1,9 @@
-/* --- CAPÍTULO 01: PORTADA · SALPICADERO 911 --- */
-.chapter-hero {
-  min-height: 100vh;
+/* --- SALA 01: PORTADA 911 --- */
+#sala-portada {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 96px 40px 104px;
-  overflow: hidden;
+  padding: 28px 40px 36px;
 }
 
 .bg-layer {
@@ -26,15 +24,15 @@
   inset: 0;
   background: linear-gradient(
     to bottom,
-    rgba(18, 18, 17, 0.35) 0%,
-    rgba(18, 18, 17, 0.36) 44%,
+    rgba(18, 18, 17, 0.25) 0%,
+    rgba(18, 18, 17, 0.34) 44%,
     rgba(18, 18, 17, 0.96) 100%
   );
 }
 
 .telemetry-corner {
   position: absolute;
-  top: 76px;
+  top: 20px;
   z-index: 2;
   font-family: var(--font-mono);
   font-size: 10px;
@@ -43,10 +41,10 @@
   pointer-events: none;
 }
 
-.telemetry-corner.is-tl { left: 40px; }
-.telemetry-corner.is-tr { right: 40px; }
+.telemetry-corner.is-tl { left: 32px; }
+.telemetry-corner.is-tr { right: 32px; }
 
-.viaje-content-telemetry {
+.portada-telemetry {
   position: relative;
   z-index: 2;
   width: 100%;
@@ -56,7 +54,7 @@
   grid-template-columns: auto 1fr;
   align-items: end;
   gap: 36px;
-  padding-top: 22px;
+  padding-top: 20px;
   border-top: 1px solid rgba(236, 230, 218, 0.16);
 }
 
@@ -70,14 +68,7 @@
   border: 1px solid var(--rule);
   border-bottom: 3px solid #090908;
   border-radius: 4px;
-  min-width: 270px;
-}
-
-.odometer-head-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  min-width: 264px;
 }
 
 .odometer-eyebrow {
@@ -86,32 +77,6 @@
   letter-spacing: 1.8px;
   text-transform: uppercase;
   color: var(--text-muted);
-}
-
-.engine-trigger-btn {
-  appearance: none;
-  background: var(--surface-raised);
-  border: 1px solid #3D3832;
-  border-bottom: 2px solid #090908;
-  border-radius: 2px;
-  padding: 4px 8px;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 1.2px;
-  color: var(--signal-orange);
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-}
-
-.engine-trigger-btn:hover {
-  background: var(--signal-orange);
-  border-color: var(--signal-orange);
-  color: #121211;
-}
-
-.engine-trigger-btn:active {
-  transform: translateY(1px);
-  border-bottom-width: 1px;
 }
 
 .odometer-frame {
@@ -197,7 +162,7 @@
 }
 
 /* --- COPY EDITORIAL DERECHA --- */
-.telemetry-copy-unit {
+.portada-copy {
   margin-left: auto;
   max-width: 560px;
   display: flex;
@@ -207,24 +172,24 @@
   gap: 10px;
 }
 
-.viaje-content-telemetry h1.main-title {
+.portada-copy h1.main-title {
   font-size: clamp(42px, 5vw, 62px);
   color: var(--paper);
 }
 
-.viaje-content-telemetry p.tagline {
+.portada-copy p.tagline {
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 3px;
   color: var(--lcd-amber);
 }
 
-.viaje-content-telemetry .body-text {
+.portada-copy .body-text {
   max-width: 490px;
   color: #C7BFB3;
 }
 
-.start-journey-btn {
+.enter-catalog-btn {
   appearance: none;
   margin-top: 6px;
   padding: 10px 20px;
@@ -240,11 +205,11 @@
   cursor: pointer;
 }
 
-.start-journey-btn:hover {
+.enter-catalog-btn:hover {
   background: #ff6236;
 }
 
-.start-journey-btn:active {
+.enter-catalog-btn:active {
   transform: translateY(1px);
   border-bottom-width: 1px;
 }

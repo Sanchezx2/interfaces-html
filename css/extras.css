@@ -1,145 +1,17 @@
-/* --- CAPÍTULO 02B: AVENTURAS PENDIENTES --- */
-.wishlist-block {
-  padding-top: 8px;
-}
-
-.wishlist-games-list {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.wishlist-game-row {
-  display: grid;
-  grid-template-columns: 180px 1fr 250px;
-  align-items: center;
-  gap: 22px;
-  padding: 16px;
-  border-radius: 3px;
-  background: var(--surface);
-  border: 1px solid var(--rule);
-}
-
-.wishlist-game-img {
-  width: 180px;
-  height: 112px;
-  object-fit: cover;
-  border-radius: 2px;
-  border: 1px solid #35302a;
-  display: block;
-}
-
-.wishlist-game-meta-top {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 4px;
-}
-
-.cat-serial {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  padding: 2px 6px;
-  background: #22201D;
-  border: 1px solid #38332D;
-  color: var(--lcd-amber);
-}
-
-.wishlist-game-meta-top .eyebrow {
-  margin-bottom: 0;
-}
-
-.wishlist-game-heading h3 {
-  font-family: var(--font-display);
-  font-size: 26px;
-  font-weight: 400;
-  color: var(--paper);
-  margin-bottom: 6px;
-}
-
-.wishlist-game-heading .body-text {
-  font-size: 14px;
-  line-height: 1.55;
-}
-
-.wishlist-game-radio-col {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 8px;
-  padding-left: 18px;
-  border-left: 1px solid var(--rule);
-}
-
-.radio-load-track {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--lcd-amber);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.radio-load-btn {
-  appearance: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 9px 12px;
-  border-radius: 2px;
-  border: 1px solid #3D3832;
-  border-bottom: 2px solid #090908;
-  background: #22201D;
-  color: var(--paper);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 1px;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.radio-load-btn:hover {
-  border-color: var(--signal-orange);
-}
-
-.radio-load-btn:active {
-  transform: translateY(1px);
-  border-bottom-width: 1px;
-}
-
-.radio-load-led {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #3a342c;
-}
-
-.radio-load-btn.is-active {
-  background: var(--signal-orange);
-  border-color: var(--signal-orange);
-  color: #121211;
-}
-
-.radio-load-btn.is-active .radio-load-led {
-  background: #121211;
-}
-
-/* --- CAPÍTULO 03: MURO EDITORIAL ASIMÉTRICO --- */
-.archive-head {
+/* --- SALA 03: FOTOTECA SX-70 (1:1 UNIFORME SIN CINTA FALSA) --- */
+.fototeca-head {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   gap: 20px;
   flex-wrap: wrap;
   padding-bottom: 18px;
-  margin-bottom: 32px;
+  margin-bottom: 28px;
   border-bottom: 1px solid var(--rule);
 }
 
-.archive-head .body-text {
-  max-width: 560px;
+.fototeca-head .body-text {
+  max-width: 540px;
   margin-top: 8px;
 }
 
@@ -181,110 +53,88 @@
   font-weight: 600;
 }
 
-.editorial-photo-wall {
+.sx70-grid {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 28px;
-  align-items: start;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 24px;
 }
 
-.polaroid-item {
-  position: relative;
-  grid-column: span 4;
-  background: #F2ECE1;
+.sx70-card {
+  background: #F1ECE1;
   color: var(--ink-dark);
-  padding: 12px 14px 28px;
+  padding: 14px 14px 18px;
   border-radius: 2px;
-  box-shadow: 0 16px 28px rgba(0, 0, 0, 0.68);
-  transform: rotate(var(--rot, 0deg));
+  border: 1px solid #D8D0C1;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.52);
+  display: flex;
+  flex-direction: column;
   cursor: pointer;
-  transition: transform 0.24s ease, box-shadow 0.24s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.polaroid-item.is-wide {
-  grid-column: span 7;
-}
-
-.polaroid-item.is-feature {
-  grid-column: span 5;
-}
-
-.editorial-photo-wall.is-filtered .polaroid-item {
-  grid-column: span 4;
-}
-
-.polaroid-item::before {
-  content: "";
-  position: absolute;
-  top: -10px;
-  left: 50%;
-  transform: translateX(-50%) rotate(-1.5deg);
-  width: 74px;
-  height: 18px;
-  background: rgba(226, 206, 152, 0.72);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.28);
-}
-
-.polaroid-item:hover,
-.polaroid-item:focus-visible {
-  transform: rotate(0deg) translateY(-5px);
-  box-shadow: 0 24px 36px rgba(0, 0, 0, 0.85);
+.sx70-card:hover,
+.sx70-card:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 32px rgba(0, 0, 0, 0.72);
   outline: 2px solid var(--signal-orange);
-  z-index: 4;
 }
 
-.polaroid-frame-code {
-  font-family: var(--font-mono);
-  font-size: 9px;
-  letter-spacing: 1.4px;
-  color: #6b6459;
-  margin-bottom: 6px;
-}
-
-.polaroid-img-wrap {
+.sx70-frame {
   width: 100%;
-  aspect-ratio: var(--aspect, 3 / 4);
+  aspect-ratio: 1 / 1;
   overflow: hidden;
-  background: #191715;
+  background: #171614;
+  border: 1px solid #CFC7B7;
 }
 
-.polaroid-img-wrap img {
+.sx70-frame img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: var(--photo-pos, center 20%);
+  object-position: var(--photo-pos, 50% 20%);
   display: block;
 }
 
-.polaroid-note {
-  margin-top: 12px;
+.sx70-caption {
+  padding-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 76px;
+}
+
+.sx70-note {
   font-family: 'Caveat', cursive;
-  font-size: 25px;
+  font-size: 23px;
   line-height: 1.08;
   color: #1F2433;
 }
 
-.polaroid-subnote {
-  margin-top: 4px;
+.sx70-meta {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 9px;
   letter-spacing: 1px;
   text-transform: uppercase;
-  color: #5E584F;
+  color: #6B6459;
 }
 
-/* --- CAPÍTULO 04: TALLER DE PLANES --- */
+/* --- SALA 04: TALLER (RULETA + PASES DE PADDOCK + REGALO C++) --- */
 .taller-stack {
   display: flex;
   flex-direction: column;
-  gap: 56px;
+  gap: 36px;
 }
 
-.taller-panel {
+.taller-block {
   background: var(--surface);
   border: 1px solid var(--rule);
   border-radius: 4px;
-  padding: 30px;
+  padding: 28px;
 }
 
 /* Selector Mecánico de Planes (Ruleta) */
@@ -407,7 +257,7 @@
 /* Pases de Paddock (Vales en papel hueso) */
 .paddock-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 20px;
 }
 
@@ -537,49 +387,8 @@
   cursor: default;
 }
 
-/* Reveal suave en scroll */
-.reveal-item {
-  opacity: 0;
-  transform: translateY(12px);
-  transition: opacity 0.4s ease, transform 0.4s ease;
-}
-
-.reveal-item.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.polaroid-item.reveal-item {
-  transform: rotate(var(--rot, 0deg)) translateY(12px);
-}
-
-.polaroid-item.reveal-item.is-visible {
-  transform: rotate(var(--rot, 0deg));
-}
-
-.polaroid-item.reveal-item.is-visible:hover,
-.polaroid-item.reveal-item.is-visible:focus-visible {
-  transform: rotate(0deg) translateY(-5px);
-}
-
-/* --- CAPÍTULO 05: REGALO · MANUAL TÉCNICO C++ --- */
-.chapter-regalo {
-  background-color: var(--bg-dark);
-  background-image:
-    linear-gradient(rgba(236, 230, 218, 0.024) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(236, 230, 218, 0.024) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-
-.chapter-regalo h2 {
-  margin-bottom: 24px;
-}
-
+/* Regalo C++ */
 .gift-panel {
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  border-radius: 4px;
-  padding: 34px;
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
   align-items: center;
@@ -699,4 +508,33 @@
 
 .spec-table dd.is-accent {
   color: var(--lcd-amber);
+}
+
+/* Pie discreto con botón oculto de reset */
+.taller-colophon {
+  padding: 8px 4px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 1.6px;
+  color: #6B6459;
+}
+
+.secret-reset-btn {
+  appearance: none;
+  background: transparent;
+  border: none;
+  color: #4D4841;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 1.4px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.secret-reset-btn:hover {
+  color: var(--signal-orange);
 }

@@ -2,7 +2,6 @@ let initialized = false;
 let initializing = false;
 let isRunning = false;
 let rafId = null;
-
 let sceneApi = null;
 
 function updateRpmReadout(rpmSlider, rpmReadout) {
@@ -12,8 +11,21 @@ function updateRpmReadout(rpmSlider, rpmReadout) {
   rpmReadout.classList.toggle("is-redline", rpm >= 7500);
 }
 
-async function initThreeScene(container, rpmSlider) {
-  if (initialized || initializing) return;
+export async function mountEngine3D(container, rpmSlider, rpmReadout) {
+  if (!container) return;
+
+  updateRpmReadout(rpmSlider, rpmReadout);
+  if (!container.dataset.rpmBound && rpmSlider) {
+    container.dataset.rpmBound = "1";
+    rpmSlider.addEventListener("input", () => updateRpmReadout(rpmSlider, rpmReadout));
+  }
+
+  if (initialized) {
+    startEngineLoop();
+    return;
+  }
+  if (initializing) return;
+
   initializing = true;
   container.innerHTML = '<div class="engine-status">Cargando motor bóxer 3D...</div>';
 
@@ -27,7 +39,7 @@ async function initThreeScene(container, rpmSlider) {
 
     const scene = new THREE.Scene();
     const width = container.clientWidth || 560;
-    const height = container.clientHeight || 360;
+    const height = container.clientHeight || 340;
 
     const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
     camera.position.set(5.2, 3.4, 5.8);
@@ -136,7 +148,7 @@ async function initThreeScene(container, rpmSlider) {
 
     const resize = () => {
       const w = container.clientWidth || 560;
-      const h = container.clientHeight || 360;
+      const h = container.clientHeight || 340;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
@@ -200,45 +212,10 @@ async function initThreeScene(container, rpmSlider) {
   }
 }
 
-export function isEngineModalOpen() {
-  const modal = document.getElementById("engineModal");
-  return Boolean(modal && !modal.hidden);
+export function startEngineLoop() {
+  sceneApi?.start();
 }
 
-export function closeEngineModal() {
-  const modal = document.getElementById("engineModal");
-  if (!modal) return;
-  modal.hidden = true;
+export function pauseEngineLoop() {
   sceneApi?.pause();
-}
-
-export function initEngineModal() {
-  const openBtn = document.getElementById("openEngineBtn");
-  const modal = document.getElementById("engineModal");
-  const closeBtn = document.getElementById("closeEngineModal");
-  const container = document.getElementById("motor-canvas");
-  const rpmSlider = document.getElementById("rpmSlider");
-  const rpmReadout = document.getElementById("rpmReadout");
-
-  if (!openBtn || !modal || !container) return;
-
-  updateRpmReadout(rpmSlider, rpmReadout);
-
-  rpmSlider?.addEventListener("input", () => {
-    updateRpmReadout(rpmSlider, rpmReadout);
-  });
-
-  openBtn.addEventListener("click", () => {
-    modal.hidden = false;
-    if (initialized) {
-      sceneApi?.start();
-    } else {
-      initThreeScene(container, rpmSlider);
-    }
-  });
-
-  closeBtn?.addEventListener("click", closeEngineModal);
-  modal.addEventListener("click", (e) => {
-    if (e.target === modal) closeEngineModal();
-  });
 }

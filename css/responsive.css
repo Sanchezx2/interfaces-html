@@ -1,136 +1,114 @@
-/* --- RESPONSIVE RESTOMOD CONTINUO --- */
+/* --- RESPONSIVE 4 SALAS RESTOMOD --- */
 @media (max-width: 1024px) {
   .topbar {
-    padding: 12px 16px;
+    height: auto;
+    padding: 10px 16px;
     flex-wrap: wrap;
     gap: 10px;
   }
 
-  .chapter-nav {
+  .brand {
+    font-size: 18px;
+  }
+
+  .sala-nav {
     order: 3;
     width: 100%;
     overflow-x: auto;
   }
 
-  .chapter-link {
+  .sala-link {
     flex: 1;
-    white-space: nowrap;
     text-align: center;
-    padding: 7px 8px;
+    padding: 7px 6px;
+  }
+
+  .salas-wrapper {
+    top: 94px;
+    bottom: 92px;
+  }
+
+  .sala.sala-scrollable {
+    padding: 20px 16px 32px;
+  }
+
+  #sala-portada {
+    padding: 20px 18px 26px;
   }
 
   .telemetry-corner {
     display: none;
   }
 
-  .chapter {
-    padding: 112px 18px 56px;
-    scroll-margin-top: 100px;
-  }
-
-  .chapter-hero {
-    min-height: 100vh;
-    padding: 124px 18px 130px;
-  }
-
-  .viaje-content-telemetry {
+  .portada-telemetry {
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: 20px;
     text-align: center;
   }
 
   .odometer-unit {
     margin: 0 auto;
     width: 100%;
-    max-width: 340px;
+    max-width: 320px;
   }
 
-  .telemetry-copy-unit {
+  .portada-copy {
     margin: 0 auto;
     align-items: center;
     text-align: center;
   }
 
-  .viaje-editorial {
-    padding: 18px;
+  /* Catálogo apilado en móvil */
+  #sala-catalogo {
+    overflow-y: auto;
   }
 
-  .showcase-header {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .showcase-reel {
-    justify-content: flex-start;
-    gap: 12px;
-  }
-
-  .showcase-stage {
-    grid-template-columns: 1fr;
-    text-align: center;
-  }
-
-  .showcase-copy,
-  .showcase-quote-box {
-    max-width: 100%;
-    align-items: center;
-    text-align: center;
-  }
-
-  .track-preset-panel {
-    width: 100%;
-    text-align: left;
-  }
-
-  .showcase-visual {
-    height: 36vh;
-  }
-
-  .showcase-giant-name {
-    position: relative;
-    bottom: auto;
-    left: auto;
-    transform: none;
-    max-width: 100%;
-    margin-top: 10px;
-  }
-
-  .concert-gallery {
-    width: 280px;
-    height: 210px;
-    margin: 10px auto 24px;
-  }
-
-  .showcase-nav-arrow {
-    display: none;
-  }
-
-  .wishlist-game-row {
+  .catalog-layout {
+    height: auto;
     grid-template-columns: 1fr;
   }
 
-  .wishlist-game-img {
-    width: 100%;
-    height: 170px;
+  .catalog-sidebar {
+    border-right: none;
+    border-bottom: 1px solid var(--rule);
   }
 
-  .wishlist-game-radio-col {
-    padding-left: 0;
-    padding-top: 12px;
-    border-left: none;
-    border-top: 1px solid var(--rule);
+  .catalog-list {
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0;
   }
 
-  .editorial-photo-wall {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .catalog-list-item {
+    width: auto;
+    border-bottom: none;
+    border-right: 1px solid var(--rule);
+    padding: 10px 14px;
+    white-space: nowrap;
+  }
+
+  .catalog-list-item.active {
+    box-shadow: inset 0 -2px 0 var(--signal-orange);
+  }
+
+  .catalog-stage-wrap {
+    height: auto;
+    overflow: visible;
+    padding: 20px 16px 32px;
+  }
+
+  .catalog-stage-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .catalog-media-box.is-cutout {
+    height: 250px;
+  }
+
+  .sx70-grid {
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
     gap: 18px;
-  }
-
-  .polaroid-item,
-  .polaroid-item.is-wide,
-  .polaroid-item.is-feature,
-  .editorial-photo-wall.is-filtered .polaroid-item {
-    grid-column: span 1;
   }
 
   .gearbox-roulette {
@@ -139,21 +117,24 @@
 
   .gift-panel {
     grid-template-columns: 1fr;
-    padding: 22px;
   }
 
-  .route-modal-body {
-    grid-template-columns: 1fr;
+  .taller-block {
+    padding: 20px;
   }
 
-  .roadbook-sheet-host {
-    border-right: none;
-    border-bottom: 1px solid #CFC7B7;
-  }
-
-  .roadbook-top-bar {
+  .taller-colophon {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .chassis-modal-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .cert-grid {
+    grid-template-columns: 1fr;
   }
 
   .motor-canvas-wrap {
@@ -175,55 +156,25 @@
     font-size: 18px;
   }
 
-  .site-colophon {
-    padding: 20px 18px 24px;
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .editorial-flow {
-    padding-bottom: 165px;
-  }
-
+  /* Radio global en móvil */
   .blaupunkt-console {
-    bottom: 8px;
-    width: calc(100vw - 16px);
+    height: 92px;
   }
 
   .bp-shell {
     grid-template-columns: 1fr;
-    gap: 8px;
-    padding: 8px 10px;
+    gap: 6px;
+    padding: 6px 12px;
   }
 
-  .bp-brand-col {
-    display: none;
-  }
-
+  .bp-brand-col,
   .bp-visualizer,
-  .bp-next {
+  .bp-next,
+  .console-volume {
     display: none;
   }
 
   .bp-controls {
     justify-content: space-between;
-  }
-
-  .console-volume {
-    padding-left: 0;
-    border-left: none;
-    padding-top: 6px;
-    border-top: 1px solid var(--rule);
-    justify-content: space-between;
-  }
-
-  .console-volume input[type="range"] {
-    flex: 1;
-  }
-}
-
-@media (max-width: 600px) {
-  .editorial-photo-wall {
-    grid-template-columns: 1fr;
   }
 }

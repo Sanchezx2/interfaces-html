@@ -22,31 +22,13 @@
   --font-mono: 'IBM Plex Mono', monospace;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
 html, body {
   width: 100%;
-  min-height: 100%;
+  height: 100%;
   background-color: var(--bg-dark);
   color: var(--text-main);
   font-family: var(--font-sans);
-  overflow-x: hidden;
-  scrollbar-width: thin;
-  scrollbar-color: #3D3832 var(--bg-dark);
-}
-
-body::-webkit-scrollbar {
-  width: 8px;
-}
-
-body::-webkit-scrollbar-track {
-  background: var(--bg-dark);
-}
-
-body::-webkit-scrollbar-thumb {
-  background: #3D3832;
+  overflow: hidden;
 }
 
 /* Grano analógico sutil */
@@ -55,7 +37,7 @@ body::-webkit-scrollbar-thumb {
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  opacity: 0.036;
+  opacity: 0.032;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -64,47 +46,36 @@ body::-webkit-scrollbar-thumb {
   background-size: 5px 5px;
 }
 
-/* --- CABECERA SÓLIDA CON ÍNDICE DE CAPÍTULOS --- */
+/* --- CABECERA LIMPIA DE UNA LÍNEA (54PX) --- */
 .topbar {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
-  padding: 12px 36px;
+  height: 54px;
+  padding: 0 32px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 16px;
   z-index: 30;
-  background: rgba(18, 18, 17, 0.96);
+  background: var(--bg-dark);
   border-bottom: 1px solid var(--rule);
-}
-
-.brand-block {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
 }
 
 .brand {
   font-family: var(--font-display);
   font-size: 21px;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.4px;
   color: var(--text-main);
+  white-space: nowrap;
 }
 
 .brand .dot {
   color: var(--signal-orange);
 }
 
-.brand-serial {
-  font-family: var(--font-mono);
-  font-size: 9px;
-  letter-spacing: 2px;
-  color: var(--text-muted);
-}
-
-.chapter-nav {
+.sala-nav {
   display: flex;
   align-items: center;
   border: 1px solid var(--rule);
@@ -112,36 +83,37 @@ body::-webkit-scrollbar-thumb {
   border-radius: 3px;
 }
 
-.chapter-link {
+.sala-link {
   appearance: none;
   border: none;
   border-right: 1px solid var(--rule);
   background: transparent;
-  padding: 7px 12px;
+  padding: 7px 14px;
   font-family: var(--font-mono);
   font-size: 10px;
   letter-spacing: 1.2px;
   text-transform: uppercase;
   color: var(--text-muted);
   cursor: pointer;
-  transition: color 0.18s ease, background-color 0.18s ease;
+  white-space: nowrap;
+  transition: color 0.16s ease, background-color 0.16s ease;
 }
 
-.chapter-link:last-child {
+.sala-link:last-child {
   border-right: none;
 }
 
-.chapter-link span {
+.sala-link span {
   color: var(--signal-orange);
-  margin-right: 4px;
+  margin-right: 5px;
 }
 
-.chapter-link:hover {
+.sala-link:hover {
   color: var(--paper);
   background: var(--surface-raised);
 }
 
-.chapter-link.active {
+.sala-link.active {
   background: var(--paper);
   color: var(--ink-dark);
   font-weight: 600;
@@ -152,8 +124,8 @@ body::-webkit-scrollbar-thumb {
   appearance: none;
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  padding: 7px 12px;
+  gap: 8px;
+  padding: 6px 11px;
   background: var(--surface);
   border: 1px solid #3D3832;
   border-bottom: 2px solid #090908;
@@ -161,9 +133,10 @@ body::-webkit-scrollbar-thumb {
   color: var(--text-main);
   font-family: var(--font-mono);
   font-size: 10px;
-  letter-spacing: 1.3px;
+  letter-spacing: 1.2px;
+  white-space: nowrap;
   cursor: pointer;
-  transition: border-color 0.2s ease, transform 0.12s ease;
+  transition: border-color 0.18s ease, transform 0.12s ease;
 }
 
 .chassis-plate:hover {
@@ -184,23 +157,54 @@ body::-webkit-scrollbar-thumb {
   flex-shrink: 0;
 }
 
-/* --- FLUJO EDITORIAL VERTICAL --- */
-.editorial-flow {
-  position: relative;
+/* --- SISTEMA DE 4 SALAS --- */
+.salas-wrapper {
+  position: fixed;
+  top: 54px;
+  left: 0;
+  right: 0;
+  bottom: 58px;
   z-index: 2;
-  width: 100%;
-  padding-bottom: 108px;
+  overflow: hidden;
 }
 
-.chapter {
-  position: relative;
-  width: 100%;
-  padding: 96px 40px 72px;
-  border-bottom: 1px solid var(--rule);
-  scroll-margin-top: 62px;
+.sala {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.28s ease, visibility 0.28s ease;
+  overflow: hidden;
 }
 
-.chapter-inner {
+.sala.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.sala.sala-scrollable {
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 36px 36px 48px;
+  scrollbar-width: thin;
+  scrollbar-color: #3D3832 var(--bg-dark);
+}
+
+.sala.sala-scrollable::-webkit-scrollbar {
+  width: 8px;
+}
+
+.sala.sala-scrollable::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+
+.sala.sala-scrollable::-webkit-scrollbar-thumb {
+  background: #3D3832;
+}
+
+.sala-inner {
   width: 100%;
   max-width: 1180px;
   margin: 0 auto;
@@ -210,7 +214,7 @@ body::-webkit-scrollbar-thumb {
   display: inline-block;
   font-family: var(--font-mono);
   font-size: 11px;
-  letter-spacing: 2.4px;
+  letter-spacing: 2.2px;
   text-transform: uppercase;
   color: var(--signal-orange);
   margin-bottom: 6px;
@@ -224,13 +228,13 @@ h1, h2 {
   color: var(--paper);
 }
 
-.chapter h2 {
-  font-size: clamp(32px, 3.6vw, 46px);
+h2 {
+  font-size: clamp(32px, 3.4vw, 44px);
 }
 
 .body-text {
   font-size: 15px;
-  line-height: 1.7;
+  line-height: 1.68;
   color: var(--text-muted);
   font-weight: 400;
 }
@@ -241,8 +245,8 @@ h1, h2 {
   justify-content: space-between;
   gap: 24px;
   flex-wrap: wrap;
-  padding-bottom: 18px;
-  margin-bottom: 24px;
+  padding-bottom: 16px;
+  margin-bottom: 22px;
   border-bottom: 1px solid var(--rule);
 }
 
@@ -250,73 +254,51 @@ h1, h2 {
   max-width: 480px;
 }
 
-/* --- COLOFÓN Y RESET DISCRETO --- */
-.site-colophon {
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 28px 40px 24px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 1.8px;
-  color: #6B6459;
-}
-
-.secret-reset-btn {
-  appearance: none;
-  background: transparent;
-  border: none;
-  color: #5C564D;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 1.6px;
-  cursor: pointer;
-  transition: color 0.2s ease;
-}
-
-.secret-reset-btn:hover {
-  color: var(--signal-orange);
-}
-
-/* --- RADIO GLOBAL ÚNICA BLAUPUNKT SQR-21 --- */
+/* --- RADIO GLOBAL 1-DIN BLAUPUNKT SQR-21 (FIJA ABAJO, ~58PX) --- */
 .blaupunkt-console {
   position: fixed;
-  bottom: 14px;
-  left: 50%;
-  transform: translateX(-50%);
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 58px;
   z-index: 40;
-  width: min(1120px, calc(100vw - 24px));
-  background: #181614;
-  border: 1px solid #38332D;
-  border-bottom: 3px solid #090908;
-  border-radius: 4px;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.72);
-  overflow: hidden;
+  background: #171513;
+  border-top: 1px solid #35302a;
+  display: flex;
+  flex-direction: column;
+}
+
+.bp-progress-bar {
+  width: 100%;
+  height: 3px;
+  background: #241f14;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.bp-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--lcd-amber), var(--signal-orange));
+  transition: width 0.15s linear;
 }
 
 .bp-shell {
+  flex: 1;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto auto;
   align-items: center;
   gap: 14px;
-  padding: 8px 14px;
+  padding: 0 24px;
+  min-height: 0;
 }
 
 .bp-brand-col {
   display: flex;
-  flex-direction: column;
-  gap: 5px;
-  padding-right: 12px;
-  border-right: 1px solid var(--rule);
-}
-
-.bp-brand-top {
-  display: flex;
   align-items: center;
   gap: 7px;
+  padding-right: 12px;
+  border-right: 1px solid var(--rule);
 }
 
 .radio-led {
@@ -343,17 +325,12 @@ h1, h2 {
   white-space: nowrap;
 }
 
-.bp-grill {
-  width: 100%;
-  height: 9px;
-}
-
 .bp-lcd {
   display: flex;
   align-items: center;
   gap: 10px;
   min-width: 0;
-  padding: 6px 10px;
+  padding: 4px 10px;
   background: var(--lcd-bg);
   border: 1px solid #352D1E;
   box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.85);
@@ -361,8 +338,8 @@ h1, h2 {
 }
 
 .bp-cover {
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
   object-fit: cover;
   border-radius: 2px;
   border: 1px solid #352D1E;
@@ -376,6 +353,9 @@ h1, h2 {
 .bp-meta {
   flex: 1;
   min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
 }
 
 .bp-track {
@@ -407,9 +387,8 @@ h1, h2 {
 
 .bp-time-col {
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 2px;
+  align-items: center;
+  gap: 10px;
   flex-shrink: 0;
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
@@ -423,7 +402,7 @@ h1, h2 {
 .bp-next {
   font-size: 9px;
   color: #9f7c3c;
-  max-width: 150px;
+  max-width: 140px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -538,24 +517,7 @@ h1, h2 {
   color: var(--text-muted);
 }
 
-.bp-progress-bar {
-  width: 100%;
-  height: 4px;
-  background: #241f14;
-  cursor: pointer;
-}
-
-.bp-progress-fill {
-  height: 100%;
-  width: 0%;
-  background: linear-gradient(90deg, var(--lcd-amber), var(--signal-orange));
-  transition: width 0.15s linear;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

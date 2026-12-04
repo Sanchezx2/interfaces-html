@@ -1,24 +1,24 @@
-import { initNavigation, navigateToChapter } from "./navigation.js";
+import { initNavigation, navigateToSala } from "./navigation.js";
 import { initOdometer } from "./odometer.js";
-import { initShowcase, navigateShowcaseSlide, isCinemaMode, exitCinemaMode } from "./showcase.js";
-import { initExtras, isLightboxOpen, closeLightbox } from "./extras.js";
-import { initEngineModal, isEngineModalOpen, closeEngineModal } from "./engine3d.js";
-import { initRouteModal, isRouteModalOpen, closeRouteModal } from "./routeMap.js";
+import { initCatalog } from "./catalog.js";
+import { initFototeca, isLightboxOpen, closeLightbox } from "./fototeca.js";
+import { initWorkshop } from "./workshop.js";
+import { initChassisModal, isChassisModalOpen, closeChassisModal } from "./chassisModal.js";
 import { initCarRadio } from "./carRadio.js";
 import { getMasterVolume, setMasterVolume, togglePlayPause } from "./audioPlayer.js";
 import { showToast } from "./toast.js";
 
 initNavigation();
 initOdometer();
-initShowcase();
-initExtras();
-initEngineModal();
-initRouteModal();
+initCatalog();
+initFototeca();
+initWorkshop();
+initChassisModal();
 initCarRadio();
 
-const startJourneyBtn = document.getElementById("startJourneyBtn");
-startJourneyBtn?.addEventListener("click", () => {
-  navigateToChapter("cap-viaje");
+const enterCatalogBtn = document.getElementById("enterCatalogBtn");
+enterCatalogBtn?.addEventListener("click", () => {
+  navigateToSala("sala-catalogo");
 });
 
 const volumeSlider = document.getElementById("globalVolume");
@@ -54,35 +54,16 @@ document.addEventListener("keydown", (e) => {
       closeLightbox();
       return;
     }
-    if (isEngineModalOpen()) {
-      closeEngineModal();
-      return;
-    }
-    if (isRouteModalOpen()) {
-      closeRouteModal();
-      return;
-    }
-    if (isCinemaMode()) {
-      exitCinemaMode();
-      return;
-    }
-  }
-
-  const activeTag = document.activeElement?.tagName;
-  const isTyping = ["INPUT", "TEXTAREA", "SELECT"].includes(activeTag);
-  const anyModalOpen = isLightboxOpen() || isEngineModalOpen() || isRouteModalOpen();
-
-  if (!anyModalOpen && !isTyping && isCinemaMode()) {
-    if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
-      e.preventDefault();
-      navigateShowcaseSlide(e.key === "ArrowLeft" ? -1 : 1);
+    if (isChassisModalOpen()) {
+      closeChassisModal();
       return;
     }
   }
 
   if (e.code === "Space") {
+    const activeTag = document.activeElement?.tagName;
     if (["INPUT", "TEXTAREA", "BUTTON", "A", "SELECT"].includes(activeTag)) return;
-    if (anyModalOpen) return;
+    if (isLightboxOpen() || isChassisModalOpen()) return;
     e.preventDefault();
     togglePlayPause();
   }

@@ -1,20 +1,56 @@
-export const showcaseData = {
-  juegos: [
+/* ============================================================================
+   GUÍA RÁPIDA — CÓMO AÑADIR JUEGOS O ARTISTAS (js/data/catalog.js)
+   ============================================================================
+   El Catálogo tiene 3 colecciones: "jugamos", "pendientes" y "musica".
+   Puedes añadir tantas fichas como quieras dentro de cualquiera de ellas;
+   el índice lateral hace scroll automáticamente sin romper el diseño.
+
+   PLANTILLA PARA COPIAR Y PEGAR DENTRO DE "jugamos", "pendientes" o "musica":
+   {
+     id: "nombre-unico",                 // Sin espacios ni tildes
+     label: "Nombre en la lista",        // Texto corto que sale en el índice izquierdo
+     subtitle: "CATEGORÍA · DETALLE",    // Línea pequeña encima del título
+     title: "TÍTULO PRINCIPAL",          // Titular grande de la ficha
+     desc: "Tu descripción aquí...",     // Párrafo de texto principal
+     quote: "“Tu cita o broma aquí”",    // Frase destacada arriba a la derecha
+     tag: "ETIQUETA",                    // Etiqueta corta bajo la cita
+     mediaType: "cover",                 // "cover" (imagen normal) o "cutout" (PNG sin fondo)
+     image: "assets/images/tu-foto.jpg", // Ruta de la imagen
+     focus: "50% 25%",                   // Encuadre si usas "cover" (ej. "50% 15%" para caras)
+     player: {
+       cover: "assets/images/icono.jpg", // Carátula pequeña para la radio
+       tracks: [
+         {
+           name: "Nombre de la canción",
+           album: "Álbum o juego",
+           src: "assets/audio/archivo.mp3",
+           quote: "“Cita opcional al sonar esta pista”",
+           note: "Texto opcional al sonar esta pista"
+         }
+       ]
+     }
+   }
+   ============================================================================ */
+
+export const CATALOG_CATEGORIES = [
+  { id: "jugamos", label: "JUGAMOS" },
+  { id: "pendientes", label: "POR PROBAR" },
+  { id: "musica", label: "MÚSICA" }
+];
+
+export const catalogData = {
+  jugamos: [
     {
+      id: "apex-lifeline",
       label: "Apex · Lifeline",
-      accent: "224, 90, 71",
-      watermark: "APEX",
       subtitle: "APEX LEGENDS · APOYO",
       title: "APOYO TÁCTICO",
       desc: "Echándome unas risas con mi support favorito.",
-      giantName: "LIFELINE",
       quote: "“La curita del equipo.”",
       tag: "NUESTRAS PARTIDAS",
-      img: "assets/images/lifeline-cutout.png",
-      posX: "50%",
-      posY: "0%",
-      offsetY: "-60px",
-      zoom: 1.55,
+      mediaType: "cutout",
+      image: "assets/images/lifeline-cutout.png",
+      focus: "50% 10%",
       player: {
         cover: "assets/images/iconoApex.jpg",
         tracks: [
@@ -50,20 +86,16 @@ export const showcaseData = {
       }
     },
     {
+      id: "valorant-clove",
       label: "Valorant · Clove",
-      accent: "180, 108, 255",
-      watermark: "VALORANT",
       subtitle: "VALORANT · CONTROLADOR",
       title: "SIN MIEDO AL CLUTCH",
       desc: "El corazón a mil viéndote jugar.",
-      giantName: "CLOVE",
       quote: "“Aún no he terminado.”",
       tag: "DUO EN RANKED",
-      img: "assets/images/clove-cutout.png",
-      posX: "50%",
-      posY: "12%",
-      offsetY: "0px",
-      zoom: 1.45,
+      mediaType: "cutout",
+      image: "assets/images/clove-cutout.png",
+      focus: "50% 12%",
       player: {
         cover: "assets/images/iconoValorant.jpg",
         tracks: [
@@ -92,20 +124,16 @@ export const showcaseData = {
       }
     },
     {
+      id: "overwatch-mercy",
       label: "Overwatch · Mercy",
-      accent: "242, 193, 78",
-      watermark: "OVERWATCH",
       subtitle: "OVERWATCH · APOYO",
       title: "SIEMPRE EN EL AIRE",
       desc: "Volando de punta a punta del mapa para que nadie caiga en mitad del combate.",
-      giantName: "MERCY",
       quote: "“Los héroes nunca mueren.”",
       tag: "EQUIPO IMPARABLE",
-      img: "assets/images/mercy-cutout.png",
-      posX: "50%",
-      posY: "0%",
-      offsetY: "0px",
-      zoom: 1.3,
+      mediaType: "cutout",
+      image: "assets/images/mercy-cutout.png",
+      focus: "50% 10%",
       player: {
         cover: "assets/images/iconoOverwatch.jpg",
         tracks: [
@@ -120,20 +148,16 @@ export const showcaseData = {
       }
     },
     {
-      label: "League of Legends · Caitlyn",
-      accent: "74, 168, 255",
-      watermark: "LEAGUE OF LEGENDS",
+      id: "lol-caitlyn",
+      label: "LoL · Caitlyn",
       subtitle: "LEAGUE OF LEGENDS · TIRADORA",
       title: "TIRO DE PRECISIÓN",
       desc: "Y me vuelven a matar, p*to",
-      giantName: "CAITLYN",
       quote: "“Y me vuelven a matar, p*to”",
       tag: "ADC diff",
-      img: "assets/images/caitlyn-cutout.png",
-      posX: "50%",
-      posY: "12%",
-      offsetY: "0px",
-      zoom: 1.05,
+      mediaType: "cutout",
+      image: "assets/images/caitlyn-cutout.png",
+      focus: "50% 12%",
       player: {
         cover: "assets/images/iconoLOL.png",
         tracks: [
@@ -162,24 +186,160 @@ export const showcaseData = {
       }
     }
   ],
+
+  pendientes: [
+    {
+      id: "skyrim",
+      label: "Skyrim",
+      subtitle: "MUNDO ABIERTO · FANTASÍA",
+      title: "The Elder Scrolls V: Skyrim",
+      desc: "Perdernos por montañas nevadas, auroras boreales y misiones secundarias que salen solas mientras suena su banda sonora.",
+      quote: "“El mundo entero por explorar.”",
+      tag: "AVENTURA PENDIENTE",
+      mediaType: "cover",
+      image: "assets/images/Skyrim.jpeg",
+      focus: "50% 30%",
+      player: {
+        cover: "assets/images/iconoSkyrim.jpg",
+        tracks: [
+          {
+            name: "Dragonborn (Dovakin)",
+            album: "Skyrim OST · Jeremy Soule",
+            src: "assets/audio/SkyrimTheSongoftheDragonborn.mp3"
+          },
+          {
+            name: "Secunda",
+            album: "Skyrim OST · Noche en Tamriel",
+            src: "assets/audio/Secunda.mp3"
+          }
+        ]
+      }
+    },
+    {
+      id: "cyberpunk-2077",
+      label: "Cyberpunk 2077",
+      subtitle: "MUNDO ABIERTO · FUTURISTA",
+      title: "Cyberpunk 2077",
+      desc: "Me encantaría recorrer Night City contigo, con su música de fondo y sus luces de neón. Una historia que nos atrapa.",
+      quote: "“Night City nos espera.”",
+      tag: "AVENTURA PENDIENTE",
+      mediaType: "cover",
+      image: "assets/images/Cyberpunk2077.jpg",
+      focus: "50% 30%",
+      player: {
+        cover: "assets/images/iconoCyberpunk.jpg",
+        tracks: [
+          {
+            name: "I Really Want to Stay At Your House",
+            album: "Cyberpunk: Edgerunners",
+            src: "assets/audio/CyberpunkEdgerunnerIReallyWanttoStayAtYourHouse.mp3"
+          }
+        ]
+      }
+    },
+    {
+      id: "starcraft-ii",
+      label: "StarCraft II",
+      subtitle: "RTS · FUTURISTA",
+      title: "Starcraft II",
+      desc: "Mejor RTS de la historia, me encantaría enseñarte a jugarlo :)",
+      quote: "“Tutorial VIP de estrategia.”",
+      tag: "AVENTURA PENDIENTE",
+      mediaType: "cover",
+      image: "assets/images/StarcraftII.png",
+      focus: "50% 30%",
+      player: {
+        cover: "assets/images/iconoStarcraftII.jpg",
+        tracks: [
+          {
+            name: "StarCraft - Terran Theme 1",
+            album: "Blizzard Entertainment · StarCraft II",
+            src: "assets/audio/StarCraft-TerranTheme1.mp3"
+          }
+        ]
+      }
+    },
+    {
+      id: "titanfall-2",
+      label: "Titanfall 2",
+      subtitle: "SHOOTER · FUTURISTA",
+      title: "Titanfall 2",
+      desc: "Una de las mejores campañas shooter de la historia, con parkour, titanes y una historia que te atrapa desde el primer minuto.",
+      quote: "“Protocolo 3: proteger al piloto.”",
+      tag: "AVENTURA PENDIENTE",
+      mediaType: "cover",
+      image: "assets/images/Titanfall2.jpg",
+      focus: "50% 30%",
+      player: {
+        cover: "assets/images/iconoTitanfall2.webp",
+        tracks: [
+          {
+            name: "Titanfall 2 - Soundtrack",
+            album: "Electronic Arts · Titanfall 2",
+            src: "assets/audio/Titanfall2Soundtrack.mp3"
+          }
+        ]
+      }
+    },
+    {
+      id: "battlefront-ii",
+      label: "Battlefront II",
+      subtitle: "CIENCIA FICCIÓN · FUTURISTA",
+      title: "STAR WARS: BATTLEFRONT II",
+      desc: "Me encantó jugarlo contigo y tengo ganas de jugar al 3º",
+      quote: "“Que la fuerza nos acompañe.”",
+      tag: "AVENTURA PENDIENTE",
+      mediaType: "cover",
+      image: "assets/images/STARWARSBattlefrontII.jpeg",
+      focus: "50% 30%",
+      player: {
+        cover: "assets/images/iconoSTARWARSBattlefrontII.png",
+        tracks: [
+          {
+            name: "STAR WARS: BATTLEFRONT II - Soundtrack",
+            album: "Electronic Arts · STAR WARS: BATTLEFRONT II",
+            src: "assets/audio/STARWARSREBELLIONANTHEM.mp3"
+          }
+        ]
+      }
+    },
+    {
+      id: "fallout-4",
+      label: "Fallout 4",
+      subtitle: "CIENCIA FICCIÓN · POSTAPOCALÍPTICO",
+      title: "Fallout 4",
+      desc: "Otro juegazo de Bethesda, me marcó también mucho de niño y creo que te gustaría.",
+      quote: "“La guerra no cambia nunca.”",
+      tag: "AVENTURA PENDIENTE",
+      mediaType: "cover",
+      image: "assets/images/Fallout4.jpg",
+      focus: "50% 30%",
+      player: {
+        cover: "assets/images/iconoFallout4.jpg",
+        tracks: [
+          {
+            name: "Fallout 4 - Soundtrack",
+            album: "Bethesda Softworks · Fallout 4",
+            src: "assets/audio/FalloutIDon'tWantToSetTheWorldOnFire.mp3"
+          }
+        ]
+      }
+    }
+  ],
+
   musica: [
     {
+      id: "the-weeknd",
       label: "The Weeknd",
-      accent: "217, 56, 72",
-      watermark: "XO",
       subtitle: "CONCIERTO · RECUERDO",
       title: "AFTER HOURS",
       desc: "Una de esas noches que se quedan grabadas para siempre, cantando cada tema juntos.",
-      giantName: "THE WEEKND",
       quote: "“Una noche inolvidable.”",
       tag: "BANDA SONORA",
+      mediaType: "cutout",
       bgImg: "assets/images/theweeknd-estatua.jpg",
-      img: "assets/images/theweeknd-cutout.png",
-      posX: "50%",
-      posY: "70%",
-      offsetX: "100px",
-      offsetY: "-100px",
-      zoom: 1.6,
+      image: "assets/images/theweeknd-cutout.png",
+      focus: "50% 25%",
       gallery: [
         "assets/images/concierto-1.jpg",
         "assets/images/concierto-2.jpg",
@@ -220,21 +380,16 @@ export const showcaseData = {
       }
     },
     {
+      id: "nf",
       label: "NF",
-      accent: "127, 179, 213",
-      watermark: "NF",
       subtitle: "CANCIONES · RECUERDO",
       title: "When I Grow Up",
       desc: "Todavía recuerdo que fue el primer artista que te enseñé, en nuestras noches de Discord hasta las 3 a.m. mientras estudiaba para un examen de biología del que no tenía ni idea; para mí este artista es súper importante, junto a ti, me ayudasteis a pasar mi peor etapa de estudiante.",
-      giantName: "NF",
       quote: "“Noches escuchándola.”",
       tag: "BANDA SONORA",
-      img: "assets/images/nf-cutout.png",
-      posX: "50%",
-      posY: "50%",
-      offsetX: "50px",
-      offsetY: "-25px",
-      zoom: 1.05,
+      mediaType: "cutout",
+      image: "assets/images/nf-cutout.png",
+      focus: "50% 20%",
       player: {
         cover: "assets/images/iconoNF.jpg",
         tracks: [
@@ -263,20 +418,16 @@ export const showcaseData = {
       }
     },
     {
+      id: "lisa",
       label: "LISA",
-      accent: "232, 126, 161",
-      watermark: "LISA",
       subtitle: "CANCIONES · RECUERDO",
       title: "SaWaDiKa",
       desc: "Enseñándome cada canción, tan ilusionada como siempre",
-      giantName: "LISA",
       quote: "“cariño ¿quieres otro álbum?”",
       tag: "BANDA SONORA",
-      img: "assets/images/lisa-cutout.png",
-      posX: "50%",
-      posY: "10%",
-      offsetY: "-100px",
-      zoom: 1.45,
+      mediaType: "cutout",
+      image: "assets/images/lisa-cutout.png",
+      focus: "50% 10%",
       player: {
         cover: "assets/images/iconoLisa.jpg",
         tracks: [
@@ -298,20 +449,16 @@ export const showcaseData = {
       }
     },
     {
+      id: "kda",
       label: "K/DA",
-      accent: "168, 85, 247",
-      watermark: "K/DA",
       subtitle: "POP/STARS · BANDA SONORA",
       title: "MORE & POP/STARS",
       desc: "Bua qué guapa está la música del LoL ¿no?, luego el juego es una mierda.",
-      giantName: "K/DA",
       quote: "“Bua qué guapa está la música del LoL ¿no?, luego el juego es una mierda.”",
       tag: "BANDA SONORA",
-      img: "assets/images/kda-cutout.png",
-      posX: "50%",
-      posY: "0%",
-      offsetY: "50px",
-      zoom: 0.75,
+      mediaType: "cutout",
+      image: "assets/images/kda-cutout.png",
+      focus: "50% 10%",
       player: {
         cover: "assets/images/iconoKDA.jpg",
         tracks: [
@@ -333,20 +480,16 @@ export const showcaseData = {
       }
     },
     {
+      id: "los-diozes",
       label: "LOS DIOZES",
-      accent: "245, 158, 11",
-      watermark: "LOS DIOZES",
       subtitle: "TEMAZO · LOS DIOZES",
       title: "Mardoza",
       desc: "¿Qué pasa, guarrindonga? Que tienes más peligro que un mono con escopeta Pero vaya pedazo de te-Mambo",
-      giantName: "IlloJuan & Spok",
       quote: "Steisy, está to' crazy",
       tag: "A mi parienta le ha comido el pussy amazing",
-      img: "assets/images/illojuan-orslok-cutout.png",
-      posX: "50%",
-      posY: "0%",
-      offsetY: "-80px",
-      zoom: 1.5,
+      mediaType: "cutout",
+      image: "assets/images/illojuan-orslok-cutout.png",
+      focus: "50% 10%",
       player: {
         cover: "assets/images/iconoLosDiozes.jpg",
         tracks: [
@@ -375,20 +518,16 @@ export const showcaseData = {
       }
     },
     {
+      id: "dua-lipa",
       label: "Dua Lipa",
-      accent: "236, 72, 153",
-      watermark: "DUA LIPA",
       subtitle: "Ella no pregunta por copyright · Pero está bien buena",
       title: "FUTURE NOSTALGIA",
       desc: "Importante para ti. Me alegra que te haga feliz.",
-      giantName: "DUA LIPA",
       quote: "“Levitating en bucle.”",
       tag: "BANDA SONORA",
-      img: "assets/images/dualipa-cutout.png",
-      posX: "50%",
-      posY: "0%",
-      offsetY: "-45px",
-      zoom: 1.0,
+      mediaType: "cutout",
+      image: "assets/images/dualipa-cutout.png",
+      focus: "50% 10%",
       player: {
         cover: "assets/images/dualipa-cutout.png",
         tracks: [
@@ -410,20 +549,16 @@ export const showcaseData = {
       }
     },
     {
+      id: "jennie",
       label: "Jennie",
-      accent: "244, 114, 182",
-      watermark: "JENNIE",
       subtitle: "CANCIONES · TEMAZO",
       title: "LIKE JENNIE",
       desc: "Importante para ti. Me alegra que te haga feliz.",
-      giantName: "JENNIE",
       quote: "“Cada tema nuevo me lo enseñas.”",
       tag: "BANDA SONORA",
-      img: "assets/images/JENNIE-cutout.png",
-      posX: "50%",
-      posY: "80%",
-      offsetY: "-15px",
-      zoom: 1,
+      mediaType: "cutout",
+      image: "assets/images/JENNIE-cutout.png",
+      focus: "50% 15%",
       player: {
         cover: "assets/images/iconoJennie.jpg",
         tracks: [

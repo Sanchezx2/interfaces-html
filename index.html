@@ -23,33 +23,29 @@
 
   <div class="film-grain" aria-hidden="true"></div>
 
-  <!-- CABECERA EDITORIAL CON ÍNDICE DE CAPÍTULOS -->
+  <!-- CABECERA EDITORIAL DE UNA LÍNEA -->
   <header class="topbar">
-    <div class="brand-block">
-      <div class="brand">+ 5 años <span class="dot">·</span> y los que quedan...</div>
-      <span class="brand-serial">SER. 270721-LUCIA</span>
-    </div>
+    <div class="brand">+ 5 años <span class="dot">·</span> y los que quedan...</div>
 
-    <nav class="chapter-nav" aria-label="Capítulos">
-      <button class="chapter-link active" data-target="cap-inicio" type="button"><span>01</span> Portada</button>
-      <button class="chapter-link" data-target="cap-viaje" type="button"><span>02</span> Sonido</button>
-      <button class="chapter-link" data-target="cap-archivo" type="button"><span>03</span> Archivo</button>
-      <button class="chapter-link" data-target="cap-taller" type="button"><span>04</span> Taller</button>
-      <button class="chapter-link" data-target="cap-regalo" type="button"><span>05</span> Regalo</button>
+    <nav class="sala-nav" aria-label="Salas">
+      <button class="sala-link active" data-target="sala-portada" type="button"><span>01</span> Portada</button>
+      <button class="sala-link" data-target="sala-catalogo" type="button"><span>02</span> Catálogo</button>
+      <button class="sala-link" data-target="sala-fototeca" type="button"><span>03</span> Fototeca</button>
+      <button class="sala-link" data-target="sala-taller" type="button"><span>04</span> Taller</button>
     </nav>
 
-    <button type="button" class="chassis-plate" id="routePill" title="Abrir libro de ruta">
+    <button type="button" class="chassis-plate" id="chassisPlateBtn" title="Abrir Certificado de Chasis y Motor 3D">
       <span class="rivet" aria-hidden="true"></span>
-      <span class="chassis-text">CHASSIS 270721 · CAC → VLC · 576 KM</span>
+      <span class="chassis-text">CHASSIS 270721 · CAC–VLC</span>
       <span class="rivet" aria-hidden="true"></span>
     </button>
   </header>
 
-  <!-- FLUJO EDITORIAL CONTINUO -->
-  <main class="editorial-flow">
+  <!-- CONTENEDOR DE LAS 4 SALAS -->
+  <main class="salas-wrapper">
 
-    <!-- CAPÍTULO 01: PORTADA · SALPICADERO 911 -->
-    <section class="chapter chapter-hero" id="cap-inicio">
+    <!-- SALA 01: PORTADA -->
+    <section class="sala active" id="sala-portada">
       <div class="bg-layer">
         <video class="bg-video" autoplay muted loop playsinline poster="assets/images/porsche-bg.jpg">
           <source src="assets/video/porsche-loop.mp4" type="video/mp4">
@@ -58,14 +54,11 @@
       </div>
 
       <div class="telemetry-corner is-tl" aria-hidden="true">39°28'N · 06°22'W</div>
-      <div class="telemetry-corner is-tr" aria-hidden="true">27.07.2021 // SPEC 911</div>
+      <div class="telemetry-corner is-tr" aria-hidden="true">SPEC 911 // 27.07.2021</div>
 
-      <div class="viaje-content-telemetry">
+      <div class="portada-telemetry">
         <div class="odometer-unit" aria-label="Contador de días desde el 27 de julio de 2021">
-          <div class="odometer-head-row">
-            <span class="odometer-eyebrow">VDO · DESDE 27.07.2021</span>
-            <button type="button" class="engine-trigger-btn" id="openEngineBtn" title="Inspeccionar motor bóxer 6 cilindros en 3D">FLAT-6 · 3D</button>
-          </div>
+          <span class="odometer-eyebrow">VDO · DESDE 27.07.2021</span>
           <div class="odometer-frame">
             <div class="odometer-digits" id="odometerDigits">0000</div>
             <span class="odometer-unit-label">DÍAS</span>
@@ -77,7 +70,8 @@
           <p class="odometer-caption">Nuestra vida · EN RUTA</p>
         </div>
 
-        <div class="telemetry-copy-unit">
+        <!-- EDITAR PORTADA: Cambia aquí tu título, subtítulo o dedicatoria -->
+        <div class="portada-copy">
           <span class="eyebrow">01 · PORTADA</span>
           <h1 class="main-title">EL RINCÓN DE LUCÍA</h1>
           <p class="tagline">DEPORTIVO ELEGANTE ÚNICO ATEMPORAL</p>
@@ -87,97 +81,52 @@
             Un rincón hecho a medida para ti,
             donde cada recuerdo pesa tanto como cada curva.
           </p>
-          <button type="button" class="start-journey-btn" id="startJourneyBtn">RECORRER EL ARCHIVO ↓</button>
+          <button type="button" class="enter-catalog-btn" id="enterCatalogBtn">ENTRAR AL CATÁLOGO →</button>
         </div>
       </div>
     </section>
 
-    <!-- CAPÍTULO 02: BANDA SONORA & PARTIDAS -->
-    <section class="chapter chapter-viaje" id="cap-viaje">
-      <div class="viaje-editorial" id="viajeEditorial">
-        <div class="showcase-bg-photo" id="showcaseBgPhoto"></div>
-        <div class="showcase-bg-watermark" id="showcaseWatermark">APEX</div>
-
-        <div class="showcase-header">
-          <div class="showcase-categories" role="tablist" aria-label="Categorías de gustos">
-            <button class="cat-tab active" data-category="juegos" type="button">Videojuegos</button>
-            <button class="cat-tab" data-category="musica" type="button">Música</button>
+    <!-- SALA 02: CATÁLOGO ESCALABLE DE JUEGOS Y MÚSICA -->
+    <section class="sala" id="sala-catalogo">
+      <div class="catalog-layout">
+        <aside class="catalog-sidebar" aria-label="Índice de juegos y artistas">
+          <div class="catalog-sidebar-head">
+            <span class="eyebrow">02 · ARCHIVO SONORO</span>
+            <div class="catalog-tabs" id="catalogTabs" role="tablist"></div>
           </div>
+          <div class="catalog-list" id="catalogList"></div>
+        </aside>
 
-          <div class="showcase-reel" id="showcaseReel"></div>
-
-          <div class="showcase-header-tools">
-            <span class="showcase-index-stamp" id="showcaseIndexStamp">FICH. 01 / 04</span>
-            <button type="button" class="cinema-mode-btn" id="cinemaModeBtn" title="Ocultar interfaz">Modo Cine</button>
-          </div>
+        <div class="catalog-stage-wrap">
+          <article class="catalog-stage" id="catalogStage"></article>
         </div>
-
-        <div class="showcase-stage" id="showcaseStage">
-          <div class="showcase-copy">
-            <span class="eyebrow" id="showcaseSubtitle">APEX LEGENDS · APOYO</span>
-            <h2 class="showcase-title" id="showcaseTitle">APOYO TÁCTICO</h2>
-            <p class="body-text" id="showcaseDesc"></p>
-            <div class="track-preset-panel" id="viajeTrackPanel" hidden></div>
-          </div>
-
-          <div class="showcase-visual">
-            <img src="assets/images/lifeline-cutout.png" alt="Lifeline" id="showcaseImg">
-          </div>
-
-          <div class="showcase-quote-box">
-            <p class="showcase-quote" id="showcaseQuote"></p>
-            <span class="showcase-tag" id="showcaseTag">NUESTRAS PARTIDAS</span>
-            <div class="concert-gallery" id="concertGallery" hidden></div>
-          </div>
-
-          <div class="showcase-giant-name" id="showcaseGiantName">LIFELINE</div>
-        </div>
-
-        <button type="button" class="showcase-nav-arrow is-prev" id="showcasePrevBtn" aria-label="Ficha anterior">‹</button>
-        <button type="button" class="showcase-nav-arrow is-next" id="showcaseNextBtn" aria-label="Ficha siguiente">›</button>
-        <button type="button" class="exit-cinema-btn" id="exitCinemaBtn">Salir de Modo Cine</button>
-      </div>
-
-      <!-- ANEXO: JUEGOS POR PROBAR -->
-      <div class="chapter-inner wishlist-block">
-        <div class="section-header-rule">
-          <div>
-            <span class="eyebrow">02B · JUEGOS QUE QUIERO QUE PRUEBES</span>
-            <h2>AVENTURAS PENDIENTES</h2>
-          </div>
-          <p class="body-text">
-            Juegos que me hace muchísima ilusión que pruebes o que juguemos juntos, cada uno con su banda sonora lista para cargar en la radio.
-          </p>
-        </div>
-
-        <div class="wishlist-games-list" id="wishlistGamesList"></div>
       </div>
     </section>
 
-    <!-- CAPÍTULO 03: ARCHIVO FOTOGRÁFICO (MURO EDITORIAL ASIMÉTRICO) -->
-    <section class="chapter" id="cap-archivo">
-      <div class="chapter-inner">
-        <div class="archive-head">
+    <!-- SALA 03: FOTOTECA (POLAROIDS SX-70 UNIFORMES) -->
+    <section class="sala sala-scrollable" id="sala-fototeca">
+      <div class="sala-inner">
+        <div class="fototeca-head">
           <div>
             <span class="eyebrow">03 · RECUERDOS DE MÓVIL</span>
-            <h2>ARCHIVO FOTOGRÁFICO</h2>
+            <h2>FOTOTECA SX-70</h2>
             <p class="body-text">
-              Fotos nuestras de móvil tratadas como copias reales sobre tapete oscuro. Pulsa cualquiera para verla sin recortes.
+              Copias reveladas en formato cuadrado uniforme. Haz clic en cualquiera para ver la foto completa sin recortes.
             </p>
           </div>
           <div class="polaroid-filters" id="polaroidFilters"></div>
         </div>
 
-        <div class="editorial-photo-wall" id="printedPhotosGrid"></div>
+        <div class="sx70-grid" id="printedPhotosGrid"></div>
       </div>
     </section>
 
-    <!-- CAPÍTULO 04: TALLER DE PLANES (RULETA + PASES DE PADDOCK) -->
-    <section class="chapter" id="cap-taller">
-      <div class="chapter-inner taller-stack">
+    <!-- SALA 04: TALLER (RULETA + VALES + REGALO C++) -->
+    <section class="sala sala-scrollable" id="sala-taller">
+      <div class="sala-inner taller-stack">
 
         <!-- SELECTOR MECÁNICO DE PLANES -->
-        <article class="taller-panel">
+        <section class="taller-block">
           <div class="section-header-rule">
             <div>
               <span class="eyebrow">04A · SELECTOR DE MARCHAS</span>
@@ -204,98 +153,102 @@
               <button type="button" class="roulette-lever-btn" id="spinRouletteBtn">ACCIONAR SELECTOR ↻</button>
             </div>
           </div>
-        </article>
+        </section>
 
-        <!-- PASES DE PADDOCK (VALES CANJEABLES DE 1 USO) -->
-        <article class="taller-panel">
+        <!-- PASES DE PADDOCK (VALES CANJEABLES) -->
+        <section class="taller-block">
           <div class="section-header-rule">
             <div>
               <span class="eyebrow">04B · TICKETS DE TALLER</span>
               <h2>PASES DE PADDOCK</h2>
             </div>
             <p class="body-text">
-              Vales de un solo uso sin caducidad. En cuanto canjees uno queda sellado permanentemente con fecha.
+              Vales de un solo uso sin caducidad. Al canjear uno queda sellado permanentemente con la fecha.
             </p>
           </div>
 
           <div class="paddock-grid" id="couponsGrid"></div>
-        </article>
+        </section>
 
-      </div>
-    </section>
-
-    <!-- CAPÍTULO 05: EL REGALO · REPRODUCTOR MP3 C++ -->
-    <section class="chapter chapter-regalo" id="cap-regalo">
-      <div class="chapter-inner">
-        <span class="eyebrow">05 · REGALO</span>
-        <h2>TU REPRODUCTOR MP3</h2>
-
-        <div class="gift-panel">
-          <div class="gift-main-col">
-            <div class="gift-info">
-              <span class="memory-tag">Proyecto en desarrollo · C++</span>
-              <h3>Reproductor de música para tu portátil</h3>
-              <p class="body-text">
-                Estoy haciendo un reproductor de música en C++ para tu portátil, con el que podrás escuchar tus canciones favoritas sin necesidad de instalar nada más.
-                Por supuesto, sin anuncios ni publicidad, podrás poner tus canciones favoritas y crear listas de reproducción a tu gusto.
-                Aquí tendrás listo el acceso de descarga y los detalles en cuanto esté compilado.
-              </p>
-            </div>
-
-            <div class="gift-actions">
-              <a href="#proximamente" id="downloadBtn" class="player-btn">Próximamente · Reproductor MP3</a>
+        <!-- EDITAR REGALO C++: Cambia aquí tu texto o enlace de descarga del reproductor -->
+        <section class="taller-block">
+          <div class="section-header-rule">
+            <div>
+              <span class="eyebrow">04C · REGALO</span>
+              <h2>TU REPRODUCTOR MP3</h2>
             </div>
           </div>
 
-          <aside class="spec-sheet" aria-label="Ficha técnica del reproductor">
-            <div class="spec-head">
-              <span>UNIT 01 // LUCÍA MP3 PLAYER</span>
-              <div class="perf-grid spec-grill" aria-hidden="true"></div>
+          <div class="gift-panel">
+            <div class="gift-main-col">
+              <div class="gift-info">
+                <span class="memory-tag">Proyecto en desarrollo · C++</span>
+                <h3>Reproductor de música para tu portátil</h3>
+                <p class="body-text">
+                  Estoy haciendo un reproductor de música en C++ para tu portátil, con el que podrás escuchar tus canciones favoritas sin necesidad de instalar nada más.
+                  Por supuesto, sin anuncios ni publicidad, podrás poner tus canciones favoritas y crear listas de reproducción a tu gusto.
+                  Aquí tendrás listo el acceso de descarga y los detalles en cuanto esté compilado.
+                </p>
+              </div>
+
+              <div class="gift-actions">
+                <a href="#proximamente" id="downloadBtn" class="player-btn">Próximamente · Reproductor MP3</a>
+              </div>
             </div>
 
-            <div class="spec-diagram" aria-hidden="true">
-              <svg viewBox="0 0 300 110" class="spec-wireframe">
-                <rect x="10" y="12" width="280" height="86" rx="4" fill="none" stroke="#3B3732" stroke-width="1.5" />
-                <rect x="24" y="24" width="144" height="44" rx="2" fill="#14110B" stroke="#4D463D" stroke-width="1" />
-                <text x="34" y="42" fill="#E5A93B" font-family="monospace" font-size="9">C++20 // AUDIO ENGINE</text>
-                <rect x="34" y="52" width="118" height="4" fill="#2D2924" />
-                <rect x="34" y="52" width="76" height="4" fill="#EC4E20" />
-                <circle cx="212" cy="46" r="18" fill="none" stroke="#ECE6DA" stroke-width="1.5" opacity="0.7" />
-                <circle cx="212" cy="46" r="5" fill="#EC4E20" />
-                <circle cx="258" cy="46" r="18" fill="none" stroke="#ECE6DA" stroke-width="1.5" opacity="0.7" />
-                <circle cx="258" cy="46" r="5" fill="#E5A93B" />
-                <line x1="24" y1="82" x2="276" y2="82" stroke="#2D2A26" stroke-width="1" />
-                <text x="24" y="92" fill="#9A9287" font-family="monospace" font-size="8">NO ADS · LOCAL FILES · PLAYLISTS</text>
-              </svg>
-            </div>
+            <aside class="spec-sheet" aria-label="Ficha técnica del reproductor">
+              <div class="spec-head">
+                <span>UNIT 01 // LUCÍA MP3 PLAYER</span>
+                <div class="perf-grid spec-grill" aria-hidden="true"></div>
+              </div>
 
-            <dl class="spec-table">
-              <div><dt>COMPILACIÓN</dt><dd>C++ NATIVO</dd></div>
-              <div><dt>PLATAFORMA</dt><dd>PORTÁTIL</dd></div>
-              <div><dt>ANUNCIOS</dt><dd>NINGUNO</dd></div>
-              <div><dt>ESTADO</dt><dd class="is-accent">EN TALLER</dd></div>
-            </dl>
-          </aside>
-        </div>
+              <div class="spec-diagram" aria-hidden="true">
+                <svg viewBox="0 0 300 110" class="spec-wireframe">
+                  <rect x="10" y="12" width="280" height="86" rx="4" fill="none" stroke="#3B3732" stroke-width="1.5" />
+                  <rect x="24" y="24" width="144" height="44" rx="2" fill="#14110B" stroke="#4D463D" stroke-width="1" />
+                  <text x="34" y="42" fill="#E5A93B" font-family="monospace" font-size="9">C++20 // AUDIO ENGINE</text>
+                  <rect x="34" y="52" width="118" height="4" fill="#2D2924" />
+                  <rect x="34" y="52" width="76" height="4" fill="#EC4E20" />
+                  <circle cx="212" cy="46" r="18" fill="none" stroke="#ECE6DA" stroke-width="1.5" opacity="0.7" />
+                  <circle cx="212" cy="46" r="5" fill="#EC4E20" />
+                  <circle cx="258" cy="46" r="18" fill="none" stroke="#ECE6DA" stroke-width="1.5" opacity="0.7" />
+                  <circle cx="258" cy="46" r="5" fill="#E5A93B" />
+                  <line x1="24" y1="82" x2="276" y2="82" stroke="#2D2A26" stroke-width="1" />
+                  <text x="24" y="92" fill="#9A9287" font-family="monospace" font-size="8">NO ADS · LOCAL FILES · PLAYLISTS</text>
+                </svg>
+              </div>
+
+              <dl class="spec-table">
+                <div><dt>COMPILACIÓN</dt><dd>C++ NATIVO</dd></div>
+                <div><dt>PLATAFORMA</dt><dd>PORTÁTIL</dd></div>
+                <div><dt>ANUNCIOS</dt><dd>NINGUNO</dd></div>
+                <div><dt>ESTADO</dt><dd class="is-accent">EN TALLER</dd></div>
+              </dl>
+            </aside>
+          </div>
+        </section>
+
+        <!-- PIE DISCRETO + BOTÓN OCULTO DE RESET PARA PRUEBAS -->
+        <footer class="taller-colophon">
+          <span>EL RINCÓN DE LUCÍA · SER. 270721</span>
+          <button type="button" class="secret-reset-btn" id="secretResetPassesBtn" title="Doble clic para reiniciar vales en pruebas">TALLER · SER.270721</button>
+        </footer>
+
       </div>
     </section>
 
-    <footer class="site-colophon">
-      <span>EL RINCÓN DE LUCÍA · DESDE 27.07.2021</span>
-      <button type="button" class="secret-reset-btn" id="secretResetPassesBtn" title="Doble clic para reiniciar pases en pruebas">TALLER · SER.270721</button>
-    </footer>
-
   </main>
 
-  <!-- RADIO GLOBAL ÚNICA BLAUPUNKT SQR-21 (SIEMPRE VISIBLE) -->
+  <!-- RADIO GLOBAL ÚNICA BLAUPUNKT SQR-21 (1-DIN COMPACTA) -->
   <aside class="blaupunkt-console" id="blaupunktConsole" aria-label="Radio integrada Blaupunkt SQR-21">
+    <div class="bp-progress-bar" id="radioBar" title="Haz clic para saltar a otro segundo">
+      <div class="bp-progress-fill" id="radioBarFill"></div>
+    </div>
+
     <div class="bp-shell">
       <div class="bp-brand-col">
-        <div class="bp-brand-top">
-          <span class="radio-led" id="radioLed" aria-hidden="true"></span>
-          <span class="bp-brand-name">BLAUPUNKT · SQR-21</span>
-        </div>
-        <div class="perf-grid bp-grill" aria-hidden="true"></div>
+        <span class="radio-led" id="radioLed" aria-hidden="true"></span>
+        <span class="bp-brand-name">SQR-21</span>
       </div>
 
       <div class="bp-lcd">
@@ -304,7 +257,7 @@
           <div class="bp-track" id="radioTrack">BLAUPUNKT SQR-21 · EN ESPERA</div>
           <div class="bp-artist" id="radioArtist">ELIGE UNA PISTA ARRIBA</div>
         </div>
-        <canvas class="mp3-visualizer bp-visualizer" id="radioVisualizer" width="76" height="24" aria-hidden="true"></canvas>
+        <canvas class="mp3-visualizer bp-visualizer" id="radioVisualizer" width="70" height="22" aria-hidden="true"></canvas>
         <div class="bp-time-col">
           <span class="bp-time" id="radioTime">00:00 / 00:00</span>
           <span class="bp-next" id="radioNextHint">RADIO GLOBAL ACTIVA</span>
@@ -325,52 +278,40 @@
         <span id="globalVolumePct">80%</span>
       </div>
     </div>
-    <div class="bp-progress-bar" id="radioBar" title="Haz clic para saltar a otro segundo">
-      <div class="bp-progress-fill" id="radioBarFill"></div>
-    </div>
   </aside>
 
-  <!-- MODAL MOTOR BÓXER 3D -->
-  <div class="app-modal-backdrop" id="engineModal" role="dialog" aria-modal="true" aria-labelledby="engineModalTitle" hidden>
-    <div class="app-modal-card engine-modal-card">
-      <div class="modal-head">
+  <!-- MODAL CERTIFICADO DE CHASIS + MOTOR BÓXER 3D INTEGRADO -->
+  <div class="app-modal-backdrop" id="chassisModal" role="dialog" aria-modal="true" aria-labelledby="chassisModalTitle" hidden>
+    <div class="app-modal-card chassis-modal-card">
+      <div class="chassis-modal-top">
         <div>
-          <span class="eyebrow">CAD TELEMETRÍA · THREE.JS</span>
-          <h3 id="engineModalTitle">Motor Bóxer 6 Cilindros</h3>
+          <span class="chassis-modal-eyebrow">PORSCHE / ARCHIVO PRIVADO</span>
+          <h3 id="chassisModalTitle">CHASSIS 270721 · CAC–VLC</h3>
         </div>
-        <button type="button" class="modal-close-btn" id="closeEngineModal" aria-label="Cerrar visor 3D">✕</button>
+        <div class="chassis-modal-actions">
+          <div class="chassis-tabs" role="tablist">
+            <button type="button" class="chassis-tab-btn active" data-chassis-tab="spec">FICHA DE CHASIS</button>
+            <button type="button" class="chassis-tab-btn" data-chassis-tab="engine">MOTOR FLAT-6 · 3D</button>
+          </div>
+          <button type="button" class="modal-close-btn is-light" id="closeChassisModal" aria-label="Cerrar certificado">✕</button>
+        </div>
       </div>
-      <div class="motor-canvas-wrap" id="motor-canvas"></div>
-      <div class="engine-controls">
-        <label for="rpmSlider">ACELERADOR</label>
-        <input type="range" id="rpmSlider" min="800" max="9000" step="100" value="2500">
-        <span class="rpm-readout" id="rpmReadout">2500 RPM</span>
-      </div>
-      <p class="modal-hint">Arrastra para rotar el bloque y usa la rueda para hacer zoom.</p>
-    </div>
-  </div>
 
-  <!-- MODAL ROADBOOK DE RALLY -->
-  <div class="app-modal-backdrop" id="routeModal" role="dialog" aria-modal="true" aria-labelledby="routeModalTitle" hidden>
-    <div class="app-modal-card roadbook-modal-card">
-      <div class="roadbook-top-bar">
-        <div class="roadbook-title-group">
-          <span class="roadbook-eyebrow">LIBRO DE RUTA · RALLY CARNET</span>
-          <h3 id="routeModalTitle">Cáceres → Valencia</h3>
+      <div class="chassis-panel" id="chassisTabSpec"></div>
+
+      <div class="chassis-panel chassis-engine-panel" id="chassisTabEngine" hidden>
+        <div class="motor-canvas-wrap" id="motor-canvas"></div>
+        <div class="engine-controls">
+          <label for="rpmSlider">ACELERADOR</label>
+          <input type="range" id="rpmSlider" min="800" max="9000" step="100" value="2500">
+          <span class="rpm-readout" id="rpmReadout">2500 RPM</span>
         </div>
-        <div class="route-head-right">
-          <span class="route-days-badge" id="routeDaysBadge">576 KM</span>
-          <button type="button" class="modal-close-btn is-light" id="closeRouteModal" aria-label="Cerrar roadbook">✕</button>
-        </div>
-      </div>
-      <div class="route-modal-body">
-        <div class="roadbook-sheet-host" id="routeSvgHost"></div>
-        <div class="roadbook-detail-panel" id="routeSpotDetail"></div>
+        <p class="modal-hint">Arrastra para rotar el motor bóxer 6 cilindros y usa la rueda para zoom.</p>
       </div>
     </div>
   </div>
 
-  <!-- MODAL LIGHTBOX POLAROID -->
+  <!-- MODAL LIGHTBOX POLAROID (PROPORCIÓN ORIGINAL SIN RECORTES) -->
   <div class="app-modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Visor de foto" hidden>
     <div class="lightbox-card">
       <button type="button" class="modal-close-btn lightbox-close" id="closeLightboxModal" aria-label="Cerrar foto">✕</button>

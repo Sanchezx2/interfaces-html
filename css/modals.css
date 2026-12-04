@@ -7,7 +7,7 @@
   align-items: center;
   justify-content: center;
   padding: 24px;
-  background: rgba(10, 10, 9, 0.88);
+  background: rgba(10, 10, 9, 0.9);
 }
 
 .app-modal-backdrop[hidden] {
@@ -16,27 +16,11 @@
 
 .app-modal-card {
   width: 100%;
-  max-width: 820px;
+  max-width: 880px;
   background: var(--surface);
   border: 1px solid #38332D;
   border-radius: 4px;
-  padding: 24px 26px;
   box-shadow: 0 28px 60px rgba(0, 0, 0, 0.85);
-}
-
-.modal-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 16px;
-}
-
-.modal-head h3 {
-  font-family: var(--font-display);
-  font-size: 28px;
-  font-weight: 400;
-  color: var(--paper);
 }
 
 .modal-close-btn {
@@ -59,9 +43,9 @@
 }
 
 .modal-close-btn.is-light {
-  border-color: #B4AB9B;
-  background: #DFD8C8;
-  color: var(--ink-dark);
+  border-color: #3D3832;
+  background: #272420;
+  color: var(--paper);
 }
 
 .modal-hint {
@@ -72,14 +56,223 @@
   text-align: center;
 }
 
-/* --- MOTOR BÓXER 3D --- */
-.engine-modal-card {
-  max-width: 680px;
+/* --- CERTIFICADO DE CHASIS + MOTOR 3D --- */
+.chassis-modal-card {
+  max-width: 900px;
+  background: var(--paper);
+  color: var(--ink-dark);
+  border: 1px solid #C6BEAE;
+  overflow: hidden;
+}
+
+.chassis-modal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 24px;
+  background: #1B1917;
+  color: var(--paper);
+  border-bottom: 3px solid var(--signal-orange);
+}
+
+.chassis-modal-eyebrow {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--lcd-amber);
+  margin-bottom: 2px;
+}
+
+.chassis-modal-top h3 {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 400;
+}
+
+.chassis-modal-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.chassis-tabs {
+  display: inline-flex;
+  border: 1px solid #3E3933;
+  background: #141311;
+  border-radius: 2px;
+}
+
+.chassis-tab-btn {
+  appearance: none;
+  border: none;
+  border-right: 1px solid #3E3933;
+  background: transparent;
+  padding: 7px 12px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.chassis-tab-btn:last-child {
+  border-right: none;
+}
+
+.chassis-tab-btn.active {
+  background: var(--paper);
+  color: var(--ink-dark);
+  font-weight: 600;
+}
+
+.chassis-panel {
+  padding: 24px;
+}
+
+.chassis-panel[hidden] {
+  display: none;
+}
+
+.cert-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.cert-table-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cert-stamp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cert-badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  color: var(--signal-orange);
+}
+
+.cert-live-days {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  background: #E0D9C8;
+  border: 1px solid #C6BEAE;
+  color: var(--ink-dark);
+}
+
+.cert-specs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid #C6BEAE;
+  border-left: 1px solid #C6BEAE;
+  background: #F4EFE4;
+}
+
+.cert-specs > div {
+  padding: 10px 12px;
+  border-right: 1px solid #C6BEAE;
+  border-bottom: 1px solid #C6BEAE;
+}
+
+.cert-specs dt {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 1.4px;
+  color: #6B6459;
+  margin-bottom: 3px;
+}
+
+.cert-specs dd {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-dark);
+}
+
+.cert-specs dd.is-accent {
+  color: var(--irish-green);
+}
+
+.cert-dedication {
+  padding: 12px 14px;
+  background: #E4DDD0;
+  border-left: 3px solid var(--signal-orange);
+}
+
+.cert-ded-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 1.6px;
+  color: #5E584F;
+  margin-bottom: 4px;
+}
+
+.cert-dedication p {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.6;
+  color: #292622;
+}
+
+/* Foto en montaje de museo (sin recortar caras) */
+.cert-photo-frame {
+  background: #F6F2E9;
+  border: 1px solid #C6BEAE;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cert-photo-mat {
+  width: 100%;
+  height: 290px;
+  background: #171614;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.cert-photo-mat img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.cert-photo-frame figcaption {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #5E584F;
+  text-align: center;
+}
+
+/* Banco Motor 3D */
+.chassis-engine-panel {
+  background: var(--surface);
+  color: var(--paper);
 }
 
 .motor-canvas-wrap {
   width: 100%;
-  height: 360px;
+  height: 340px;
   border-radius: 3px;
   background: #100F0E;
   border: 1px solid var(--rule);
@@ -135,223 +328,6 @@
   color: var(--signal-orange);
 }
 
-/* --- ROADBOOK DE RALLY (PAPEL HUESO) --- */
-.roadbook-modal-card {
-  max-width: 920px;
-  background: var(--paper);
-  color: var(--ink-dark);
-  border: 1px solid #C6BEAE;
-  padding: 0;
-  overflow: hidden;
-}
-
-.roadbook-top-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 16px 24px;
-  background: #1B1917;
-  color: var(--paper);
-  border-bottom: 3px solid var(--signal-orange);
-}
-
-.roadbook-eyebrow {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 2px;
-  color: var(--lcd-amber);
-  margin-bottom: 3px;
-}
-
-.roadbook-title-group h3 {
-  font-family: var(--font-display);
-  font-size: 28px;
-  font-weight: 400;
-}
-
-.route-head-right {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.route-days-badge {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 1.2px;
-  color: var(--paper);
-  background: #272420;
-  border: 1px solid #3E3933;
-  padding: 6px 10px;
-  border-radius: 2px;
-}
-
-.route-modal-body {
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 0;
-}
-
-.roadbook-sheet-host {
-  border-right: 1px solid #CFC7B7;
-}
-
-.roadbook-table-head {
-  display: grid;
-  grid-template-columns: 94px 76px 1fr;
-  gap: 12px;
-  padding: 10px 16px;
-  background: #E1DACB;
-  border-bottom: 1px solid #C6BEAE;
-  font-family: var(--font-mono);
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 1.4px;
-  color: #5E584F;
-}
-
-.roadbook-rows {
-  display: flex;
-  flex-direction: column;
-}
-
-.roadbook-row {
-  appearance: none;
-  border: none;
-  border-bottom: 1px solid #CFC7B7;
-  background: transparent;
-  color: var(--ink-dark);
-  text-align: left;
-  display: grid;
-  grid-template-columns: 94px 76px 1fr;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 16px;
-  cursor: pointer;
-  transition: background-color 0.15s ease;
-}
-
-.roadbook-row:last-child {
-  border-bottom: none;
-}
-
-.roadbook-row:hover {
-  background: rgba(23, 22, 20, 0.05);
-}
-
-.roadbook-row.is-active {
-  background: #DFD7C6;
-  box-shadow: inset 3px 0 0 var(--signal-orange);
-}
-
-.rb-km-col {
-  display: flex;
-  flex-direction: column;
-  font-family: var(--font-mono);
-  border-right: 1px solid #CFC7B7;
-  padding-right: 8px;
-}
-
-.rb-km-col strong {
-  font-size: 16px;
-  color: var(--ink-dark);
-}
-
-.rb-km-col span {
-  font-size: 10px;
-  color: var(--signal-orange);
-}
-
-.rb-tulip-col {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #F5F0E6;
-  border: 1px solid #C6BEAE;
-  border-radius: 2px;
-  padding: 4px;
-}
-
-.tulip-svg {
-  width: 44px;
-  height: 44px;
-  display: block;
-}
-
-.rb-info-col {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.rb-stage-num {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  color: #5E584F;
-}
-
-.rb-info-col strong {
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.roadbook-detail-panel {
-  padding: 20px 22px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  background: #F4EFE4;
-}
-
-.roadbook-photo {
-  width: 100%;
-  height: 240px;
-  object-fit: cover;
-  object-position: var(--photo-pos, center 18%);
-  border: 1px solid #C6BEAE;
-  border-radius: 2px;
-}
-
-.roadbook-detail-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.roadbook-stage-tag {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 1.2px;
-  color: var(--signal-orange);
-}
-
-.roadbook-coords {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  color: #5E584F;
-}
-
-.roadbook-detail-panel h3 {
-  font-family: var(--font-display);
-  font-size: 26px;
-  font-weight: 400;
-}
-
-.roadbook-note {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  line-height: 1.65;
-  color: #3D3832;
-  padding: 10px 12px;
-  background: #E9E2D4;
-  border-left: 2px solid var(--signal-orange);
-}
-
 /* --- LIGHTBOX POLAROID --- */
 .lightbox-card {
   position: relative;
@@ -371,10 +347,10 @@
 .lightbox-polaroid {
   background: #F2ECE1;
   color: var(--ink-dark);
-  padding: 14px 14px 24px;
+  padding: 14px 14px 22px;
   border-radius: 2px;
   box-shadow: 0 28px 64px rgba(0, 0, 0, 0.9);
-  max-width: min(74vw, 580px);
+  max-width: min(74vw, 600px);
 }
 
 .lightbox-polaroid img {
@@ -387,7 +363,18 @@
 
 .lightbox-polaroid .polaroid-note {
   margin-top: 12px;
+  font-family: 'Caveat', cursive;
   font-size: 26px;
+  color: #1F2433;
+}
+
+.lightbox-polaroid .polaroid-subnote {
+  margin-top: 2px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #5E584F;
 }
 
 .lightbox-counter {
@@ -422,7 +409,7 @@
 /* --- TOAST SÓLIDO --- */
 .app-toast {
   position: fixed;
-  bottom: 84px;
+  bottom: 72px;
   left: 50%;
   transform: translateX(-50%) translateY(10px);
   z-index: 70;
@@ -446,8 +433,4 @@
 .app-toast.is-visible {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
-}
-
-body.has-radio-strip .app-toast {
-  bottom: 132px;
 }
