@@ -9,6 +9,8 @@ import {
   formatTime,
   isAutoAdvanceEnabled,
   setAutoAdvanceEnabled,
+  isShuffleEnabled,
+  setShuffleEnabled,
   registerGlobalVisualizer
 } from "./audioPlayer.js";
 
@@ -23,6 +25,7 @@ function renderRadioConsole(state) {
   const playBtn = document.getElementById("radioPlayBtn");
   const nextBtn = document.getElementById("radioNextBtn");
   const autoBtn = document.getElementById("radioAutoBtn");
+  const mixBtn = document.getElementById("radioMixBtn");
   const stopBtn = document.getElementById("radioStopBtn");
   const barFill = document.getElementById("radioBarFill");
 
@@ -61,7 +64,9 @@ function renderRadioConsole(state) {
 
   if (nextHintEl) {
     if (!hasTrack) {
-      nextHintEl.textContent = "RADIO GLOBAL ACTIVA";
+      nextHintEl.textContent = state.shuffle ? "MIX ACTIVO · ELIGE PISTA" : "RADIO GLOBAL ACTIVA";
+    } else if (state.shuffle) {
+      nextHintEl.textContent = state.autoAdvance ? "MIX ALEATORIO" : "MIX · AUTO OFF";
     } else if (!state.autoAdvance) {
       nextHintEl.textContent = "AUTO OFF";
     } else {
@@ -84,6 +89,12 @@ function renderRadioConsole(state) {
     autoBtn.textContent = state.autoAdvance ? "AUTO ON" : "AUTO OFF";
   }
 
+  if (mixBtn) {
+    mixBtn.classList.toggle("is-on", Boolean(state.shuffle));
+    mixBtn.setAttribute("aria-pressed", String(Boolean(state.shuffle)));
+    mixBtn.textContent = state.shuffle ? "MIX ON" : "MIX OFF";
+  }
+
   if (barFill) {
     barFill.style.width = `${hasTrack ? state.pct : 0}%`;
   }
@@ -95,6 +106,7 @@ export function initCarRadio() {
   const playBtn = document.getElementById("radioPlayBtn");
   const nextBtn = document.getElementById("radioNextBtn");
   const autoBtn = document.getElementById("radioAutoBtn");
+  const mixBtn = document.getElementById("radioMixBtn");
   const stopBtn = document.getElementById("radioStopBtn");
   const progressBar = document.getElementById("radioBar");
 
@@ -104,6 +116,7 @@ export function initCarRadio() {
   playBtn?.addEventListener("click", () => togglePlayPause());
   nextBtn?.addEventListener("click", () => triggerNextTrack());
   autoBtn?.addEventListener("click", () => setAutoAdvanceEnabled(!isAutoAdvanceEnabled()));
+  mixBtn?.addEventListener("click", () => setShuffleEnabled(!isShuffleEnabled()));
   stopBtn?.addEventListener("click", () => stopAllAudio());
   bindProgressBarSeek(progressBar, () => Boolean(getAudioState().owner));
 

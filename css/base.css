@@ -456,7 +456,8 @@ h2 {
   color: #121211;
 }
 
-.bp-btn.bp-auto {
+.bp-btn.bp-auto,
+.bp-btn.bp-mix {
   font-size: 9px;
   letter-spacing: 0.8px;
   color: var(--text-muted);
@@ -465,6 +466,11 @@ h2 {
 .bp-btn.bp-auto.is-on {
   border-color: var(--lcd-amber);
   color: var(--lcd-amber);
+}
+
+.bp-btn.bp-mix.is-on {
+  border-color: var(--signal-orange);
+  color: var(--signal-orange);
 }
 
 .console-volume {

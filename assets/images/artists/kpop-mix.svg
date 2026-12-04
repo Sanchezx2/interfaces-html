@@ -5,7 +5,7 @@
   <line x1="48" y1="76" x2="752" y2="76" stroke="#2D2A26" stroke-width="1"/>
   <line x1="48" y1="420" x2="752" y2="420" stroke="#2D2A26" stroke-width="1"/>
 
-  <text x="52" y="56" fill="#E5A93B" font-family="ui-monospace, Consolas, monospace" font-size="14" letter-spacing="3">MIX-02 // RECAP ARCHIVE · FOTO PENDIENTE</text>
+  <text x="52" y="56" fill="#E5A93B" font-family="ui-monospace, Consolas, monospace" font-size="14" letter-spacing="3">MIX-02 // CINTA DEL RECAP // ARCHIVO SONORO</text>
   <text x="746" y="56" text-anchor="end" fill="#9A9287" font-family="ui-monospace, Consolas, monospace" font-size="13" letter-spacing="2">SQR-21 CASSETTE</text>
 
   <g opacity="0.22" stroke="#ECE6DA" stroke-width="1.5" fill="none">
@@ -26,6 +26,6 @@
   <text x="52" y="295" fill="#ECE6DA" font-family="Georgia, 'Times New Roman', serif" font-size="54" letter-spacing="1.5">K-POP MIX</text>
   <text x="52" y="336" fill="#EC4E20" font-family="ui-monospace, Consolas, monospace" font-size="15" letter-spacing="3">4 PISTAS · COLECCIÓN</text>
 
-  <text x="52" y="454" fill="#9A9287" font-family="ui-monospace, Consolas, monospace" font-size="12" letter-spacing="2">PROVISIONAL RESTOMOD SLEEVE · REPLACE WITH kpop-mix.jpg</text>
+  <text x="52" y="454" fill="#9A9287" font-family="ui-monospace, Consolas, monospace" font-size="12" letter-spacing="2">BLAUPUNKT SQR-21 · COLECCIÓN EDITORIAL</text>
   <text x="746" y="454" text-anchor="end" fill="#E5A93B" font-family="ui-monospace, Consolas, monospace" font-size="12" letter-spacing="2">911 / AUDIO FILE</text>
 </svg>

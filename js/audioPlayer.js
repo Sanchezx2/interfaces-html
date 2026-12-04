@@ -19,6 +19,7 @@ let masterVolume = loadSavedVolume();
 audio.volume = masterVolume;
 
 let autoAdvanceEnabled = true;
+let shuffleEnabled = false;
 let currentOwner = null;
 let currentCallbacks = null;
 let currentMeta = null;
@@ -46,6 +47,15 @@ export function setAutoAdvanceEnabled(val) {
   notifyStateListeners();
 }
 
+export function isShuffleEnabled() {
+  return shuffleEnabled;
+}
+
+export function setShuffleEnabled(val) {
+  shuffleEnabled = Boolean(val);
+  notifyStateListeners();
+}
+
 export function registerGlobalVisualizer(canvasEl) {
   globalCanvas = canvasEl || null;
   if (!activeCanvas && globalCanvas) {
@@ -66,6 +76,7 @@ export function getAudioState() {
     duration,
     pct,
     autoAdvance: autoAdvanceEnabled,
+    shuffle: shuffleEnabled,
     nextLabel: currentMeta?.nextLabel || "",
     hasPrev: typeof currentOnPrev === "function",
     hasNext: typeof currentOnNext === "function"

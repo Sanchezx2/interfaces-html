@@ -5,13 +5,50 @@ import {
   getCurrentAudioOwner,
   subscribeAudioState,
   getAudioState,
-  isAutoAdvanceEnabled
+  isAutoAdvanceEnabled,
+  isShuffleEnabled
 } from "./audioPlayer.js";
 import { openLightbox } from "./fototeca.js";
 
 let viewedCategory = CATALOG_CATEGORIES[0].id;
 let viewedIndex = 0;
 let searchQuery = "";
+
+const shuffleHistory = [];
+const shufflePlayedByCategory = new Map();
+
+function pickRandomCategoryTrack(category, currentEntryIdx, currentTrackIdx) {
+  const entries = catalogData[category] || [];
+  const all = [];
+  entries.forEach((entry, eIdx) => {
+    const tList = entry?.player?.tracks || [];
+    tList.forEach((_, tIdx) => {
+      all.push({ entryIdx: eIdx, trackIdx: tIdx });
+    });
+  });
+
+  if (all.length <= 1) {
+    return { entryIdx: currentEntryIdx, trackIdx: currentTrackIdx };
+  }
+
+  let playedSet = shufflePlayedByCategory.get(category);
+  if (!playedSet) {
+    playedSet = new Set();
+    shufflePlayedByCategory.set(category, playedSet);
+  }
+
+  const currentKey = `${currentEntryIdx}:${currentTrackIdx}`;
+  playedSet.add(currentKey);
+
+  let pool = all.filter((item) => !playedSet.has(`${item.entryIdx}:${item.trackIdx}`));
+  if (pool.length === 0) {
+    playedSet.clear();
+    playedSet.add(currentKey);
+    pool = all.filter((item) => `${item.entryIdx}:${item.trackIdx}` !== currentKey);
+  }
+
+  return pool[Math.floor(Math.random() * pool.length)];
+}
 
 function makeOwnerId(category, entryId, trackIdx) {
   return `cat:${category}:${entryId}:${trackIdx}`;
@@ -38,6 +75,22 @@ function playCatalogEntryTrack(category, entryIdx, trackIdx) {
   const ownerId = makeOwnerId(category, entry.id, trackIdx);
 
   const stepQueue = (delta) => {
+    if (isShuffleEnabled()) {
+      if (delta > 0) {
+        shuffleHistory.push({ category, entryIdx, trackIdx });
+        if (shuffleHistory.length > 60) shuffleHistory.shift();
+        const nextPick = pickRandomCategoryTrack(category, entryIdx, trackIdx);
+        playCatalogEntryTrack(category, nextPick.entryIdx, nextPick.trackIdx);
+      } else if (shuffleHistory.length > 0) {
+        const prevPick = shuffleHistory.pop();
+        playCatalogEntryTrack(prevPick.category, prevPick.entryIdx, prevPick.trackIdx);
+      } else {
+        const fallbackPick = pickRandomCategoryTrack(category, entryIdx, trackIdx);
+        playCatalogEntryTrack(category, fallbackPick.entryIdx, fallbackPick.trackIdx);
+      }
+      return;
+    }
+
     if (delta > 0) {
       if (trackIdx + 1 < tracks.length) {
         playCatalogEntryTrack(category, entryIdx, trackIdx + 1);
