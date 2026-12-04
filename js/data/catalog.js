@@ -55,7 +55,7 @@ export const catalogData = {
       focus: "62% 28%",
       panels: [
         { src: "assets/images/games/apex-1.jpg", focus: "62% 28%", alt: "Apex Legends · Ash" },
-        { src: "assets/images/games/apex-2.jpg", focus: "68% 42%", alt: "Apex Legends · Revenant" },
+        { src: "assets/images/games/apex-2.jpg", focus: "50% 35%", alt: "Apex Legends · Lifeline y Octane" },
         { src: "assets/images/games/apex-3.jpg", focus: "70% 24%", alt: "Apex Legends · Storm Point" }
       ],
       player: {

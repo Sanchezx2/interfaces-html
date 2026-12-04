@@ -376,6 +376,14 @@ function renderCatalogStage() {
     const panelsBox = document.getElementById("catalogPanelsBox");
     const strips = panelsBox ? Array.from(panelsBox.querySelectorAll(".catalog-panel-strip")) : [];
     let activePanel = 0;
+    let hoverIntentTimer = null;
+
+    const clearHoverIntent = () => {
+      if (hoverIntentTimer !== null) {
+        clearTimeout(hoverIntentTimer);
+        hoverIntentTimer = null;
+      }
+    };
 
     const setActivePanel = (idx) => {
       activePanel = idx;
@@ -383,11 +391,18 @@ function renderCatalogStage() {
         const isCurrent = i === idx;
         s.classList.toggle("is-active", isCurrent);
         s.setAttribute("aria-pressed", String(isCurrent));
+        const bar = s.querySelector(".catalog-panel-bar");
+        if (bar && isCurrent) {
+          bar.style.animation = "none";
+          void bar.offsetWidth;
+          bar.style.animation = "";
+        }
       });
     };
 
     const startCycle = () => {
       stopPanelCycle();
+      panelsBox?.classList.remove("is-paused");
       if (strips.length < 2) return;
       if (window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches) return;
       panelCycleTimer = setInterval(() => {
@@ -396,17 +411,33 @@ function renderCatalogStage() {
           return;
         }
         setActivePanel((activePanel + 1) % strips.length);
-      }, 4200);
+      }, 5800);
     };
 
     strips.forEach((strip, idx) => {
-      strip.addEventListener("click", () => setActivePanel(idx));
-      strip.addEventListener("mouseenter", () => setActivePanel(idx));
-      strip.addEventListener("focus", () => setActivePanel(idx));
+      strip.addEventListener("click", () => {
+        clearHoverIntent();
+        setActivePanel(idx);
+      });
+      strip.addEventListener("mouseenter", () => {
+        clearHoverIntent();
+        hoverIntentTimer = setTimeout(() => setActivePanel(idx), 120);
+      });
+      strip.addEventListener("mouseleave", clearHoverIntent);
+      strip.addEventListener("focus", () => {
+        clearHoverIntent();
+        setActivePanel(idx);
+      });
     });
 
-    panelsBox?.addEventListener("mouseenter", stopPanelCycle);
-    panelsBox?.addEventListener("mouseleave", startCycle);
+    panelsBox?.addEventListener("mouseenter", () => {
+      stopPanelCycle();
+      panelsBox.classList.add("is-paused");
+    });
+    panelsBox?.addEventListener("mouseleave", () => {
+      clearHoverIntent();
+      startCycle();
+    });
     startCycle();
   }
 

@@ -379,7 +379,7 @@
 .catalog-panel-strip {
   appearance: none;
   position: relative;
-  flex: 0.9;
+  flex: 1;
   min-width: 0;
   height: 100%;
   overflow: hidden;
@@ -388,18 +388,19 @@
   border-radius: 2px;
   background: #141311;
   cursor: pointer;
+  will-change: flex-grow;
   transition:
-    flex 0.72s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.3s ease;
+    flex 1.15s cubic-bezier(0.42, 0, 0.2, 1),
+    border-color 0.65s ease;
 }
 
 .catalog-panel-strip.is-active {
-  flex: 3.4;
-  border-color: var(--signal-orange);
+  flex: 2.65;
+  border-color: rgba(236, 78, 32, 0.85);
 }
 
 .catalog-media-box.is-panels.is-two-panels .catalog-panel-strip.is-active {
-  flex: 2.6;
+  flex: 2.15;
 }
 
 .catalog-panel-strip img {
@@ -408,23 +409,19 @@
   object-fit: cover;
   object-position: var(--panel-focus, 50% 30%);
   display: block;
-  filter: brightness(0.6) saturate(0.78);
-  transform: scale(1.04);
-  transition:
-    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 0.45s ease;
+  filter: brightness(0.74) saturate(0.88);
+  transition: filter 0.95s ease;
 }
 
 .catalog-panel-strip.is-active img,
 .catalog-panel-strip:hover img {
-  filter: brightness(1) saturate(1.04);
-  transform: scale(1);
+  filter: brightness(1) saturate(1.02);
 }
 
 .catalog-panel-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(16, 15, 14, 0.78) 0%, transparent 48%);
+  background: linear-gradient(to top, rgba(16, 15, 14, 0.72) 0%, transparent 45%);
   pointer-events: none;
 }
 
@@ -439,6 +436,7 @@
   letter-spacing: 1px;
   color: rgba(236, 230, 218, 0.65);
   pointer-events: none;
+  transition: color 0.45s ease;
 }
 
 .catalog-panel-strip.is-active .catalog-panel-num {
@@ -451,14 +449,27 @@
   right: 0;
   bottom: 0;
   height: 2px;
-  background: transparent;
+  background: var(--signal-orange);
   z-index: 2;
   pointer-events: none;
-  transition: background-color 0.3s ease;
+  transform-origin: left center;
+  transform: scaleX(0);
+  opacity: 0;
+  transition: opacity 0.4s ease;
 }
 
 .catalog-panel-strip.is-active .catalog-panel-bar {
-  background: var(--signal-orange);
+  opacity: 1;
+  animation: panelProgressFill 5.8s linear forwards;
+}
+
+.catalog-media-box.is-panels.is-paused .catalog-panel-strip.is-active .catalog-panel-bar {
+  animation-play-state: paused;
+}
+
+@keyframes panelProgressFill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 
 /* Lista de pistas de la ficha */
