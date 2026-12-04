@@ -107,48 +107,56 @@ export const printedPhotosData = [
     src: "assets/images/concierto-1.jpg",
     note: "Con mi niña en el palacio real",
     subnote: "Foto de móvil · Impresa",
+    tag: "conciertos",
     rot: "-2.5deg"
   },
   {
     src: "assets/images/concierto-2.jpg",
     note: "Nuestro primer concierto juntos",
     subnote: "Preconcierto",
+    tag: "conciertos",
     rot: "2deg"
   },
   {
     src: "assets/images/concierto-3.jpg",
     note: "Una noche inolvidable",
     subnote: "Postconcierto :)",
+    tag: "conciertos",
     rot: "-3deg"
   },
   {
     src: "assets/images/Españita.jpg",
     note: "Vamoooo Españaaaaaa!!!!",
     subnote: "ohhhh Ferraaan",
+    tag: "nosotros",
     rot: "2deg"
   },
   {
     src: "assets/images/pizza.jpeg",
     note: "Me encantó hacer la pizza contigo.",
     subnote: "Te amo.",
+    tag: "comida",
     rot: "4deg"
   },
   {
     src: "assets/images/FotoJuntos.jpeg",
     note: "Tengo a la mujer más bonita del mundo.",
     subnote: "Te amo pequeña",
+    tag: "nosotros",
     rot: "-2deg"
   },
   {
     src: "assets/images/Cadiz.jpeg",
     note: "2ª pizza juntos, ¿tenemos un problema con la comida?",
     subnote: "Te amo gordita",
+    tag: "comida",
     rot: "-2deg"
   },
   {
     src: "assets/images/Feria.jpeg",
     note: "Para que veas lo que hemos cambiado juntos",
     subnote: "Te amo más cada día",
+    tag: "nosotros",
     rot: "-2deg"
   }
 ];
@@ -198,45 +206,49 @@ export const defaultBucketList = [
   }
 ];
 
-export const routeSpotsData = [
+export const roadbookStagesData = [
   {
     id: "caceres",
+    stage: "01",
+    kmTotal: "000",
+    kmPartial: "000",
     name: "Cáceres",
-    tag: "ORIGEN · EXTREMADURA",
-    km: "0 km · Punto de partida",
-    x: 162,
-    y: 230,
-    note: "Desde aquí salen las ganas de verte, las llamadas hasta tarde y los kilómetros que siempre merecen la pena.",
+    coords: "39°28'N · 06°22'W",
+    tulip: "start",
+    note: "[TU NOTA AQUÍ — Salida desde Cáceres]",
     img: "assets/images/FotoJuntos.jpeg"
   },
   {
     id: "madrid",
+    stage: "02",
+    kmTotal: "298",
+    kmPartial: "298",
     name: "Madrid · Palacio Real & Concierto",
-    tag: "PARADA INOLVIDABLE",
-    km: "~300 km · Punto intermedio",
-    x: 245,
-    y: 196,
-    note: "Nuestro primer concierto juntos viendo a The Weeknd y paseando por el Palacio Real. De esas noches que se quedan para siempre.",
+    coords: "40°25'N · 03°42'W",
+    tulip: "junction",
+    note: "[TU NOTA AQUÍ — Concierto y Palacio Real]",
     img: "assets/images/concierto-1.jpg"
   },
   {
-    id: "valencia",
-    name: "Valencia",
-    tag: "DESTINO · MEDITERRÁNEO",
-    km: "~580 km de ruta",
-    x: 356,
-    y: 236,
-    note: "La otra mitad del trayecto. Donde la distancia desaparece en cuanto nos vemos.",
-    img: "assets/images/Feria.jpeg"
+    id: "cadiz",
+    stage: "03",
+    kmTotal: "DESVÍO",
+    kmPartial: "SUR",
+    name: "Cádiz",
+    coords: "36°31'N · 06°17'W",
+    tulip: "detour",
+    note: "[TU NOTA AQUÍ — Escapada a Cádiz]",
+    img: "assets/images/Cadiz.jpeg"
   },
   {
-    id: "cadiz",
-    name: "Cádiz",
-    tag: "ESCAPADA · SUR",
-    km: "Recuerdo especial",
-    x: 158,
-    y: 358,
-    note: "2ª pizza juntos, mar y nosotros dos riéndonos como siempre.",
-    img: "assets/images/Cadiz.jpeg"
+    id: "valencia",
+    stage: "04",
+    kmTotal: "576",
+    kmPartial: "278",
+    name: "Valencia",
+    coords: "39°28'N · 00°22'W",
+    tulip: "finish",
+    note: "[TU NOTA AQUÍ — Llegada a Valencia]",
+    img: "assets/images/Feria.jpeg"
   }
 ];

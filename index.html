@@ -4,8 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#121211">
+  <meta name="apple-mobile-web-app-capable" content="yes">
   <title>+ 5 años · y los que quedan...</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0d10'/%3E%3Cpath d='M32 50s-16-9.8-16-21.2C16 22.3 21.1 17 27.2 17c3.6 0 6.8 1.9 8.8 4.8C38 18.9 41.2 17 44.8 17 50.9 17 56 22.3 56 28.8 56 40.2 32 50 32 50z' transform='translate(-4 0)' fill='%23e59a6c'/%3E%3C/svg%3E">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="assets/images/app-icon.svg">
   <link rel="stylesheet" href="css/styles.css">
   <script type="importmap">
     {
@@ -18,21 +21,26 @@
 </head>
 <body>
 
-  <!-- CABECERA MINIMALISTA -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- CABECERA RESTOMOD -->
   <header class="topbar">
-    <div class="brand">+ 5 años <span class="dot">·</span> y los que quedan...</div>
-    <div class="volume-control">
-      <label for="globalVolume">Vol</label>
-      <input id="globalVolume" type="range" min="0" max="1" step="0.02" value="0.8" aria-label="Volumen general">
-      <span id="globalVolumePct">80%</span>
+    <div class="brand-block">
+      <div class="brand">+ 5 años <span class="dot">·</span> y los que quedan...</div>
+      <span class="brand-serial">SER. 270721-LUCIA</span>
     </div>
-    <button type="button" class="route-pill" id="routePill" title="Ver nuestra ruta">Cáceres ↔ Valencia</button>
+
+    <button type="button" class="chassis-plate" id="routePill" title="Abrir libro de ruta">
+      <span class="rivet" aria-hidden="true"></span>
+      <span class="chassis-text">CHASSIS 270721 · CAC → VLC · 576 KM</span>
+      <span class="rivet" aria-hidden="true"></span>
+    </button>
   </header>
 
   <!-- CONTENEDOR DE VISTAS -->
   <main class="views-wrapper">
 
-    <!-- VISTA 01: INICIO · 911 + CUENTAKILÓMETROS -->
+    <!-- VISTA 01: INICIO · 911 + ODÓMETRO VDO -->
     <section class="view active" id="view-inicio">
       <div class="bg-layer">
         <video class="bg-video" autoplay muted loop playsinline poster="assets/images/porsche-bg.jpg">
@@ -41,10 +49,17 @@
         <div class="bg-gradient-overlay"></div>
       </div>
 
-      <!-- CONTENIDO INFERIOR: CUENTAKILÓMETROS IZQUIERDA + TEXTO DERECHA -->
+      <!-- Marcas sutiles de telemetría -->
+      <div class="telemetry-corner is-tl" aria-hidden="true">39°28'N · 06°22'W</div>
+      <div class="telemetry-corner is-tr" aria-hidden="true">27.07.2021 // SPEC 911</div>
+
+      <!-- CONSOLA INFERIOR SÓLIDA: ODÓMETRO VDO + COPY -->
       <div class="viaje-content-telemetry">
         <div class="odometer-unit" aria-label="Contador de días desde el 27 de julio de 2021">
-          <span class="odometer-eyebrow">Cuentakilómetros · DESDE 27.07.2021</span>
+          <div class="odometer-head-row">
+            <span class="odometer-eyebrow">VDO · DESDE 27.07.2021</span>
+            <button type="button" class="engine-trigger-btn" id="openEngineBtn" title="Inspeccionar motor bóxer 6 cilindros en 3D">FLAT-6 · 3D</button>
+          </div>
           <div class="odometer-frame">
             <div class="odometer-digits" id="odometerDigits">0000</div>
             <span class="odometer-unit-label">DÍAS</span>
@@ -53,10 +68,7 @@
             <span id="odometerLiveClock"></span>
             <span id="nextAnniversaryNote"></span>
           </div>
-          <div class="odometer-footer">
-            <p class="odometer-caption">Nuestra vida · EN RUTA</p>
-            <button type="button" class="engine-trigger-btn" id="openEngineBtn" title="Inspeccionar motor bóxer 6 cilindros en 3D">Motor 911 · 3D</button>
-          </div>
+          <p class="odometer-caption">Nuestra vida · EN RUTA</p>
         </div>
 
         <div class="telemetry-copy-unit">
@@ -69,110 +81,110 @@
             Un rincón hecho a medida para ti,
             donde cada recuerdo pesa tanto como cada curva.
           </p>
-          <button type="button" class="start-journey-btn" id="startJourneyBtn">Empezar el viaje →</button>
+          <button type="button" class="start-journey-btn" id="startJourneyBtn">ARRANCAR VIAJE →</button>
         </div>
       </div>
     </section>
 
-    <!-- VISTA 02: VIAJE · AVENTURAS, VIDEOJUEGOS Y RECUERDOS -->
+    <!-- VISTA 02: VIAJE · REVISTA EDITORIAL + RADIO BLAUPUNKT -->
     <section class="view" id="view-viaje">
       <div class="showcase-bg-photo" id="showcaseBgPhoto"></div>
       <div class="showcase-bg-watermark" id="showcaseWatermark">APEX</div>
 
-      <!-- CARRETE SUPERIOR: CATEGORÍA + SLIDES -->
+      <!-- CARRETE SUPERIOR -->
       <div class="showcase-header">
         <div class="showcase-categories" role="tablist" aria-label="Categorías de gustos">
           <button class="cat-tab active" data-category="juegos" type="button">Videojuegos</button>
-          <span class="cat-sep">/</span>
           <button class="cat-tab" data-category="musica" type="button">Música</button>
         </div>
 
-        <div class="showcase-reel" id="showcaseReel">
-          <!-- Se rellena dinámicamente desde JS según la categoría -->
+        <div class="showcase-reel" id="showcaseReel"></div>
+
+        <div class="showcase-header-tools">
+          <span class="showcase-index-stamp" id="showcaseIndexStamp">FICH. 01 / 04</span>
+          <button type="button" class="cinema-mode-btn" id="cinemaModeBtn" title="Ocultar interfaz">Modo Cine</button>
         </div>
       </div>
 
-      <!-- ESCENARIO EDITORIAL TIPO FICHA -->
+      <!-- ESCENARIO EDITORIAL + RADIO BLAUPUNKT -->
       <div class="showcase-stage" id="showcaseStage">
-        <!-- Columna izquierda: texto -->
         <div class="showcase-copy">
-          <span class="eyebrow" id="showcaseSubtitle">APEX LEGENDS · SUPPORT</span>
+          <span class="eyebrow" id="showcaseSubtitle">APEX LEGENDS · APOYO</span>
           <h2 class="showcase-title" id="showcaseTitle">APOYO TÁCTICO</h2>
-          <p class="body-text" id="showcaseDesc">
-            Siempre cubriendo al equipo y levantando la partida cuando más se complica.
-          </p>
+          <p class="body-text" id="showcaseDesc"></p>
           <div class="nf-mp3-box" id="nfMp3Box" hidden></div>
         </div>
 
-        <!-- Imagen central superpuesta al nombre gigante -->
         <div class="showcase-visual">
           <img src="assets/images/lifeline-cutout.png" alt="Lifeline" id="showcaseImg">
-          <div class="showcase-visual-fade"></div>
         </div>
 
-        <!-- Cita lateral derecha + galería de fotos impresas si el slide tiene fotos -->
         <div class="showcase-quote-box">
-          <p class="showcase-quote" id="showcaseQuote">“Nunca te dejo atrás.”</p>
-          <span class="showcase-tag" id="showcaseTag">CÁCERES ↔ VALENCIA</span>
-
+          <p class="showcase-quote" id="showcaseQuote"></p>
+          <span class="showcase-tag" id="showcaseTag">NUESTRAS PARTIDAS</span>
           <div class="concert-gallery" id="concertGallery" hidden></div>
         </div>
 
-        <!-- Nombre gigante por delante de la imagen -->
         <div class="showcase-giant-name" id="showcaseGiantName">LIFELINE</div>
       </div>
 
       <button type="button" class="showcase-nav-arrow is-prev" id="showcasePrevBtn" aria-label="Ficha anterior">‹</button>
       <button type="button" class="showcase-nav-arrow is-next" id="showcaseNextBtn" aria-label="Ficha siguiente">›</button>
+      <button type="button" class="exit-cinema-btn" id="exitCinemaBtn">Salir de Modo Cine</button>
     </section>
 
-    <!-- VISTA 03: JUEGOS POR PROBAR, FOTOS IMPRESAS Y COSAS POR HACER -->
+    <!-- VISTA 03: JUEGOS POR PROBAR, POLAROIDS Y HOJA DE LISTA -->
     <section class="view view-scrollable" id="view-extras">
-      <div class="extras-bg"></div>
       <div class="extras-content">
 
-        <!-- JUEGOS POR PROBAR INTERCALADOS CON MINI MP3 -->
+        <!-- ARCHIVO DE JUEGOS PENDIENTES -->
         <article class="extra-card">
           <span class="eyebrow">03 · JUEGOS QUE QUIERO QUE PRUEBES</span>
           <h2>AVENTURAS PENDIENTES</h2>
           <p class="body-text extra-intro">
-            Juegos que me hace muchísima ilusión que pruebes o que juguemos juntos, cada uno con su banda sonora.
+            Juegos que me hace muchísima ilusión que pruebes o que juguemos juntos, cada uno con su banda sonora lista para cargar en la radio.
           </p>
 
           <div class="wishlist-games-list" id="wishlistGamesList"></div>
         </article>
 
-        <!-- FOTOS IMPRESAS TIPO POLAROID -->
+        <!-- ÁLBUM POLAROID -->
         <article class="extra-card">
-          <span class="eyebrow">RECUERDOS DE MÓVIL</span>
-          <h2>FOTOS IMPRESAS</h2>
-          <p class="body-text extra-intro">
-            Fotos nuestras de móvil tratadas como impresiones reales: marco blanco grueso, cinta arriba y más presencia que en una esquina. Haz clic en cualquiera para ampliarla.
-          </p>
+          <div class="archive-head">
+            <div>
+              <span class="eyebrow">RECUERDOS DE MÓVIL</span>
+              <h2>FOTOS IMPRESAS</h2>
+              <p class="body-text extra-intro">
+                Fotos nuestras de móvil tratadas como impresiones reales: marco blanco grueso, cinta arriba y más presencia que en una esquina.
+              </p>
+            </div>
+            <div class="polaroid-filters" id="polaroidFilters"></div>
+          </div>
 
           <div class="polaroid-grid" id="printedPhotosGrid"></div>
         </article>
 
-        <!-- COSAS POR HACER / BUCKET LIST -->
-        <article class="extra-card">
+        <!-- LISTA EN HOJA DE PAPEL TÉCNICO (#ECE6DA) -->
+        <article class="extra-card paper-sheet">
+          <div class="paper-clip" aria-hidden="true"></div>
           <div class="bucket-header">
             <div>
               <span class="eyebrow">COSAS PERSONALES</span>
               <h2>MI LISTA DE COSAS POR HACER</h2>
               <p class="body-text extra-intro">
-                Para que no se me olvide, tengo aquí mi lista. Puedes marcar objetivos o añadir planes nuevos.
+                Para que no se me olvide, tengo aquí mi lista.
               </p>
             </div>
             <div class="bucket-toolbar">
-              <span class="bucket-counter" id="bucketCounter">0 / 0 completados</span>
-              <button type="button" class="bucket-action-btn" id="toggleAddBucketBtn">+ Añadir plan</button>
+              <span class="bucket-counter" id="bucketCounter">0 / 0 COMPLETADOS</span>
+              <button type="button" class="bucket-action-btn" id="toggleAddBucketBtn">+ Añadir</button>
               <button type="button" class="bucket-action-btn is-subtle" id="resetBucketBtn" title="Restaurar lista original">Restaurar</button>
             </div>
           </div>
 
           <form class="bucket-add-form" id="bucketAddForm" hidden>
-            <input type="text" id="bucketTitleInput" placeholder="Nuevo plan juntos..." maxlength="120" required>
-            <input type="text" id="bucketNoteInput" placeholder="Pequeña nota (opcional)" maxlength="180">
+            <input type="text" id="bucketTitleInput" placeholder="Nuevo punto..." maxlength="120" required>
+            <input type="text" id="bucketNoteInput" placeholder="Nota (opcional)" maxlength="180">
             <button type="submit" class="bucket-submit-btn">Guardar</button>
           </form>
 
@@ -182,9 +194,8 @@
       </div>
     </section>
 
-    <!-- VISTA 04: REGALO · REPRODUCTOR MP3 / C++ -->
+    <!-- VISTA 04: REGALO · MANUAL TÉCNICO REPRODUCTOR C++ -->
     <section class="view" id="view-regalo">
-      <div class="historia-bg"></div>
       <div class="historia-content">
         <span class="eyebrow">04 · REGALO</span>
         <h2>TU REPRODUCTOR MP3</h2>
@@ -200,78 +211,112 @@
                 Aquí tendrás listo el acceso de descarga y los detalles en cuanto esté compilado.
               </p>
             </div>
-            <div class="cpp-feature-pills">
-              <span>C++ Nativo</span>
-              <span>Sin anuncios</span>
-              <span>100% Offline</span>
-              <span>Tus Playlists</span>
-            </div>
+
             <div class="gift-actions">
               <a href="#proximamente" id="downloadBtn" class="player-btn">Próximamente · Reproductor MP3</a>
             </div>
           </div>
 
-          <div class="cpp-preview-mockup" aria-hidden="true">
-            <div class="cpp-win-bar">
-              <div class="cpp-win-dots">
-                <span></span><span></span><span></span>
-              </div>
-              <span class="cpp-win-title">LuciaPlayer.exe · C++20</span>
+          <aside class="spec-sheet" aria-label="Ficha técnica del reproductor">
+            <div class="spec-head">
+              <span>UNIT 01 // LUCÍA MP3 PLAYER</span>
+              <div class="perf-grid spec-grill" aria-hidden="true"></div>
             </div>
-            <div class="cpp-win-body">
-              <div class="cpp-now-playing">
-                <span class="cpp-badge">SONANDO EN LOCAL</span>
-                <strong>After Hours · The Weeknd</strong>
-                <div class="cpp-eq-bars">
-                  <span></span><span></span><span></span><span></span><span></span><span></span>
-                </div>
-              </div>
-              <ul class="cpp-playlist-preview">
-                <li class="is-active"><span>01 · After Hours</span><small>06:01</small></li>
-                <li><span>02 · When I Grow Up</span><small>03:32</small></li>
-                <li><span>03 · Levitating</span><small>03:23</small></li>
-              </ul>
+
+            <div class="spec-diagram" aria-hidden="true">
+              <svg viewBox="0 0 300 110" class="spec-wireframe">
+                <rect x="10" y="12" width="280" height="86" rx="4" fill="none" stroke="#3B3732" stroke-width="1.5" />
+                <rect x="24" y="24" width="144" height="44" rx="2" fill="#14110B" stroke="#4D463D" stroke-width="1" />
+                <text x="34" y="42" fill="#E5A93B" font-family="monospace" font-size="9">C++20 // AUDIO ENGINE</text>
+                <rect x="34" y="52" width="118" height="4" fill="#2D2924" />
+                <rect x="34" y="52" width="76" height="4" fill="#EC4E20" />
+                <circle cx="212" cy="46" r="18" fill="none" stroke="#ECE6DA" stroke-width="1.5" opacity="0.7" />
+                <circle cx="212" cy="46" r="5" fill="#EC4E20" />
+                <circle cx="258" cy="46" r="18" fill="none" stroke="#ECE6DA" stroke-width="1.5" opacity="0.7" />
+                <circle cx="258" cy="46" r="5" fill="#E5A93B" />
+                <line x1="24" y1="82" x2="276" y2="82" stroke="#2D2A26" stroke-width="1" />
+                <text x="24" y="92" fill="#9A9287" font-family="monospace" font-size="8">NO ADS · LOCAL FILES · PLAYLISTS</text>
+              </svg>
             </div>
-          </div>
+
+            <dl class="spec-table">
+              <div><dt>COMPILACIÓN</dt><dd>C++ NATIVO</dd></div>
+              <div><dt>PLATAFORMA</dt><dd>PORTÁTIL</dd></div>
+              <div><dt>ANUNCIOS</dt><dd>NINGUNO</dd></div>
+              <div><dt>ESTADO</dt><dd class="is-accent">EN TALLER</dd></div>
+            </dl>
+          </aside>
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- DOCK INFERIOR -->
-  <nav class="bottom-dock" aria-label="Secciones principales">
-    <button class="dock-btn active" data-target="view-inicio" type="button">
-      <span class="dock-num">01</span>
-      <span class="dock-text">Inicio</span>
-    </button>
-    <button class="dock-btn" data-target="view-viaje" type="button">
-      <span class="dock-num">02</span>
-      <span class="dock-text">Viaje</span>
-    </button>
-    <button class="dock-btn" data-target="view-extras" type="button">
-      <span class="dock-num">03</span>
-      <span class="dock-text">Juegos &amp; Más</span>
-    </button>
-    <button class="dock-btn" data-target="view-regalo" type="button">
-      <span class="dock-num">04</span>
-      <span class="dock-text">Regalo</span>
-    </button>
-  </nav>
+  <!-- CONSOLA INFERIOR UNIFICADA: TIRA RADIO 1-DIN + DOCK + VOLUMEN -->
+  <div class="dashboard-console">
+    <aside class="radio-dock-strip" id="radioDockStrip" aria-label="Radio integrada" hidden>
+      <div class="rd-main">
+        <span class="radio-led" id="rdLed" aria-hidden="true"></span>
+        <span class="rd-badge">SQR-21</span>
+        <div class="rd-meta">
+          <span class="rd-track" id="rdTrack">SIN PISTA</span>
+          <span class="rd-sep">·</span>
+          <span class="rd-artist" id="rdArtist">EN RUTA</span>
+        </div>
+        <span class="rd-time" id="rdTime">00:00 / 00:00</span>
+        <div class="rd-controls">
+          <button type="button" class="rd-btn" id="rdPrevBtn" aria-label="Pista anterior" title="Anterior">◄◄</button>
+          <button type="button" class="rd-btn rd-play" id="rdPlayBtn" aria-label="Reproducir o pausar">▶</button>
+          <button type="button" class="rd-btn" id="rdNextBtn" aria-label="Siguiente pista" title="Siguiente">►►</button>
+          <button type="button" class="rd-btn rd-stop" id="rdStopBtn" aria-label="Apagar radio" title="Apagar">■</button>
+        </div>
+      </div>
+      <div class="rd-bar" id="rdBar" title="Haz clic para saltar a otro segundo">
+        <div class="rd-bar-fill" id="rdBarFill"></div>
+      </div>
+    </aside>
 
-  <!-- MODAL MOTOR BÓXER 3D (EASTER EGG) -->
+    <div class="console-deck-row">
+      <nav class="bottom-dock" aria-label="Secciones principales">
+        <button class="dock-btn active" data-target="view-inicio" type="button">
+          <span class="dock-num">01</span>
+          <span class="dock-text">Inicio</span>
+        </button>
+        <button class="dock-btn" data-target="view-viaje" type="button">
+          <span class="dock-num">02</span>
+          <span class="dock-text">Viaje</span>
+        </button>
+        <button class="dock-btn" data-target="view-extras" type="button">
+          <span class="dock-num">03</span>
+          <span class="dock-text">Juegos &amp; Más</span>
+        </button>
+        <button class="dock-btn" data-target="view-regalo" type="button">
+          <span class="dock-num">04</span>
+          <span class="dock-text">Regalo</span>
+        </button>
+      </nav>
+
+      <div class="console-volume">
+        <label for="globalVolume">VOL</label>
+        <input id="globalVolume" type="range" min="0" max="1" step="0.02" value="0.8" aria-label="Volumen general">
+        <span id="globalVolumePct">80%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL MOTOR BÓXER 3D -->
   <div class="app-modal-backdrop" id="engineModal" role="dialog" aria-modal="true" aria-labelledby="engineModalTitle" hidden>
     <div class="app-modal-card engine-modal-card">
       <div class="modal-head">
         <div>
-          <span class="eyebrow">TELEMETRÍA 911 · THREE.JS</span>
+          <span class="eyebrow">CAD TELEMETRÍA · THREE.JS</span>
           <h3 id="engineModalTitle">Motor Bóxer 6 Cilindros</h3>
         </div>
         <button type="button" class="modal-close-btn" id="closeEngineModal" aria-label="Cerrar visor 3D">✕</button>
       </div>
       <div class="motor-canvas-wrap" id="motor-canvas"></div>
       <div class="engine-controls">
-        <label for="rpmSlider">Acelerador</label>
+        <label for="rpmSlider">ACELERADOR</label>
         <input type="range" id="rpmSlider" min="800" max="9000" step="100" value="2500">
         <span class="rpm-readout" id="rpmReadout">2500 RPM</span>
       </div>
@@ -279,22 +324,22 @@
     </div>
   </div>
 
-  <!-- MODAL MAPA RUTA CÁCERES <-> VALENCIA -->
+  <!-- MODAL ROADBOOK DE RALLY (PAPEL HUESO) -->
   <div class="app-modal-backdrop" id="routeModal" role="dialog" aria-modal="true" aria-labelledby="routeModalTitle" hidden>
-    <div class="app-modal-card route-modal-card">
-      <div class="modal-head">
-        <div>
-          <span class="eyebrow">NUESTRA RUTA</span>
-          <h3 id="routeModalTitle">Cáceres ↔ Valencia</h3>
+    <div class="app-modal-card roadbook-modal-card">
+      <div class="roadbook-top-bar">
+        <div class="roadbook-title-group">
+          <span class="roadbook-eyebrow">LIBRO DE RUTA · RALLY CARNET</span>
+          <h3 id="routeModalTitle">Cáceres → Valencia</h3>
         </div>
         <div class="route-head-right">
-          <span class="route-days-badge" id="routeDaysBadge">En ruta</span>
-          <button type="button" class="modal-close-btn" id="closeRouteModal" aria-label="Cerrar mapa">✕</button>
+          <span class="route-days-badge" id="routeDaysBadge">576 KM</span>
+          <button type="button" class="modal-close-btn is-light" id="closeRouteModal" aria-label="Cerrar roadbook">✕</button>
         </div>
       </div>
       <div class="route-modal-body">
-        <div class="route-svg-host" id="routeSvgHost"></div>
-        <div class="route-spot-detail" id="routeSpotDetail"></div>
+        <div class="roadbook-sheet-host" id="routeSvgHost"></div>
+        <div class="roadbook-detail-panel" id="routeSpotDetail"></div>
       </div>
     </div>
   </div>
@@ -314,7 +359,7 @@
     </div>
   </div>
 
-  <!-- TOAST DISCRETO -->
+  <!-- TOAST SÓLIDO -->
   <div class="app-toast" id="appToast" role="status" aria-live="polite" hidden></div>
 
   <script type="module" src="js/main.js"></script>

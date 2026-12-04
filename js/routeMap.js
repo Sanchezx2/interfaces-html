@@ -1,4 +1,4 @@
-import { routeSpotsData } from "./data/extrasData.js";
+import { roadbookStagesData } from "./data/extrasData.js";
 
 function computeDaysTogether() {
   const startDate = new Date(2021, 6, 27);
@@ -7,104 +7,111 @@ function computeDaysTogether() {
   return Math.floor(diffMs / (1000 * 60 * 60 * 24));
 }
 
-function renderSpotDetail(spot) {
+function getTulipSvg(type) {
+  switch (type) {
+    case "start":
+      return `
+        <svg viewBox="0 0 64 64" class="tulip-svg" aria-hidden="true">
+          <circle cx="32" cy="48" r="5" fill="#171614" />
+          <line x1="32" y1="43" x2="32" y2="16" stroke="#171614" stroke-width="3" stroke-linecap="round" />
+          <polygon points="32,10 25,22 39,22" fill="#EC4E20" />
+        </svg>`;
+    case "junction":
+      return `
+        <svg viewBox="0 0 64 64" class="tulip-svg" aria-hidden="true">
+          <circle cx="32" cy="50" r="4" fill="#171614" />
+          <path d="M32 46 L32 30 L48 16" fill="none" stroke="#171614" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <line x1="16" y1="30" x2="32" y2="30" stroke="#171614" stroke-width="2" stroke-dasharray="3 3" opacity="0.45" />
+          <polygon points="52,12 41,15 47,23" fill="#EC4E20" />
+        </svg>`;
+    case "detour":
+      return `
+        <svg viewBox="0 0 64 64" class="tulip-svg" aria-hidden="true">
+          <circle cx="44" cy="14" r="4" fill="#171614" />
+          <path d="M44 18 L44 36 L20 48" fill="none" stroke="#171614" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <polygon points="14,51 25,51 20,42" fill="#EC4E20" />
+        </svg>`;
+    case "finish":
+    default:
+      return `
+        <svg viewBox="0 0 64 64" class="tulip-svg" aria-hidden="true">
+          <line x1="14" y1="50" x2="50" y2="50" stroke="#171614" stroke-width="3" />
+          <line x1="32" y1="50" x2="32" y2="26" stroke="#171614" stroke-width="3" />
+          <rect x="20" y="12" width="12" height="10" fill="#171614" />
+          <rect x="32" y="12" width="12" height="10" fill="#EC4E20" />
+          <rect x="20" y="22" width="12" height="10" fill="#EC4E20" />
+          <rect x="32" y="22" width="12" height="10" fill="#171614" />
+        </svg>`;
+  }
+}
+
+function renderStageDetail(stage) {
   const detailEl = document.getElementById("routeSpotDetail");
-  if (!detailEl || !spot) return;
+  if (!detailEl || !stage) return;
 
   detailEl.innerHTML = `
     ${
-      spot.img
-        ? `<img src="${spot.img}" alt="${spot.name}" class="route-spot-img">`
+      stage.img
+        ? `<img src="${stage.img}" alt="${stage.name}" class="roadbook-photo">`
         : ""
     }
-    <span class="eyebrow">${spot.tag}</span>
-    <h3>${spot.name}</h3>
-    <div class="route-spot-km">${spot.km}</div>
-    <p class="body-text">${spot.note}</p>
+    <div class="roadbook-detail-head">
+      <span class="roadbook-stage-tag">ETAPA ${stage.stage} · KM ${stage.kmTotal}</span>
+      <span class="roadbook-coords">${stage.coords}</span>
+    </div>
+    <h3>${stage.name}</h3>
+    <p class="roadbook-note">${stage.note}</p>
   `;
 }
 
-function renderMapSvg(hostEl) {
+function renderRoadbook(hostEl) {
   if (!hostEl) return;
 
-  const caceres = routeSpotsData.find((s) => s.id === "caceres") || routeSpotsData[0];
-  const madrid = routeSpotsData.find((s) => s.id === "madrid");
-  const valencia = routeSpotsData.find((s) => s.id === "valencia") || routeSpotsData[1];
-
-  const mainRoutePath = madrid
-    ? `M ${caceres.x} ${caceres.y} Q ${(caceres.x + madrid.x) / 2} ${madrid.y - 16} ${madrid.x} ${madrid.y} T ${valencia.x} ${valencia.y}`
-    : `M ${caceres.x} ${caceres.y} Q 255 180 ${valencia.x} ${valencia.y}`;
-
   hostEl.innerHTML = `
-    <svg viewBox="0 0 500 420" class="iberia-svg" role="group" aria-label="Mapa estilizado Cáceres a Valencia">
-      <defs>
-        <linearGradient id="routeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#67c3d8" />
-          <stop offset="100%" stop-color="#e59a6c" />
-        </linearGradient>
-        <filter id="glow">
-          <feGaussianBlur stdDeviation="3.5" result="blur" />
-          <feMerge>
-            <feMergeNode in="blur" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
-      </defs>
-
-      <!-- Silueta estilizada Península Ibérica -->
-      <path
-        class="iberia-land"
-        d="M 86 84 L 160 66 L 245 72 L 348 92 L 424 128 L 414 166 L 372 214 L 368 256 L 334 316 L 266 364 L 194 374 L 150 368 L 116 334 L 122 284 L 84 268 L 80 212 L 98 158 Z"
-      />
-
-      <!-- Cuadrícula decorativa -->
-      <line x1="60" y1="210" x2="440" y2="210" class="map-grid-line" />
-      <line x1="250" y1="40" x2="250" y2="390" class="map-grid-line" />
-
-      <!-- Ruta luminosa Cáceres <-> Valencia -->
-      <path d="${mainRoutePath}" class="route-line-base" />
-      <path d="${mainRoutePath}" class="route-line-pulse" stroke="url(#routeGrad)" filter="url(#glow)" />
-
-      <!-- Pines interactivos -->
-      ${routeSpotsData
+    <div class="roadbook-table-head">
+      <span>KM TOT / PARC</span>
+      <span>TULIPA</span>
+      <span>CONTROL DE RUTA</span>
+    </div>
+    <div class="roadbook-rows">
+      ${roadbookStagesData
         .map(
-          (spot, idx) => `
-          <g
-            class="map-pin ${idx === 0 ? "is-active" : ""}"
-            data-spot-id="${spot.id}"
-            tabindex="0"
-            role="button"
-            aria-label="Ver recuerdo de ${spot.name}"
+          (stage, idx) => `
+          <button
+            type="button"
+            class="roadbook-row ${idx === 0 ? "is-active" : ""}"
+            data-stage-id="${stage.id}"
           >
-            <circle cx="${spot.x}" cy="${spot.y}" r="14" class="pin-halo" />
-            <circle cx="${spot.x}" cy="${spot.y}" r="6" class="pin-core" />
-            <text x="${spot.x}" y="${spot.y - 16}" class="pin-label">${spot.name.split(" · ")[0]}</text>
-          </g>`
+            <div class="rb-km-col">
+              <strong>${stage.kmTotal}</strong>
+              <span>+${stage.kmPartial}</span>
+            </div>
+            <div class="rb-tulip-col">
+              ${getTulipSvg(stage.tulip)}
+            </div>
+            <div class="rb-info-col">
+              <span class="rb-stage-num">ETAPA ${stage.stage} · ${stage.coords}</span>
+              <strong>${stage.name}</strong>
+            </div>
+          </button>`
         )
         .join("")}
-    </svg>
+    </div>
   `;
 
-  const pins = hostEl.querySelectorAll(".map-pin");
-  const selectSpot = (spotId) => {
-    const found = routeSpotsData.find((s) => s.id === spotId);
+  const rows = hostEl.querySelectorAll(".roadbook-row");
+  const selectStage = (stageId) => {
+    const found = roadbookStagesData.find((s) => s.id === stageId);
     if (!found) return;
-    pins.forEach((p) => p.classList.toggle("is-active", p.dataset.spotId === spotId));
-    renderSpotDetail(found);
+    rows.forEach((r) => r.classList.toggle("is-active", r.dataset.stageId === stageId));
+    renderStageDetail(found);
   };
 
-  pins.forEach((pin) => {
-    const id = pin.dataset.spotId;
-    pin.addEventListener("click", () => selectSpot(id));
-    pin.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        selectSpot(id);
-      }
-    });
+  rows.forEach((row) => {
+    row.addEventListener("click", () => selectStage(row.dataset.stageId));
   });
 
-  renderSpotDetail(routeSpotsData[0]);
+  renderStageDetail(roadbookStagesData[0]);
 }
 
 export function isRouteModalOpen() {
@@ -121,7 +128,7 @@ export function initRouteModal() {
   const openBtn = document.getElementById("routePill");
   const modal = document.getElementById("routeModal");
   const closeBtn = document.getElementById("closeRouteModal");
-  const svgHost = document.getElementById("routeSvgHost");
+  const roadbookHost = document.getElementById("routeSvgHost");
   const daysBadge = document.getElementById("routeDaysBadge");
 
   if (!openBtn || !modal) return;
@@ -130,11 +137,11 @@ export function initRouteModal() {
 
   openBtn.addEventListener("click", () => {
     if (!rendered) {
-      renderMapSvg(svgHost);
+      renderRoadbook(roadbookHost);
       rendered = true;
     }
     if (daysBadge) {
-      daysBadge.textContent = `${computeDaysTogether()} días en ruta · ~580 km`;
+      daysBadge.textContent = `${computeDaysTogether()} DÍAS · 39°28'N 6°22'W → 39°28'N 0°22'W · 576 KM`;
     }
     modal.hidden = false;
   });

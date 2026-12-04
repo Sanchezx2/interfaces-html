@@ -43,14 +43,14 @@ async function initThreeScene(container, rpmSlider) {
     controls.minDistance = 3.2;
     controls.maxDistance = 11;
 
-    const ambientLight = new THREE.AmbientLight(0xdbeafe, 0.9);
+    const ambientLight = new THREE.AmbientLight(0xf3ede2, 0.9);
     scene.add(ambientLight);
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 1.8);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.75);
     keyLight.position.set(5, 8, 6);
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0xe59a6c, 1.1);
+    const rimLight = new THREE.DirectionalLight(0xe5a93b, 1.15);
     rimLight.position.set(-6, 3, -5);
     scene.add(rimLight);
 
@@ -58,13 +58,13 @@ async function initThreeScene(container, rpmSlider) {
     scene.add(engineGroup);
 
     const blockMat = new THREE.MeshStandardMaterial({
-      color: 0x262d38,
-      metalness: 0.75,
-      roughness: 0.32
+      color: 0x262421,
+      metalness: 0.78,
+      roughness: 0.34
     });
 
     const cylinderMat = new THREE.MeshStandardMaterial({
-      color: 0x475569,
+      color: 0x524e48,
       metalness: 0.6,
       roughness: 0.4,
       transparent: true,
@@ -72,15 +72,15 @@ async function initThreeScene(container, rpmSlider) {
     });
 
     const pistonMat = new THREE.MeshStandardMaterial({
-      color: 0x67c3d8,
-      metalness: 0.45,
-      roughness: 0.25
+      color: 0xd6d0c4,
+      metalness: 0.55,
+      roughness: 0.28
     });
 
     const crankMat = new THREE.MeshStandardMaterial({
-      color: 0xe59a6c,
-      metalness: 0.65,
-      roughness: 0.3
+      color: 0xec4e20,
+      metalness: 0.62,
+      roughness: 0.32
     });
 
     const crankcase = new THREE.Mesh(new THREE.BoxGeometry(3.4, 1.1, 1.1), blockMat);

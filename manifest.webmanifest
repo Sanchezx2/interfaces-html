@@ -1,0 +1,18 @@
+{
+  "name": "El Rincón de Lucía · +5 años",
+  "short_name": "Rincón Lucía",
+  "description": "Archivo personal y telemetría desde el 27.07.2021.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#121211",
+  "theme_color": "#121211",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "assets/images/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

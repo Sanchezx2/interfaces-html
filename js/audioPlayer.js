@@ -21,7 +21,11 @@ audio.volume = masterVolume;
 let currentOwner = null;
 let currentCallbacks = null;
 let currentMeta = null;
+let currentOnPrev = null;
+let currentOnNext = null;
 let activeCanvas = null;
+
+const stateListeners = new Set();
 
 // Web Audio API (lazy init on first user playback)
 let audioCtx = null;
@@ -30,6 +34,40 @@ let sourceNode = null;
 let freqData = null;
 let visualizerRaf = null;
 let webAudioDisabled = false;
+
+export function getAudioState() {
+  const duration = Number.isFinite(audio.duration) ? audio.duration : 0;
+  const currentTime = Number.isFinite(audio.currentTime) ? audio.currentTime : 0;
+  const pct = duration > 0 ? Math.min(100, Math.max(0, (currentTime / duration) * 100)) : 0;
+  return {
+    owner: currentOwner,
+    playing: Boolean(audio.src) && !audio.paused,
+    meta: currentMeta,
+    currentTime,
+    duration,
+    pct,
+    hasPrev: typeof currentOnPrev === "function",
+    hasNext: typeof currentOnNext === "function"
+  };
+}
+
+function notifyStateListeners() {
+  const snapshot = getAudioState();
+  stateListeners.forEach((listener) => {
+    try {
+      listener(snapshot);
+    } catch {
+      // Ignore listener error
+    }
+  });
+}
+
+export function subscribeAudioState(listener) {
+  if (typeof listener !== "function") return () => {};
+  stateListeners.add(listener);
+  listener(getAudioState());
+  return () => stateListeners.delete(listener);
+}
 
 function updateDocumentTitle(playing) {
   if (playing && currentMeta?.title) {
@@ -63,6 +101,25 @@ function ensureAudioGraph() {
   }
 }
 
+function drawSegmentedColumn(ctx, x, barW, h, level) {
+  const segH = 3;
+  const segGap = 2;
+  const step = segH + segGap;
+  const maxSegs = Math.floor(h / step);
+  const activeSegs = Math.max(1, Math.round(level * maxSegs));
+
+  for (let s = 0; s < maxSegs; s++) {
+    const y = h - (s + 1) * step + segGap;
+    if (s < activeSegs) {
+      const ratio = (s + 1) / maxSegs;
+      ctx.fillStyle = ratio > 0.74 ? "#EC4E20" : "#E5A93B";
+    } else {
+      ctx.fillStyle = "rgba(229, 169, 59, 0.14)";
+    }
+    ctx.fillRect(x, y, barW, segH);
+  }
+}
+
 function drawIdleVisualizer(canvas) {
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
@@ -70,17 +127,16 @@ function drawIdleVisualizer(canvas) {
 
   const w = canvas.width;
   const h = canvas.height;
-  ctx.clearRect(0, 0, w, h);
+  ctx.fillStyle = "#14110B";
+  ctx.fillRect(0, 0, w, h);
 
-  const barCount = 18;
+  const barCount = 14;
   const gap = 3;
-  const barWidth = Math.max(2, (w - gap * (barCount - 1)) / barCount);
+  const barWidth = Math.max(3, Math.floor((w - gap * (barCount - 1)) / barCount));
 
-  ctx.fillStyle = "rgba(103, 195, 216, 0.22)";
   for (let i = 0; i < barCount; i++) {
     const x = i * (barWidth + gap);
-    const barH = 3;
-    ctx.fillRect(x, h - barH, barWidth, barH);
+    drawSegmentedColumn(ctx, x, barWidth, h, 0.05);
   }
 }
 
@@ -110,32 +166,27 @@ function startVisualizerLoop() {
 
     const w = canvas.width;
     const h = canvas.height;
-    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = "#14110B";
+    ctx.fillRect(0, 0, w, h);
 
-    const barCount = 18;
+    const barCount = 14;
     const gap = 3;
-    const barWidth = Math.max(2, (w - gap * (barCount - 1)) / barCount);
-    const grad = ctx.createLinearGradient(0, 0, w, 0);
-    grad.addColorStop(0, "#67c3d8");
-    grad.addColorStop(1, "#e59a6c");
-    ctx.fillStyle = grad;
+    const barWidth = Math.max(3, Math.floor((w - gap * (barCount - 1)) / barCount));
 
     if (analyser && freqData) {
       analyser.getByteFrequencyData(freqData);
       for (let i = 0; i < barCount; i++) {
         const binIdx = Math.min(freqData.length - 1, Math.floor((i / barCount) * (freqData.length * 0.75)));
         const norm = freqData[binIdx] / 255;
-        const barH = Math.max(3, Math.round(norm * (h - 2)));
         const x = i * (barWidth + gap);
-        ctx.fillRect(x, h - barH, barWidth, barH);
+        drawSegmentedColumn(ctx, x, barWidth, h, norm);
       }
     } else {
       const t = performance.now() * 0.006;
       for (let i = 0; i < barCount; i++) {
-        const norm = 0.25 + 0.5 * Math.abs(Math.sin(t + i * 0.45));
-        const barH = Math.max(3, Math.round(norm * (h - 2)));
+        const norm = 0.25 + 0.55 * Math.abs(Math.sin(t + i * 0.45));
         const x = i * (barWidth + gap);
-        ctx.fillRect(x, h - barH, barWidth, barH);
+        drawSegmentedColumn(ctx, x, barWidth, h, norm);
       }
     }
 
@@ -175,6 +226,18 @@ export function isAudioPlaying() {
   return Boolean(audio.src) && !audio.paused;
 }
 
+export function triggerPrevTrack() {
+  if (typeof currentOnPrev === "function") {
+    currentOnPrev();
+  }
+}
+
+export function triggerNextTrack() {
+  if (typeof currentOnNext === "function") {
+    currentOnNext();
+  }
+}
+
 export function pauseCurrent() {
   if (!audio.paused) {
     audio.pause();
@@ -182,6 +245,7 @@ export function pauseCurrent() {
   stopVisualizerLoop();
   updateDocumentTitle(false);
   currentCallbacks?.onPlayState?.(false, "manual-pause");
+  notifyStateListeners();
 }
 
 export function stopAllAudio() {
@@ -192,10 +256,13 @@ export function stopAllAudio() {
   currentOwner = null;
   currentCallbacks = null;
   currentMeta = null;
+  currentOnPrev = null;
+  currentOnNext = null;
   activeCanvas = null;
   updateDocumentTitle(false);
   prevCallbacks?.onPlayState?.(false, "stopped");
   prevCallbacks?.onProgress?.(0, audio.duration || 0, 0);
+  notifyStateListeners();
 }
 
 export function seekToRatio(ratio) {
@@ -204,6 +271,7 @@ export function seekToRatio(ratio) {
   audio.currentTime = clamped * audio.duration;
   const pct = clamped * 100;
   currentCallbacks?.onProgress?.(audio.currentTime, audio.duration, pct);
+  notifyStateListeners();
 }
 
 export function bindProgressBarSeek(barEl, isOwnerActiveFn) {
@@ -217,7 +285,17 @@ export function bindProgressBarSeek(barEl, isOwnerActiveFn) {
   });
 }
 
-export function playTrack({ src, owner, meta = null, onProgress, onPlayState, onEnded, onCanvas }) {
+export function playTrack({
+  src,
+  owner,
+  meta = null,
+  onPrev = null,
+  onNext = null,
+  onProgress,
+  onPlayState,
+  onEnded,
+  onCanvas
+}) {
   if (!src) return;
 
   const isSameOwner = currentOwner === owner && audio.src;
@@ -231,6 +309,8 @@ export function playTrack({ src, owner, meta = null, onProgress, onPlayState, on
   currentOwner = owner;
   currentCallbacks = { onProgress, onPlayState, onEnded };
   currentMeta = meta;
+  currentOnPrev = onPrev;
+  currentOnNext = onNext;
   activeCanvas = onCanvas || null;
   if (activeCanvas) {
     drawIdleVisualizer(activeCanvas);
@@ -247,16 +327,20 @@ export function playTrack({ src, owner, meta = null, onProgress, onPlayState, on
     audioCtx.resume().catch(() => {});
   }
 
+  notifyStateListeners();
+
   audio.play().then(() => {
     if (currentOwner !== owner) return;
     updateDocumentTitle(true);
     currentCallbacks?.onPlayState?.(true, "play");
     startVisualizerLoop();
+    notifyStateListeners();
   }).catch(() => {
     if (currentOwner !== owner) return;
     updateDocumentTitle(false);
     currentCallbacks?.onPlayState?.(false, "blocked");
     stopVisualizerLoop();
+    notifyStateListeners();
   });
 }
 
@@ -273,9 +357,11 @@ export function togglePlayPause() {
       updateDocumentTitle(true);
       currentCallbacks?.onPlayState?.(true, "play");
       startVisualizerLoop();
+      notifyStateListeners();
     }).catch(() => {
       updateDocumentTitle(false);
       currentCallbacks?.onPlayState?.(false, "blocked");
+      notifyStateListeners();
     });
     return true;
   }
@@ -285,16 +371,16 @@ export function togglePlayPause() {
 }
 
 audio.addEventListener("timeupdate", () => {
-  if (!currentCallbacks?.onProgress) return;
   const duration = Number.isFinite(audio.duration) ? audio.duration : 0;
   const pct = duration > 0 ? Math.min(100, Math.max(0, (audio.currentTime / duration) * 100)) : 0;
-  currentCallbacks.onProgress(audio.currentTime, duration, pct);
+  currentCallbacks?.onProgress?.(audio.currentTime, duration, pct);
+  notifyStateListeners();
 });
 
 audio.addEventListener("loadedmetadata", () => {
-  if (!currentCallbacks?.onProgress) return;
   const duration = Number.isFinite(audio.duration) ? audio.duration : 0;
-  currentCallbacks.onProgress(audio.currentTime || 0, duration, 0);
+  currentCallbacks?.onProgress?.(audio.currentTime || 0, duration, 0);
+  notifyStateListeners();
 });
 
 audio.addEventListener("ended", () => {
@@ -303,4 +389,5 @@ audio.addEventListener("ended", () => {
   updateDocumentTitle(false);
   cb?.onPlayState?.(false, "ended");
   cb?.onEnded?.();
+  notifyStateListeners();
 });

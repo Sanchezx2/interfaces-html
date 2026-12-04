@@ -2,9 +2,12 @@ const START_DATE = new Date(2021, 6, 27, 0, 0, 0);
 
 function renderDigits(container, value) {
   const padded = String(value).padStart(4, "0");
-  container.innerHTML = padded
-    .split("")
-    .map((digit) => `<span class="odo-digit">${digit}</span>`)
+  const chars = padded.split("");
+  container.innerHTML = chars
+    .map((digit, idx) => {
+      const tripClass = idx === chars.length - 1 ? "is-trip" : "";
+      return `<span class="odo-digit ${tripClass}">${digit}</span>`;
+    })
     .join("");
 }
 
@@ -27,12 +30,12 @@ function computeBreakdown(now) {
   const mm = String(now.getMinutes()).padStart(2, "0");
   const ss = String(now.getSeconds()).padStart(2, "0");
 
-  return `${years} años · ${months} meses · ${days} días · ${hh}:${mm}:${ss}`;
+  return `${years}A · ${months}M · ${days}D · ${hh}:${mm}:${ss}`;
 }
 
 function computeNextAnniversary(now) {
   if (now.getMonth() === 6 && now.getDate() === 27) {
-    return "¡Hoy es nuestro aniversario! ♥";
+    return "HOY · ANIVERSARIO 27.07";
   }
 
   let nextYear = now.getFullYear();
@@ -43,7 +46,7 @@ function computeNextAnniversary(now) {
 
   const target = new Date(nextYear, 6, 27, 0, 0, 0);
   const diffDays = Math.ceil((target - now) / (1000 * 60 * 60 * 24));
-  return `Faltan ${diffDays} días para el próximo 27 de julio`;
+  return `FALTAN ${diffDays} DÍAS · 27 JUL`;
 }
 
 export function initOdometer() {

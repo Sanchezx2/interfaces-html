@@ -1,9 +1,12 @@
-import { startShowcaseAutoplay } from "./showcase.js";
-import { stopAllAudio } from "./audioPlayer.js";
+import { startShowcaseAutoplay, exitCinemaMode } from "./showcase.js";
+import { isAudioPlaying } from "./audioPlayer.js";
+import { syncCarRadioVisibility } from "./carRadio.js";
 
 export function navigateToView(targetId) {
   const dockButtons = document.querySelectorAll(".dock-btn");
   const views = document.querySelectorAll(".view");
+
+  exitCinemaMode();
 
   dockButtons.forEach((b) => {
     b.classList.toggle("active", b.dataset.target === targetId);
@@ -16,11 +19,11 @@ export function navigateToView(targetId) {
     targetView.scrollTop = 0;
   }
 
-  stopAllAudio();
-
-  if (targetId === "view-viaje") {
+  if (targetId === "view-viaje" && !isAudioPlaying()) {
     startShowcaseAutoplay();
   }
+
+  syncCarRadioVisibility(targetId);
 }
 
 export function initNavigation() {

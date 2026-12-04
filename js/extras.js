@@ -3,8 +3,7 @@ import {
   playTrack,
   togglePlayPause,
   getCurrentAudioOwner,
-  bindProgressBarSeek,
-  formatTime
+  subscribeAudioState
 } from "./audioPlayer.js";
 
 const BUCKET_STORAGE_KEY = "lucia_bucket_v1";
@@ -86,19 +85,19 @@ function initLightboxControls() {
   });
 }
 
-// --- JUEGOS PENDIENTES CON REPRODUCTOR UNIFICADO ---
+// --- JUEGOS PENDIENTES CON CARGA DIRECTA EN RADIO ---
 function renderGamesToTry() {
   const container = document.getElementById("wishlistGamesList");
   if (!container) return;
 
   container.innerHTML = gamesToTryData
     .map((game, gIdx) => {
-      const reverseClass = gIdx % 2 === 1 ? "is-reversed" : "";
       const tracks = game.player?.tracks || [];
       const firstTrack = tracks[0] || { name: "Sin pista", album: "" };
+      const catCode = `CAT. ${String(gIdx + 1).padStart(2, "0")}`;
 
       return `
-        <div class="wishlist-game-row reveal-item ${reverseClass}" data-game-index="${gIdx}">
+        <article class="wishlist-game-row reveal-item" data-game-index="${gIdx}">
           <div class="wishlist-game-media">
             <img
               src="${game.img}"
@@ -106,57 +105,46 @@ function renderGamesToTry() {
               class="wishlist-game-img"
               onerror="this.style.display='none'"
             >
-            <div class="wishlist-game-heading">
-              <span class="eyebrow">${game.badge}</span>
-              <h3>${game.title}</h3>
-              <p class="body-text">${game.desc}</p>
-            </div>
           </div>
 
-          <div class="wishlist-game-player-col">
-            <div class="nf-mp3-box game-inline-player">
-              <div class="nf-mp3-top">
-                <img
-                  src="${game.player?.cover || game.img}"
-                  alt="${firstTrack.name}"
-                  class="nf-mp3-cover"
-                  onerror="this.src='${game.img}'; this.onerror=null;"
-                >
-                <div class="nf-mp3-meta">
-                  <div class="nf-mp3-track" data-role="track-title">${firstTrack.name}</div>
-                  <div class="nf-mp3-album" data-role="track-album">${firstTrack.album}</div>
-                </div>
-                <canvas class="mp3-visualizer" data-role="visualizer" width="90" height="24" aria-hidden="true"></canvas>
-                <button type="button" class="nf-mp3-play" data-role="play-btn" aria-label="Reproducir o pausar">▶</button>
-              </div>
-              <div class="nf-mp3-progress-row">
-                <div class="nf-mp3-bar" data-role="progress-bar" title="Haz clic para saltar a otro segundo">
-                  <div class="nf-mp3-bar-fill" data-role="bar-fill" style="width: 0%"></div>
-                </div>
-                <span class="nf-mp3-times" data-role="times">00:00 / 00:00</span>
-              </div>
-              ${
-                tracks.length > 1
-                  ? `<div class="nf-mp3-tracks">
-                      ${tracks
-                        .map(
-                          (t, tIdx) => `
-                          <button
-                            type="button"
-                            class="nf-track-pill ${tIdx === 0 ? "active" : ""}"
-                            data-track-index="${tIdx}"
-                          >${t.name}</button>`
-                        )
-                        .join("")}
-                    </div>`
-                  : ""
-              }
+          <div class="wishlist-game-heading">
+            <div class="wishlist-game-meta-top">
+              <span class="cat-serial">${catCode}</span>
+              <span class="eyebrow">${game.badge}</span>
             </div>
+            <h3>${game.title}</h3>
+            <p class="body-text">${game.desc}</p>
           </div>
-        </div>
+
+          <div class="wishlist-game-radio-col">
+            <div class="radio-load-track" data-role="track-title">${firstTrack.name}</div>
+            ${
+              tracks.length > 1
+                ? `<div class="nf-mp3-tracks">
+                    ${tracks
+                      .map(
+                        (t, tIdx) => `
+                        <button
+                          type="button"
+                          class="nf-track-pill ${tIdx === 0 ? "active" : ""}"
+                          data-track-index="${tIdx}"
+                        >${t.name}</button>`
+                      )
+                      .join("")}
+                  </div>`
+                : ""
+            }
+            <button type="button" class="radio-load-btn" data-role="load-radio-btn">
+              <span class="radio-load-led" aria-hidden="true"></span>
+              <span data-role="load-radio-label">▶ CARGAR EN RADIO</span>
+            </button>
+          </div>
+        </article>
       `;
     })
     .join("");
+
+  const rowRefs = [];
 
   container.querySelectorAll(".wishlist-game-row").forEach((row) => {
     const gIdx = parseInt(row.dataset.gameIndex, 10);
@@ -167,27 +155,22 @@ function renderGamesToTry() {
     const ownerId = `wishlist-game-${gIdx}`;
     let currentTrackIdx = 0;
 
-    const playBtn = row.querySelector('[data-role="play-btn"]');
-    const barEl = row.querySelector('[data-role="progress-bar"]');
-    const barFill = row.querySelector('[data-role="bar-fill"]');
-    const timesEl = row.querySelector('[data-role="times"]');
-    const canvasEl = row.querySelector('[data-role="visualizer"]');
+    const loadBtn = row.querySelector('[data-role="load-radio-btn"]');
+    const loadLabel = row.querySelector('[data-role="load-radio-label"]');
     const trackTitle = row.querySelector('[data-role="track-title"]');
-    const trackAlbum = row.querySelector('[data-role="track-album"]');
     const pills = row.querySelectorAll(".nf-track-pill");
 
     const updateTrackMetadata = (idx) => {
       currentTrackIdx = idx;
       const track = tracks[currentTrackIdx];
       if (trackTitle) trackTitle.textContent = track.name;
-      if (trackAlbum) trackAlbum.textContent = track.album;
       pills.forEach((p, i) => p.classList.toggle("active", i === currentTrackIdx));
     };
 
-    const setPlayUI = (playing) => {
-      if (!playBtn) return;
-      playBtn.textContent = playing ? "❚❚" : "▶";
-      playBtn.classList.toggle("is-playing", playing);
+    const setRowPlayingUI = (playing) => {
+      if (!loadBtn || !loadLabel) return;
+      loadBtn.classList.toggle("is-active", playing);
+      loadLabel.textContent = playing ? "❚❚ EN RADIO" : "▶ CARGAR EN RADIO";
     };
 
     const startTrack = (idx) => {
@@ -198,29 +181,23 @@ function renderGamesToTry() {
         owner: ownerId,
         meta: {
           title: track.name,
-          artist: game.title
+          artist: game.title,
+          album: track.album,
+          cover: game.player?.cover || game.img
         },
-        onCanvas: canvasEl,
-        onPlayState: (playing) => setPlayUI(playing),
-        onProgress: (current, duration, pct) => {
-          if (barFill) barFill.style.width = `${pct}%`;
-          if (timesEl) timesEl.textContent = `${formatTime(current)} / ${formatTime(duration)}`;
-        },
+        onPrev: tracks.length > 1 ? () => startTrack((currentTrackIdx - 1 + tracks.length) % tracks.length) : null,
+        onNext: tracks.length > 1 ? () => startTrack((currentTrackIdx + 1) % tracks.length) : null,
         onEnded: () => {
           if (currentTrackIdx + 1 < tracks.length) {
             startTrack(currentTrackIdx + 1);
           } else {
-            if (barFill) barFill.style.width = "0%";
-            if (timesEl) timesEl.textContent = "00:00 / 00:00";
-            setPlayUI(false);
+            setRowPlayingUI(false);
           }
         }
       });
     };
 
-    bindProgressBarSeek(barEl, () => getCurrentAudioOwner() === ownerId);
-
-    playBtn?.addEventListener("click", () => {
+    loadBtn?.addEventListener("click", () => {
       if (getCurrentAudioOwner() === ownerId) {
         togglePlayPause();
       } else {
@@ -234,25 +211,75 @@ function renderGamesToTry() {
         startTrack(idx);
       });
     });
+
+    rowRefs.push({ ownerId, setRowPlayingUI });
+  });
+
+  subscribeAudioState((state) => {
+    rowRefs.forEach(({ ownerId, setRowPlayingUI }) => {
+      setRowPlayingUI(state.owner === ownerId && state.playing);
+    });
   });
 }
 
-// --- POLAROIDS IMPRESAS ---
+// --- POLAROIDS IMPRESAS CON FILTROS ---
+const POLAROID_FILTERS = [
+  { id: "todas", label: "TODO" },
+  { id: "conciertos", label: "CONCIERTOS" },
+  { id: "comida", label: "COMIDA" },
+  { id: "nosotros", label: "NOSOTROS" }
+];
+
+let activePolaroidFilter = "todas";
+
 function renderPrintedPhotos() {
+  const filtersHost = document.getElementById("polaroidFilters");
   const grid = document.getElementById("printedPhotosGrid");
   if (!grid) return;
 
-  grid.innerHTML = printedPhotosData
+  if (filtersHost && !filtersHost.dataset.bound) {
+    filtersHost.dataset.bound = "1";
+    filtersHost.innerHTML = POLAROID_FILTERS.map((f) => {
+      const count =
+        f.id === "todas"
+          ? printedPhotosData.length
+          : printedPhotosData.filter((p) => p.tag === f.id).length;
+      return `
+        <button
+          type="button"
+          class="polaroid-filter-btn ${f.id === activePolaroidFilter ? "active" : ""}"
+          data-filter="${f.id}"
+        >${f.label} <span class="filter-count">[${count}]</span></button>`;
+    }).join("");
+
+    filtersHost.querySelectorAll(".polaroid-filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activePolaroidFilter = btn.dataset.filter;
+        filtersHost.querySelectorAll(".polaroid-filter-btn").forEach((b) => {
+          b.classList.toggle("active", b === btn);
+        });
+        renderPrintedPhotos();
+      });
+    });
+  }
+
+  const filteredPhotos =
+    activePolaroidFilter === "todas"
+      ? printedPhotosData
+      : printedPhotosData.filter((p) => p.tag === activePolaroidFilter);
+
+  grid.innerHTML = filteredPhotos
     .map(
       (p, idx) => `
       <figure
-        class="polaroid-item reveal-item"
+        class="polaroid-item reveal-item is-visible"
         style="--rot: ${p.rot}"
         data-photo-index="${idx}"
         tabindex="0"
         role="button"
         aria-label="Ampliar foto: ${p.note}"
       >
+        <div class="polaroid-frame-code">#${String(idx + 1).padStart(2, "0")} // 35MM</div>
         <img src="${p.src}" alt="${p.note}" loading="lazy">
         <figcaption class="polaroid-note">${p.note}</figcaption>
         <div class="polaroid-subnote">${p.subnote}</div>
@@ -262,11 +289,11 @@ function renderPrintedPhotos() {
 
   grid.querySelectorAll(".polaroid-item").forEach((card) => {
     const idx = parseInt(card.dataset.photoIndex, 10);
-    card.addEventListener("click", () => openLightbox(printedPhotosData, idx));
+    card.addEventListener("click", () => openLightbox(filteredPhotos, idx));
     card.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        openLightbox(printedPhotosData, idx);
+        openLightbox(filteredPhotos, idx);
       }
     });
   });
@@ -302,7 +329,7 @@ function setupExtrasReveal() {
   revealEls.forEach((el) => observer.observe(el));
 }
 
-// --- BUCKET LIST INTERACTIVA ---
+// --- BUCKET LIST EN HOJA DE PAPEL ---
 function loadBucketState() {
   try {
     const raw = localStorage.getItem(BUCKET_STORAGE_KEY);
@@ -341,7 +368,7 @@ function initBucketList() {
   const renderBucket = (justCompletedIdx = -1) => {
     const doneCount = items.filter((i) => i.done).length;
     if (counterEl) {
-      counterEl.textContent = `${doneCount} / ${items.length} completados`;
+      counterEl.textContent = `${doneCount} / ${items.length} COMPLETADOS`;
     }
 
     listEl.innerHTML = items
@@ -357,11 +384,11 @@ function initBucketList() {
           <span class="bucket-box">${item.done ? "✓" : ""}</span>
           <div class="bucket-text">
             <strong>${escapeHtml(item.title)}</strong>
-            <span>${escapeHtml(item.subtitle || "Añadido a nuestra lista")}</span>
+            <span>${escapeHtml(item.subtitle || "")}</span>
           </div>
           ${
             item.custom
-              ? `<button type="button" class="bucket-delete-btn" data-delete-index="${idx}" aria-label="Eliminar plan personalizado" title="Eliminar plan">✕</button>`
+              ? `<button type="button" class="bucket-delete-btn" data-delete-index="${idx}" aria-label="Eliminar plan" title="Eliminar">✕</button>`
               : ""
           }
         </li>`
@@ -413,7 +440,7 @@ function initBucketList() {
     items.push({
       id: `custom-${Date.now()}`,
       title,
-      subtitle: subtitle || "Nuevo plan por cumplir juntos.",
+      subtitle: subtitle || "",
       done: false,
       custom: true
     });

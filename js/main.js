@@ -1,29 +1,12 @@
 import { initNavigation, navigateToView } from "./navigation.js";
 import { initOdometer } from "./odometer.js";
-import { initShowcase, navigateShowcaseSlide } from "./showcase.js";
+import { initShowcase, navigateShowcaseSlide, isCinemaMode, exitCinemaMode } from "./showcase.js";
 import { initExtras, isLightboxOpen, closeLightbox } from "./extras.js";
 import { initEngineModal, isEngineModalOpen, closeEngineModal } from "./engine3d.js";
 import { initRouteModal, isRouteModalOpen, closeRouteModal } from "./routeMap.js";
+import { initCarRadio } from "./carRadio.js";
 import { getMasterVolume, setMasterVolume, togglePlayPause } from "./audioPlayer.js";
-
-let toastTimer = null;
-
-function showToast(message) {
-  const toastEl = document.getElementById("appToast");
-  if (!toastEl) return;
-
-  toastEl.textContent = message;
-  toastEl.hidden = false;
-  toastEl.classList.add("is-visible");
-
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => {
-    toastEl.classList.remove("is-visible");
-    setTimeout(() => {
-      toastEl.hidden = true;
-    }, 250);
-  }, 3600);
-}
+import { showToast } from "./toast.js";
 
 initNavigation();
 initOdometer();
@@ -31,6 +14,7 @@ initShowcase();
 initExtras();
 initEngineModal();
 initRouteModal();
+initCarRadio();
 
 const startJourneyBtn = document.getElementById("startJourneyBtn");
 startJourneyBtn?.addEventListener("click", () => {
@@ -78,6 +62,10 @@ document.addEventListener("keydown", (e) => {
       closeRouteModal();
       return;
     }
+    if (isCinemaMode()) {
+      exitCinemaMode();
+      return;
+    }
   }
 
   const activeTag = document.activeElement?.tagName;
@@ -100,3 +88,10 @@ document.addEventListener("keydown", (e) => {
     togglePlayPause();
   }
 });
+
+// Registro PWA
+if ("serviceWorker" in navigator && (window.location.protocol === "http:" || window.location.protocol === "https:")) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}

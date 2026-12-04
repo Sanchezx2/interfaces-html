@@ -42,6 +42,14 @@ export function stopShowcaseAudio() {
   }
 }
 
+export function isCinemaMode() {
+  return document.body.classList.contains("cinema-mode");
+}
+
+export function exitCinemaMode() {
+  document.body.classList.remove("cinema-mode");
+}
+
 function goToNextSlide(reelContainer, stageEl, shouldPlay = true) {
   const items = showcaseData[currentCategory];
   if (!items || items.length <= 1) return;
@@ -75,12 +83,13 @@ function renderNfPlayer(item, reelContainer, stageEl, autoPlay = false) {
   const boxEl = document.getElementById("nfMp3Box");
   if (!boxEl) return;
 
-  stopShowcaseAudio();
+  clearShowcaseTimer();
 
   const items = showcaseData[currentCategory] || [];
   const hasTracks = item.player && Array.isArray(item.player.tracks) && item.player.tracks.length > 0;
 
   if (!hasTracks) {
+    stopShowcaseAudio();
     boxEl.hidden = true;
     boxEl.innerHTML = "";
     if (autoAdvanceEnabled && !nfManualPause) {
@@ -95,58 +104,81 @@ function renderNfPlayer(item, reelContainer, stageEl, autoPlay = false) {
   if (nfTrackIndex >= tracks.length) nfTrackIndex = 0;
   const activeTrack = tracks[nfTrackIndex];
   const ownerId = getShowcaseOwnerId();
+  const trackCode = `TRK ${String(nfTrackIndex + 1).padStart(2, "0")}/${String(tracks.length).padStart(2, "0")}`;
 
   const nextSlide = items.length > 1 ? items[(currentSlideIndex + 1) % items.length] : null;
   const upNextText =
     nfTrackIndex + 1 < tracks.length
-      ? `Siguiente · ${tracks[nfTrackIndex + 1].name}`
+      ? `NEXT → ${tracks[nfTrackIndex + 1].name}`
       : nextSlide
-        ? `Siguiente ficha · ${nextSlide.label}`
-        : "Fin de la lista";
+        ? `NEXT FICHA → ${nextSlide.label}`
+        : "FIN DE CINTA";
 
   setReelProgressWidth(reelContainer, (nfTrackIndex / tracks.length) * 100);
 
   boxEl.hidden = false;
   boxEl.innerHTML = `
-    <div class="nf-mp3-top">
-      <img
-        src="${activeTrack.cover || item.player.cover}"
-        alt="${activeTrack.name}"
-        class="nf-mp3-cover"
-        onerror="this.src='${item.img}'"
-      >
-      <div class="nf-mp3-meta">
-        <div class="nf-mp3-track">${activeTrack.name}</div>
-        <div class="nf-mp3-album">${activeTrack.album}</div>
+    <div class="radio-faceplate">
+      <div class="radio-brand-row">
+        <div class="radio-brand-left">
+          <span class="radio-led" id="nfRadioLed" aria-hidden="true"></span>
+          <span class="radio-brand-name">BLAUPUNKT · SQR-21</span>
+        </div>
+        <div class="perf-grid radio-speaker-grill" aria-hidden="true"></div>
       </div>
-      <canvas class="mp3-visualizer" id="nfVisualizer" width="72" height="24" aria-hidden="true"></canvas>
-      <div class="nf-mp3-controls">
-        <button type="button" class="nf-mp3-step" id="nfPrevTrackBtn" aria-label="Pista anterior" title="Anterior">⏮</button>
-        <button type="button" class="nf-mp3-play" id="nfPlayBtn" aria-label="Reproducir o pausar">▶</button>
-        <button type="button" class="nf-mp3-step" id="nfNextTrackBtn" aria-label="Siguiente pista" title="Siguiente">⏭</button>
+
+      <div class="radio-lcd">
+        <div class="radio-lcd-head">
+          <span class="radio-trk-code">${trackCode}</span>
+          <span class="nf-mp3-times" id="nfTimes">00:00 / 00:00</span>
+          <span class="radio-auto-flag ${autoAdvanceEnabled ? "is-on" : ""}" id="nfAutoFlag">AUTO ${autoAdvanceEnabled ? "ON" : "OFF"}</span>
+        </div>
+
+        <div class="radio-lcd-main">
+          <img
+            src="${activeTrack.cover || item.player.cover}"
+            alt="${activeTrack.name}"
+            class="nf-mp3-cover"
+            onerror="this.src='${item.img}'"
+          >
+          <div class="nf-mp3-meta">
+            <div class="nf-mp3-track">${activeTrack.name}</div>
+            <div class="nf-mp3-album">${activeTrack.album}</div>
+          </div>
+          <canvas class="mp3-visualizer" id="nfVisualizer" width="84" height="24" aria-hidden="true"></canvas>
+        </div>
+
+        <div class="nf-mp3-bar" id="nfProgressBar" title="Haz clic para saltar a otro segundo">
+          <div class="nf-mp3-bar-fill" id="nfBarFill" style="width: 0%"></div>
+        </div>
+
+        <div class="radio-lcd-foot">
+          <span class="nf-mp3-upnext" title="${upNextText}">${upNextText}</span>
+        </div>
       </div>
-    </div>
-    <div class="nf-mp3-progress-row">
-      <div class="nf-mp3-bar" id="nfProgressBar" title="Haz clic para saltar a otro segundo">
-        <div class="nf-mp3-bar-fill" id="nfBarFill" style="width: 0%"></div>
+
+      <div class="radio-deck-controls">
+        <div class="nf-mp3-controls">
+          <button type="button" class="nf-mp3-step" id="nfPrevTrackBtn" aria-label="Pista anterior" title="Anterior">◄◄</button>
+          <button type="button" class="nf-mp3-play" id="nfPlayBtn" aria-label="Reproducir o pausar">▶</button>
+          <button type="button" class="nf-mp3-step" id="nfNextTrackBtn" aria-label="Siguiente pista" title="Siguiente">►►</button>
+        </div>
+
+        <button type="button" class="nf-auto-toggle ${autoAdvanceEnabled ? "is-on" : ""}" id="nfAutoToggleBtn" aria-pressed="${autoAdvanceEnabled}">
+          AUTO
+        </button>
       </div>
-      <span class="nf-mp3-times" id="nfTimes">00:00 / 00:00</span>
-    </div>
-    <div class="nf-mp3-subbar">
-      <span class="nf-mp3-upnext" title="${upNextText}">${upNextText}</span>
-      <button type="button" class="nf-auto-toggle ${autoAdvanceEnabled ? "is-on" : ""}" id="nfAutoToggleBtn" aria-pressed="${autoAdvanceEnabled}">
-        Auto: ${autoAdvanceEnabled ? "ON" : "OFF"}
-      </button>
-    </div>
-    <div class="nf-mp3-tracks">
-      ${tracks
-        .map(
-          (t, idx) => `
-          <button type="button" class="nf-track-pill ${idx === nfTrackIndex ? "active" : ""}" data-track="${idx}">
-            ${t.name}
-          </button>`
-        )
-        .join("")}
+
+      <div class="nf-mp3-tracks">
+        ${tracks
+          .map(
+            (t, idx) => `
+            <button type="button" class="nf-track-pill ${idx === nfTrackIndex ? "active" : ""}" data-track="${idx}">
+              <span class="preset-num">[${idx + 1}]</span> ${t.name}
+            </button>`
+          )
+          .join("")}
+      </div>
     </div>
   `;
 
@@ -157,10 +189,12 @@ function renderNfPlayer(item, reelContainer, stageEl, autoPlay = false) {
   if (descEl) descEl.textContent = activeTrack.note;
   if (quoteEl) quoteEl.textContent = activeTrack.quote;
 
+  const ledEl = document.getElementById("nfRadioLed");
   const playBtn = document.getElementById("nfPlayBtn");
   const prevTrackBtn = document.getElementById("nfPrevTrackBtn");
   const nextTrackBtn = document.getElementById("nfNextTrackBtn");
   const autoToggleBtn = document.getElementById("nfAutoToggleBtn");
+  const autoFlagEl = document.getElementById("nfAutoFlag");
   const progressBar = document.getElementById("nfProgressBar");
   const barFill = document.getElementById("nfBarFill");
   const timesEl = document.getElementById("nfTimes");
@@ -171,6 +205,29 @@ function renderNfPlayer(item, reelContainer, stageEl, autoPlay = false) {
       playBtn.textContent = playing ? "❚❚" : "▶";
       playBtn.classList.toggle("is-playing", playing);
     }
+    if (ledEl) {
+      ledEl.classList.toggle("is-on", playing);
+    }
+  };
+
+  const stepPrev = () => {
+    nfManualPause = false;
+    if (nfTrackIndex > 0) {
+      nfTrackIndex -= 1;
+      renderNfPlayer(item, reelContainer, stageEl, true);
+    } else {
+      goToPrevSlide(reelContainer, stageEl, true);
+    }
+  };
+
+  const stepNext = () => {
+    nfManualPause = false;
+    if (nfTrackIndex + 1 < tracks.length) {
+      nfTrackIndex += 1;
+      renderNfPlayer(item, reelContainer, stageEl, true);
+    } else {
+      goToNextSlide(reelContainer, stageEl, true);
+    }
   };
 
   const startPlayback = () => {
@@ -180,8 +237,13 @@ function renderNfPlayer(item, reelContainer, stageEl, autoPlay = false) {
       owner: ownerId,
       meta: {
         title: activeTrack.name,
-        artist: item.label
+        artist: item.label,
+        album: activeTrack.album,
+        cover: activeTrack.cover || item.player.cover || item.img,
+        trackLabel: trackCode
       },
+      onPrev: stepPrev,
+      onNext: stepNext,
       onCanvas: canvasEl,
       onPlayState: (playing, reason) => {
         if (reason === "manual-pause") {
@@ -203,13 +265,7 @@ function renderNfPlayer(item, reelContainer, stageEl, autoPlay = false) {
           setPlayingUI(false);
           return;
         }
-        if (nfTrackIndex + 1 < tracks.length) {
-          nfTrackIndex += 1;
-          nfManualPause = false;
-          renderNfPlayer(item, reelContainer, stageEl, true);
-        } else {
-          goToNextSlide(reelContainer, stageEl, true);
-        }
+        stepNext();
       }
     });
   };
@@ -227,31 +283,17 @@ function renderNfPlayer(item, reelContainer, stageEl, autoPlay = false) {
     }
   });
 
-  prevTrackBtn?.addEventListener("click", () => {
-    nfManualPause = false;
-    if (nfTrackIndex > 0) {
-      nfTrackIndex -= 1;
-      renderNfPlayer(item, reelContainer, stageEl, true);
-    } else {
-      goToPrevSlide(reelContainer, stageEl, true);
-    }
-  });
-
-  nextTrackBtn?.addEventListener("click", () => {
-    nfManualPause = false;
-    if (nfTrackIndex + 1 < tracks.length) {
-      nfTrackIndex += 1;
-      renderNfPlayer(item, reelContainer, stageEl, true);
-    } else {
-      goToNextSlide(reelContainer, stageEl, true);
-    }
-  });
+  prevTrackBtn?.addEventListener("click", stepPrev);
+  nextTrackBtn?.addEventListener("click", stepNext);
 
   autoToggleBtn?.addEventListener("click", () => {
     autoAdvanceEnabled = !autoAdvanceEnabled;
-    autoToggleBtn.textContent = `Auto: ${autoAdvanceEnabled ? "ON" : "OFF"}`;
     autoToggleBtn.classList.toggle("is-on", autoAdvanceEnabled);
     autoToggleBtn.setAttribute("aria-pressed", String(autoAdvanceEnabled));
+    if (autoFlagEl) {
+      autoFlagEl.textContent = `AUTO ${autoAdvanceEnabled ? "ON" : "OFF"}`;
+      autoFlagEl.classList.toggle("is-on", autoAdvanceEnabled);
+    }
   });
 
   boxEl.querySelectorAll(".nf-track-pill").forEach((pill) => {
@@ -296,7 +338,7 @@ function renderShowcase(animate, reelContainer, stageEl, autoPlay = false) {
   const updateContent = () => {
     const viewEl = document.getElementById("view-viaje");
     if (viewEl) {
-      viewEl.style.setProperty("--stage-accent", item.accent || "103, 195, 216");
+      viewEl.style.setProperty("--stage-accent", item.accent || "236, 78, 32");
     }
 
     const watermarkEl = document.getElementById("showcaseWatermark");
@@ -306,6 +348,7 @@ function renderShowcase(animate, reelContainer, stageEl, autoPlay = false) {
     const giantNameEl = document.getElementById("showcaseGiantName");
     const quoteEl = document.getElementById("showcaseQuote");
     const tagEl = document.getElementById("showcaseTag");
+    const indexStampEl = document.getElementById("showcaseIndexStamp");
     const imgEl = document.getElementById("showcaseImg");
     const galleryEl = document.getElementById("concertGallery");
 
@@ -316,6 +359,9 @@ function renderShowcase(animate, reelContainer, stageEl, autoPlay = false) {
     if (giantNameEl) giantNameEl.textContent = item.giantName;
     if (quoteEl) quoteEl.textContent = item.quote;
     if (tagEl) tagEl.textContent = item.tag;
+    if (indexStampEl) {
+      indexStampEl.textContent = `FICH. ${String(currentSlideIndex + 1).padStart(2, "0")} / ${String(items.length).padStart(2, "0")}`;
+    }
 
     if (imgEl) {
       imgEl.src = item.img;
@@ -412,8 +458,8 @@ function setupShowcaseParallax() {
     const nx = (e.clientX - rect.left) / rect.width - 0.5;
     const ny = (e.clientY - rect.top) / rect.height - 0.5;
 
-    watermarkEl.style.transform = `translate(calc(-50% + ${(-nx * 24).toFixed(1)}px), calc(-50% + ${(-ny * 16).toFixed(1)}px))`;
-    visualWrapEl.style.transform = `translate(${(nx * 12).toFixed(1)}px, ${(ny * 8).toFixed(1)}px)`;
+    watermarkEl.style.transform = `translate(calc(-50% + ${(-nx * 20).toFixed(1)}px), calc(-50% + ${(-ny * 14).toFixed(1)}px))`;
+    visualWrapEl.style.transform = `translate(${(nx * 10).toFixed(1)}px, ${(ny * 6).toFixed(1)}px)`;
   });
 
   viewEl.addEventListener("mouseleave", () => {
@@ -436,6 +482,8 @@ export function initShowcase() {
   const catButtons = document.querySelectorAll(".cat-tab");
   const prevBtn = document.getElementById("showcasePrevBtn");
   const nextBtn = document.getElementById("showcaseNextBtn");
+  const cinemaBtn = document.getElementById("cinemaModeBtn");
+  const exitCinemaBtn = document.getElementById("exitCinemaBtn");
   if (!reelContainer || !stageEl) return;
 
   catButtons.forEach((btn) => {
@@ -459,6 +507,12 @@ export function initShowcase() {
     nfManualPause = false;
     goToNextSlide(reelContainer, stageEl, true);
   });
+
+  cinemaBtn?.addEventListener("click", () => {
+    document.body.classList.add("cinema-mode");
+  });
+
+  exitCinemaBtn?.addEventListener("click", exitCinemaMode);
 
   setupShowcaseParallax();
   renderShowcase(false, reelContainer, stageEl, false);
