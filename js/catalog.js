@@ -11,6 +11,7 @@ import { openLightbox } from "./fototeca.js";
 
 let viewedCategory = CATALOG_CATEGORIES[0].id;
 let viewedIndex = 0;
+let searchQuery = "";
 
 function makeOwnerId(category, entryId, trackIdx) {
   return `cat:${category}:${entryId}:${trackIdx}`;
@@ -135,9 +136,38 @@ function renderCatalogList() {
   const entries = catalogData[viewedCategory] || [];
   if (viewedIndex >= entries.length) viewedIndex = 0;
 
-  listEl.innerHTML = entries
+  const q = searchQuery.trim().toLowerCase();
+  const filtered = entries
+    .map((entry, idx) => ({ entry, idx }))
+    .filter(({ entry }) => {
+      if (!q) return true;
+      const inMeta =
+        entry.label.toLowerCase().includes(q) ||
+        entry.title.toLowerCase().includes(q) ||
+        (entry.subtitle || "").toLowerCase().includes(q);
+      if (inMeta) return true;
+      return (entry.player?.tracks || []).some(
+        (t) =>
+          (t.name || "").toLowerCase().includes(q) ||
+          (t.album || "").toLowerCase().includes(q)
+      );
+    });
+
+  if (filtered.length === 0) {
+    const safeQuery = searchQuery.replace(/[&<>"']/g, (c) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[c]));
+    listEl.innerHTML = `<div class="catalog-empty-state">Sin resultados para “${safeQuery}”</div>`;
+    return;
+  }
+
+  listEl.innerHTML = filtered
     .map(
-      (entry, idx) => `
+      ({ entry, idx }) => `
       <button
         type="button"
         class="catalog-list-item ${idx === viewedIndex ? "active" : ""}"
@@ -147,6 +177,7 @@ function renderCatalogList() {
       >
         <span class="cat-item-num">${String(idx + 1).padStart(2, "0")}</span>
         <span class="cat-item-name">${entry.label}</span>
+        <span class="cat-item-count">${entry.player?.tracks?.length || 0}</span>
         <span class="cat-item-led" aria-hidden="true"></span>
       </button>`
     )
@@ -279,6 +310,7 @@ function renderCatalogStage() {
 
 export function initCatalog() {
   const tabsHost = document.getElementById("catalogTabs");
+  const searchInput = document.getElementById("catalogSearchInput");
   if (!tabsHost) return;
 
   tabsHost.innerHTML = CATALOG_CATEGORIES.map(
@@ -294,12 +326,19 @@ export function initCatalog() {
     tab.addEventListener("click", () => {
       viewedCategory = tab.dataset.category;
       viewedIndex = 0;
+      searchQuery = "";
+      if (searchInput) searchInput.value = "";
       tabsHost.querySelectorAll(".catalog-tab").forEach((t) => {
         t.classList.toggle("active", t === tab);
       });
       renderCatalogList();
       renderCatalogStage();
     });
+  });
+
+  searchInput?.addEventListener("input", () => {
+    searchQuery = searchInput.value;
+    renderCatalogList();
   });
 
   subscribeAudioState(syncCatalogLiveIndicators);

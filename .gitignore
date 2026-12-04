@@ -2,3 +2,7 @@ node_modules/
 .DS_Store
 Thumbs.db
 *.tmp.mp4
+
+# Descargas originales pesadas del Recap (no subir a GitHub; se convierten a .m4a ligero en assets/audio/recap/)
+assets/audio/_raw/
+assets/audio/_recap-snippet.js

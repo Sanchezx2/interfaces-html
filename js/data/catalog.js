@@ -1,22 +1,22 @@
 /* ============================================================================
-   GUÍA RÁPIDA — CÓMO AÑADIR JUEGOS O ARTISTAS (js/data/catalog.js)
+   GUÍA RÁPIDA — JUEGOS DEL CATÁLOGO (js/data/catalog.js)
    ============================================================================
-   El Catálogo tiene 3 colecciones: "jugamos", "pendientes" y "musica".
-   Puedes añadir tantas fichas como quieras dentro de cualquiera de ellas;
-   el índice lateral hace scroll automáticamente sin romper el diseño.
+   Aquí se editan las colecciones "jugamos" y "pendientes".
+   NOTA: La colección "musica" (artistas y canciones del Recap) se edita en
+   su archivo dedicado -> js/data/music.js para añadir artistas/pistas rápido.
 
-   PLANTILLA PARA COPIAR Y PEGAR DENTRO DE "jugamos", "pendientes" o "musica":
+   PLANTILLA PARA COPIAR Y PEGAR DENTRO DE "jugamos" o "pendientes":
    {
      id: "nombre-unico",                 // Sin espacios ni tildes
      label: "Nombre en la lista",        // Texto corto que sale en el índice izquierdo
      subtitle: "CATEGORÍA · DETALLE",    // Línea pequeña encima del título
-     title: "NOMBRE ARTISTA O JUEGO",    // Titular grande (artista, grupo o juego)
+     title: "NOMBRE DEL JUEGO",          // Titular grande de la ficha
      desc: "Tu descripción aquí...",     // Párrafo de texto principal
      quote: "“Tu cita o broma aquí”",    // Frase destacada arriba a la derecha
      tag: "ETIQUETA",                    // Etiqueta corta bajo la cita
      mediaType: "cover",                 // "cover" (foto a marco completo) o "cutout" (PNG transparente)
      image: "assets/images/tu-foto.jpg", // Ruta de la imagen
-     focus: "50% 35%",                   // Encuadre focal (ej. "50% 20%" sube caras en cover; "50% 100%" apoya abajo)
+     focus: "50% 50%",                   // Encuadre focal (ej. "50% 20%" para caras)
      player: {
        cover: "assets/images/icono.jpg", // Carátula pequeña para la radio
        tracks: [
@@ -31,6 +31,8 @@
      }
    }
    ============================================================================ */
+
+import { musicEntries } from "./music.js";
 
 export const CATALOG_CATEGORIES = [
   { id: "jugamos", label: "JUGAMOS" },
@@ -327,278 +329,5 @@ export const catalogData = {
     }
   ],
 
-  musica: [
-    {
-      id: "the-weeknd",
-      label: "The Weeknd",
-      subtitle: "AFTER HOURS · CONCIERTO Y RECUERDO",
-      title: "THE WEEKND",
-      desc: "Nuestro primer concierto juntos y una de esas noches que se quedan grabadas para siempre, cantando cada tema a tu lado.",
-      quote: "“Una noche inolvidable; muchísimas gracias por haberlo preparado todo.”",
-      tag: "BANDA SONORA",
-      mediaType: "cover",
-      image: "assets/images/theweeknd-estatua.jpg",
-      focus: "48% 35%",
-      gallery: [
-        {
-          src: "assets/images/concierto-1.jpg",
-          focus: "52% 20%",
-          note: "Con mi niña en el Palacio Real",
-          subnote: "Madrid · Foto de móvil"
-        },
-        {
-          src: "assets/images/concierto-2.jpg",
-          focus: "62% 25%",
-          note: "Nuestro primer concierto juntos",
-          subnote: "Preconcierto"
-        },
-        {
-          src: "assets/images/concierto-3.jpg",
-          focus: "50% 58%",
-          note: "Una noche inolvidable",
-          subnote: "Postconcierto :)"
-        }
-      ],
-      player: {
-        cover: "assets/images/iconoTheWeeknd.png",
-        tracks: [
-          {
-            name: "São Paulo",
-            album: "Hurry Up Tomorrow",
-            src: "assets/audio/TheWeeknd-SãoPaulo.mp3",
-            quote: "“Una noche inolvidable; muchísimas gracias por haberlo preparado todo.”",
-            note: "Fue nuestro primer concierto juntos. Lo único malo es que hemos dejado el listón altísimo para los siguientes."
-          },
-          {
-            name: "After Hours",
-            album: "After Hours",
-            src: "assets/audio/TheWeekndAfterHours.mp3",
-            quote: "“Una noche inolvidable; muchísimas gracias por haberlo preparado todo.”",
-            note: "Fue nuestro primer concierto juntos. Lo único malo es que hemos dejado el listón altísimo para los siguientes."
-          },
-          {
-            name: "Timeless",
-            album: "The Weeknd · Playboi Carti",
-            src: "assets/audio/TheWeekndPlayboiCartiTimeless.mp3",
-            quote: "“Una noche inolvidable; muchísimas gracias por haberlo preparado todo.”",
-            note: "Fue nuestro primer concierto juntos. Lo único malo es que hemos dejado el listón altísimo para los siguientes."
-          },
-          {
-            name: "Starboy",
-            album: "The Weeknd · Daft Punk",
-            src: "assets/audio/TheWeekndStarboy.mp3",
-            quote: "“Una noche inolvidable; muchísimas gracias por haberlo preparado todo.”",
-            note: "Fue nuestro primer concierto juntos. Lo único malo es que hemos dejado el listón altísimo para los siguientes."
-          }
-        ]
-      }
-    },
-    {
-      id: "nf",
-      label: "NF",
-      subtitle: "THE SEARCH · PERCEPTION · HOPE",
-      title: "NF",
-      desc: "Todavía recuerdo que fue el primer artista que te enseñé, en aquellas noches de Discord hasta las 3 a.m. mientras estudiaba para un examen de biología del que no tenía ni idea. Para mí es súper importante: entre los dos me ayudasteis a superar mi peor etapa de estudiante.",
-      quote: "“Noches escuchándola.”",
-      tag: "BANDA SONORA",
-      mediaType: "cutout",
-      image: "assets/images/nf-cutout.png",
-      focus: "50% 100%",
-      player: {
-        cover: "assets/images/iconoNF.jpg",
-        tracks: [
-          {
-            name: "When I Grow Up",
-            album: "The Search · 02:14",
-            src: "assets/audio/nf-when-i-grow-up.m4a",
-            quote: "“Noches escuchándola.”",
-            note: "Todavía recuerdo que fue el primer artista que te enseñé, en aquellas noches de Discord hasta las 3 a.m. mientras estudiaba para un examen de biología del que no tenía ni idea. Para mí es súper importante: entre los dos me ayudasteis a superar mi peor etapa de estudiante."
-          },
-          {
-            name: "Let You Down",
-            album: "Perception · 03:32",
-            src: "assets/audio/nf-let-you-down.mp3",
-            quote: "“De las que se quedan en bucle.”",
-            note: "Todavía recuerdo que fue el primer artista que te enseñé, en aquellas noches de Discord hasta las 3 a.m. mientras estudiaba para un examen de biología del que no tenía ni idea. Para mí es súper importante: entre los dos me ayudasteis a superar mi peor etapa de estudiante."
-          },
-          {
-            name: "HOPE",
-            album: "HOPE · 05:02",
-            src: "assets/audio/nf-hope.mp3",
-            quote: "“Mirando hacia delante.”",
-            note: "Todavía recuerdo que fue el primer artista que te enseñé, en aquellas noches de Discord hasta las 3 a.m. mientras estudiaba para un examen de biología del que no tenía ni idea. Para mí es súper importante: entre los dos me ayudasteis a superar mi peor etapa de estudiante."
-          }
-        ]
-      }
-    },
-    {
-      id: "lisa",
-      label: "LISA",
-      subtitle: "SOLISTA · BANDA SONORA",
-      title: "LISA",
-      desc: "Enseñándome cada canción, tan ilusionada como siempre.",
-      quote: "“Cariño, ¿quieres otro álbum?”",
-      tag: "BANDA SONORA",
-      mediaType: "cutout",
-      image: "assets/images/lisa-cutout.png",
-      focus: "50% 100%",
-      player: {
-        cover: "assets/images/iconoLisa.jpg",
-        tracks: [
-          {
-            name: "SaWaDiKa",
-            album: "LISA",
-            src: "assets/audio/SaWaDiKa.mp3",
-            quote: "“Cariño, ¿quieres otro álbum?”",
-            note: "¿Qué? ¿Cómo que soy retrasado? ¿Que esa no es Lisa? ¿Sí, no? Yo la busqué en Google y me salió esa."
-          },
-          {
-            name: "BORN AGAIN",
-            album: "LISA",
-            src: "assets/audio/BORNAGAIN.mp3",
-            quote: "“Cariño, ¿quieres otro álbum?”",
-            note: "¿Qué? ¿Cómo que soy retrasado? ¿Que esa no es Lisa? ¿Sí, no? Yo la busqué en Google y me salió esa."
-          }
-        ]
-      }
-    },
-    {
-      id: "kda",
-      label: "K/DA",
-      subtitle: "LEAGUE OF LEGENDS · POP/STARS",
-      title: "K/DA",
-      desc: "Bua, qué guapa está la música del LoL, ¿no? Luego el juego es una mierda.",
-      quote: "“Bua, qué guapa está la música del LoL, ¿no? Luego el juego es una mierda.”",
-      tag: "BANDA SONORA",
-      mediaType: "cutout",
-      image: "assets/images/kda-cutout.png",
-      focus: "50% 100%",
-      player: {
-        cover: "assets/images/iconoKDA.jpg",
-        tracks: [
-          {
-            name: "POP/STARS",
-            album: "K/DA",
-            src: "assets/audio/kda-popstars.mp3",
-            quote: "“Llévame contigo, Evelynn.”",
-            note: "Bua, qué guapa está la música del LoL, ¿no? Luego el juego es una mierda."
-          },
-          {
-            name: "MORE",
-            album: "K/DA",
-            src: "assets/audio/kda-more.mp3",
-            quote: "“Llévame contigo, Evelynn.”",
-            note: "Bua, qué guapa está la música del LoL, ¿no? Luego el juego es una mierda."
-          }
-        ]
-      }
-    },
-    {
-      id: "los-diozes",
-      label: "LOS DIOZES",
-      subtitle: "ILLOJUAN & SPOK · TEMAZOS",
-      title: "LOS DIOZES",
-      desc: "¿Qué pasa, guarrindonga? Que tienes más peligro que un mono con escopeta… pero vaya pedazo de te-Mambo.",
-      quote: "“Steisy, está to' crazy.”",
-      tag: "A mi parienta le ha comido el pussy amazing",
-      mediaType: "cutout",
-      image: "assets/images/illojuan-orslok-cutout.png",
-      focus: "50% 50%",
-      player: {
-        cover: "assets/images/iconoLosDiozes.jpg",
-        tracks: [
-          {
-            name: "La Piolín",
-            album: "Los Diozes",
-            src: "assets/audio/LA PIOLÍN.mp3",
-            quote: "“Steisy, está to' crazy.”",
-            note: "—Primo, ¿te acuerdas de la tetona de la feria que tenía novio? —Sí. —Me ha dicho esta tarde de quedar; tráeme las llaves de la Piolín ya, corre que estoy cachondo perdido."
-          },
-          {
-            name: "Mardoza",
-            album: "Los Diozes",
-            src: "assets/audio/MARDOSA.mp3",
-            quote: "“Steisy, está to' crazy.”",
-            note: "¿Qué pasa, guarrindonga? Que tienes más peligro que un mono con escopeta… pero vaya pedazo de te-Mambo."
-          },
-          {
-            name: "Tú kiere",
-            album: "Los Diozes",
-            src: "assets/audio/TUKIERE.mp3",
-            quote: "“Steisy, está to' crazy.”",
-            note: "Si me abre su corazón, yo me siento un vagabundo en el Zara Home."
-          }
-        ]
-      }
-    },
-    {
-      id: "dua-lipa",
-      label: "Dua Lipa",
-      subtitle: "ELLA NO PREGUNTA POR COPYRIGHT · PERO ESTÁ BIEN BUENA",
-      title: "DUA LIPA",
-      desc: "Sé lo importante que es para ti, y me alegra muchísimo ver lo feliz que te hace.",
-      quote: "“Levitating en bucle.”",
-      tag: "BANDA SONORA",
-      mediaType: "cutout",
-      image: "assets/images/dualipa-cutout.png",
-      focus: "50% 100%",
-      player: {
-        cover: "assets/images/dualipa-cutout.png",
-        tracks: [
-          {
-            name: "Levitating",
-            album: "Future Nostalgia",
-            src: "assets/audio/LevitatingFeaturingDaBaby.mp3",
-            quote: "“¡Que su música no es copiada!”",
-            note: "¿Cuántas veces me habrás mandado a la mierda por criticarla?"
-          },
-          {
-            name: "Training Season",
-            album: "Dua Lipa",
-            src: "assets/audio/TrainingSeason.mp3",
-            quote: "“¡Que su música no es copiada!”",
-            note: "¿Cuántas veces me habrás mandado a la mierda por criticarla?"
-          }
-        ]
-      }
-    },
-    {
-      id: "jennie",
-      label: "Jennie",
-      subtitle: "SOLISTA · BANDA SONORA",
-      title: "JENNIE",
-      desc: "Cada canción nueva que saca me la enseñas enseguida, y me encanta ver lo feliz que te hace.",
-      quote: "“Cada tema nuevo me lo enseñas.”",
-      tag: "BANDA SONORA",
-      mediaType: "cutout",
-      image: "assets/images/JENNIE-cutout.png",
-      focus: "50% 100%",
-      player: {
-        cover: "assets/images/iconoJennie.jpg",
-        tracks: [
-          {
-            name: "Like Jennie",
-            album: "JENNIE",
-            src: "assets/audio/JENNIElikeJENNIE.mp3",
-            quote: "“No me conozco muchas más.”",
-            note: "Cada canción nueva me la enseñas con toda la ilusión, y me alegra muchísimo que te haga tan feliz."
-          },
-          {
-            name: "One Of The Girls",
-            album: "The Weeknd, JENNIE & Lily Rose Depp",
-            src: "assets/audio/JENNIEOneOfTheGirls.mp3",
-            quote: "“No me conozco muchas más.”",
-            note: "Cada canción nueva me la enseñas con toda la ilusión, y me alegra muchísimo que te haga tan feliz."
-          },
-          {
-            name: "Less than a Lover",
-            album: "JENNIE",
-            src: "assets/audio/Less than a Lover.mp3",
-            quote: "“No me conozco muchas más.”",
-            note: "Cada canción nueva me la enseñas con toda la ilusión, y me alegra muchísimo que te haga tan feliz."
-          }
-        ]
-      }
-    }
-  ]
+  musica: musicEntries
 };
