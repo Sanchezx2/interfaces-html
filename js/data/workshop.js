@@ -14,6 +14,7 @@ export const chassisCertificateData = {
   baseB: "Valencia · 39°28'N 00°22'W",
   distance: "576 KM",
   photo: "assets/images/FotoJuntos.jpeg",
+  photoFocus: "50% 28%",
   photoCaption: "27.07.2021 · Archivo original",
   dedication: "[TU TEXTO DE CHASIS AQUÍ — Edita este campo en js/data/workshop.js]"
 };
@@ -84,7 +85,7 @@ export const paddockPassesData = [
   },
   {
     id: "PASS-03",
-    title: "Support dedicada toda la noche (Apex / OW)",
+    title: "Support toda la noche (Apex / OW)",
     desc: "Eliges juego y personaje: Lifeline, Mercy o Clove, yo te cubro las espaldas."
   },
   {

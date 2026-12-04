@@ -37,7 +37,11 @@ function renderChassisSpec(hostEl) {
 
       <figure class="cert-photo-frame">
         <div class="cert-photo-mat">
-          <img src="${chassisCertificateData.photo}" alt="${chassisCertificateData.photoCaption}">
+          <img
+            src="${chassisCertificateData.photo}"
+            alt="${chassisCertificateData.photoCaption}"
+            style="--cert-focus: ${chassisCertificateData.photoFocus || "50% 28%"};"
+          >
         </div>
         <figcaption>${chassisCertificateData.photoCaption}</figcaption>
       </figure>

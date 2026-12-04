@@ -194,12 +194,14 @@ function renderCatalogStage() {
           entry.gallery && entry.gallery.length > 0
             ? `<div class="catalog-concert-strip" id="catalogGalleryStrip">
                 ${entry.gallery
-                  .map(
-                    (src, i) => `
+                  .map((item, i) => {
+                    const src = typeof item === "string" ? item : item.src;
+                    const focus = typeof item === "string" ? "50% 25%" : (item.focus || "50% 25%");
+                    return `
                     <button type="button" class="concert-thumb" data-gallery-idx="${i}" aria-label="Ampliar foto ${i + 1}">
-                      <img src="${src}" alt="Concierto ${entry.label} ${i + 1}">
-                    </button>`
-                  )
+                      <img src="${src}" alt="Concierto ${entry.label} ${i + 1}" style="--thumb-focus: ${focus};">
+                    </button>`;
+                  })
                   .join("")}
               </div>`
             : ""
@@ -247,11 +249,12 @@ function renderCatalogStage() {
   `;
 
   if (entry.gallery && entry.gallery.length > 0) {
-    const galleryItems = entry.gallery.map((src, i) => ({
-      src,
-      note: `${entry.label} · Foto ${i + 1}`,
-      subnote: "Recuerdo de concierto"
-    }));
+    const galleryItems = entry.gallery.map((item, i) => {
+      const src = typeof item === "string" ? item : item.src;
+      const note = (typeof item === "object" && item.note) || `${entry.label} · Foto ${i + 1}`;
+      const subnote = (typeof item === "object" && item.subnote) || "Recuerdo de concierto";
+      return { src, note, subnote };
+    });
     stageEl.querySelectorAll(".concert-thumb").forEach((thumb) => {
       thumb.addEventListener("click", () => {
         openLightbox(galleryItems, parseInt(thumb.dataset.galleryIdx, 10));

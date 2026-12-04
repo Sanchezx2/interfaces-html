@@ -255,7 +255,7 @@
   width: 100%;
   height: 70px;
   object-fit: cover;
-  object-position: 50% 20%;
+  object-position: var(--thumb-focus, 50% 25%);
   display: block;
 }
 
@@ -274,13 +274,13 @@
 }
 
 .catalog-media-box.is-cutout {
-  height: 330px;
+  height: 340px;
   background: radial-gradient(circle at 50% 60%, #24211D 0%, #161513 70%);
   border: 1px solid var(--rule);
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: center;
-  padding: 16px 16px 0;
+  padding: 10px 10px 0;
 }
 
 .catalog-media-box.is-cutout .catalog-watermark {
@@ -298,10 +298,11 @@
 .catalog-media-box.is-cutout img {
   position: relative;
   z-index: 2;
-  max-width: 100%;
-  max-height: 100%;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
-  object-position: center bottom;
+  object-position: var(--media-focus, 50% 100%);
+  display: block;
 }
 
 .catalog-media-box.is-cover {
@@ -318,7 +319,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: var(--media-focus, 50% 25%);
+  object-position: var(--media-focus, 50% 35%);
   display: block;
 }
 
