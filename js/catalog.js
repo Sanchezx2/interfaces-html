@@ -13,6 +13,14 @@ import { openLightbox } from "./fototeca.js";
 let viewedCategory = CATALOG_CATEGORIES[0].id;
 let viewedIndex = 0;
 let searchQuery = "";
+let panelCycleTimer = null;
+
+function stopPanelCycle() {
+  if (panelCycleTimer !== null) {
+    clearInterval(panelCycleTimer);
+    panelCycleTimer = null;
+  }
+}
 
 const shuffleHistory = [];
 const shufflePlayedByCategory = new Map();
@@ -251,6 +259,8 @@ function renderCatalogList() {
 }
 
 function renderCatalogStage() {
+  stopPanelCycle();
+
   const stageEl = document.getElementById("catalogStage");
   const entries = catalogData[viewedCategory] || [];
   const entry = entries[viewedIndex];
@@ -258,6 +268,40 @@ function renderCatalogStage() {
 
   const tracks = entry.player?.tracks || [];
   const isCover = entry.mediaType === "cover";
+  const hasPanels = Array.isArray(entry.panels) && entry.panels.length > 1;
+
+  const mediaBoxMarkup = hasPanels
+    ? `<div class="catalog-media-box is-panels ${entry.panels.length === 2 ? "is-two-panels" : ""}" id="catalogPanelsBox">
+        ${entry.panels
+          .map(
+            (p, i) => `
+            <button
+              type="button"
+              class="catalog-panel-strip ${i === 0 ? "is-active" : ""}"
+              data-panel-idx="${i}"
+              aria-pressed="${i === 0}"
+              aria-label="${p.alt || `${entry.label} · Imagen ${i + 1}`}"
+            >
+              <img
+                src="${p.src}"
+                alt="${p.alt || `${entry.title} ${i + 1}`}"
+                style="--panel-focus: ${p.focus || "50% 30%"};"
+              >
+              <span class="catalog-panel-scrim" aria-hidden="true"></span>
+              <span class="catalog-panel-num">${String(i + 1).padStart(2, "0")}</span>
+              <span class="catalog-panel-bar" aria-hidden="true"></span>
+            </button>`
+          )
+          .join("")}
+      </div>`
+    : `<div class="catalog-media-box ${isCover ? "is-cover" : "is-cutout"}">
+        <span class="catalog-watermark" aria-hidden="true">${entry.label}</span>
+        <img
+          src="${entry.image}"
+          alt="${entry.title}"
+          style="--media-focus: ${entry.focus || "50% 20%"};"
+        >
+      </div>`;
 
   stageEl.innerHTML = `
     <div class="catalog-stage-bg" ${entry.bgImg ? `style="background-image: url('${entry.bgImg}')"` : ""}></div>
@@ -296,14 +340,7 @@ function renderCatalogStage() {
       </div>
 
       <div class="catalog-visual-col">
-        <div class="catalog-media-box ${isCover ? "is-cover" : "is-cutout"}">
-          <span class="catalog-watermark" aria-hidden="true">${entry.label}</span>
-          <img
-            src="${entry.image}"
-            alt="${entry.title}"
-            style="--media-focus: ${entry.focus || "50% 20%"};"
-          >
-        </div>
+        ${mediaBoxMarkup}
       </div>
     </div>
 
@@ -334,6 +371,44 @@ function renderCatalogStage() {
       </div>
     </div>
   `;
+
+  if (hasPanels) {
+    const panelsBox = document.getElementById("catalogPanelsBox");
+    const strips = panelsBox ? Array.from(panelsBox.querySelectorAll(".catalog-panel-strip")) : [];
+    let activePanel = 0;
+
+    const setActivePanel = (idx) => {
+      activePanel = idx;
+      strips.forEach((s, i) => {
+        const isCurrent = i === idx;
+        s.classList.toggle("is-active", isCurrent);
+        s.setAttribute("aria-pressed", String(isCurrent));
+      });
+    };
+
+    const startCycle = () => {
+      stopPanelCycle();
+      if (strips.length < 2) return;
+      if (window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches) return;
+      panelCycleTimer = setInterval(() => {
+        if (!document.body.contains(panelsBox)) {
+          stopPanelCycle();
+          return;
+        }
+        setActivePanel((activePanel + 1) % strips.length);
+      }, 4200);
+    };
+
+    strips.forEach((strip, idx) => {
+      strip.addEventListener("click", () => setActivePanel(idx));
+      strip.addEventListener("mouseenter", () => setActivePanel(idx));
+      strip.addEventListener("focus", () => setActivePanel(idx));
+    });
+
+    panelsBox?.addEventListener("mouseenter", stopPanelCycle);
+    panelsBox?.addEventListener("mouseleave", startCycle);
+    startCycle();
+  }
 
   if (entry.gallery && entry.gallery.length > 0) {
     const galleryItems = entry.gallery.map((item, i) => {

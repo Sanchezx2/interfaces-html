@@ -106,6 +106,10 @@
     height: 260px;
   }
 
+  .catalog-media-box.is-panels {
+    aspect-ratio: 4 / 3;
+  }
+
   .sx70-grid {
     grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
     gap: 18px;

@@ -50,9 +50,14 @@ export const catalogData = {
       desc: "Echándome unas risas con mi support favorita.",
       quote: "“La curita del equipo.”",
       tag: "NUESTRAS PARTIDAS",
-      mediaType: "cutout",
-      image: "assets/images/lifeline-cutout.png",
-      focus: "50% 50%",
+      mediaType: "panels",
+      image: "assets/images/games/apex-1.jpg",
+      focus: "62% 28%",
+      panels: [
+        { src: "assets/images/games/apex-1.jpg", focus: "62% 28%", alt: "Apex Legends · Ash" },
+        { src: "assets/images/games/apex-2.jpg", focus: "68% 42%", alt: "Apex Legends · Revenant" },
+        { src: "assets/images/games/apex-3.jpg", focus: "70% 24%", alt: "Apex Legends · Storm Point" }
+      ],
       player: {
         cover: "assets/images/iconoApex.jpg",
         tracks: [
@@ -95,9 +100,14 @@ export const catalogData = {
       desc: "El corazón a mil viéndote jugar.",
       quote: "“Aún no he terminado.”",
       tag: "DÚO EN RANKED",
-      mediaType: "cutout",
-      image: "assets/images/clove-cutout.png",
-      focus: "50% 100%",
+      mediaType: "panels",
+      image: "assets/images/games/valorant-1.jpg",
+      focus: "68% 28%",
+      panels: [
+        { src: "assets/images/games/valorant-1.jpg", focus: "68% 28%", alt: "Valorant · Neon" },
+        { src: "assets/images/games/valorant-2.jpg", focus: "50% 18%", alt: "Valorant · Clove" },
+        { src: "assets/images/games/valorant-3.jpg", focus: "48% 25%", alt: "Valorant · Vyse" }
+      ],
       player: {
         cover: "assets/images/iconoValorant.jpg",
         tracks: [
@@ -140,9 +150,13 @@ export const catalogData = {
       desc: "Volando de punta a punta del mapa para que nadie caiga en mitad del combate.",
       quote: "“Los héroes nunca mueren.”",
       tag: "EQUIPO IMPARABLE",
-      mediaType: "cutout",
-      image: "assets/images/mercy-cutout.png",
-      focus: "50% 50%",
+      mediaType: "panels",
+      image: "assets/images/games/overwatch-1.jpg",
+      focus: "44% 24%",
+      panels: [
+        { src: "assets/images/games/overwatch-1.jpg", focus: "44% 24%", alt: "Overwatch · Mercy" },
+        { src: "assets/images/games/overwatch-2.jpg", focus: "49% 32%", alt: "Overwatch · Reaper y Sombra" }
+      ],
       player: {
         cover: "assets/images/iconoOverwatch.jpg",
         tracks: [
@@ -164,9 +178,13 @@ export const catalogData = {
       desc: "Y me vuelven a matar, p*to.",
       quote: "“Y me vuelven a matar, p*to.”",
       tag: "ADC DIFF",
-      mediaType: "cutout",
-      image: "assets/images/caitlyn-cutout.png",
-      focus: "50% 50%",
+      mediaType: "panels",
+      image: "assets/images/games/lol-1.jpg",
+      focus: "30% 26%",
+      panels: [
+        { src: "assets/images/games/lol-1.jpg", focus: "30% 26%", alt: "League of Legends · Caitlyn" },
+        { src: "assets/images/games/lol-2.jpg", focus: "50% 42%", alt: "League of Legends · Escuadrón" }
+      ],
       player: {
         cover: "assets/images/iconoLOL.png",
         tracks: [

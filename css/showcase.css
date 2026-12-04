@@ -365,6 +365,102 @@
   display: block;
 }
 
+/* Composición dinámica multi-panel para juegos (2 o 3 franjas Restomod) */
+.catalog-media-box.is-panels {
+  aspect-ratio: 16 / 10;
+  display: flex;
+  gap: 5px;
+  padding: 5px;
+  background: #100F0E;
+  border: 1px solid #38332D;
+  border-radius: 3px;
+}
+
+.catalog-panel-strip {
+  appearance: none;
+  position: relative;
+  flex: 0.9;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid #2D2A26;
+  border-radius: 2px;
+  background: #141311;
+  cursor: pointer;
+  transition:
+    flex 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease;
+}
+
+.catalog-panel-strip.is-active {
+  flex: 3.4;
+  border-color: var(--signal-orange);
+}
+
+.catalog-media-box.is-panels.is-two-panels .catalog-panel-strip.is-active {
+  flex: 2.6;
+}
+
+.catalog-panel-strip img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--panel-focus, 50% 30%);
+  display: block;
+  filter: brightness(0.6) saturate(0.78);
+  transform: scale(1.04);
+  transition:
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.45s ease;
+}
+
+.catalog-panel-strip.is-active img,
+.catalog-panel-strip:hover img {
+  filter: brightness(1) saturate(1.04);
+  transform: scale(1);
+}
+
+.catalog-panel-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(16, 15, 14, 0.78) 0%, transparent 48%);
+  pointer-events: none;
+}
+
+.catalog-panel-num {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  z-index: 2;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: rgba(236, 230, 218, 0.65);
+  pointer-events: none;
+}
+
+.catalog-panel-strip.is-active .catalog-panel-num {
+  color: var(--signal-orange);
+}
+
+.catalog-panel-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: transparent;
+  z-index: 2;
+  pointer-events: none;
+  transition: background-color 0.3s ease;
+}
+
+.catalog-panel-strip.is-active .catalog-panel-bar {
+  background: var(--signal-orange);
+}
+
 /* Lista de pistas de la ficha */
 .catalog-tracks-section {
   position: relative;
