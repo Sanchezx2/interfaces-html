@@ -75,18 +75,18 @@ export const rouletteCategoriesData = {
 export const paddockPassesData = [
   {
     id: "PASS-01",
-    title: "Te invito a cenar y un Yoyogurt o helado",
-    desc: "Lo que quieras, mi amor."
+    title: "Te invito a cenar.",
+    desc: "el restaurante y el postre que quieras, yo pago. "
   },
   {
     id: "PASS-02",
-    title: "Cena de pizza casera (3ª edición)",
-    desc: "La hacemos entre los dos; la última nos quedó muy bien."
+    title: "Cena de pizza casera",
+    desc: "La hacemos entre los dos, la última nos quedó muy bien."
   },
   {
     id: "PASS-03",
-    title: "Support toda la noche (Apex / OW)",
-    desc: "Eliges juego y personaje: Lifeline, Mercy o Clove, yo te cubro las espaldas."
+    title: "Te compro una skin.",
+    desc: "Te regalo la skin que quieras del juego que quieras."
   },
   {
     id: "PASS-04",
