@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <rect width="800" height="500" fill="#171614"/>
+  <rect x="18" y="18" width="764" height="464" fill="none" stroke="#2D2A26" stroke-width="1.5"/>
+  <rect x="18" y="18" width="8" height="464" fill="#EC4E20"/>
+  <line x1="48" y1="76" x2="752" y2="76" stroke="#2D2A26" stroke-width="1"/>
+  <line x1="48" y1="420" x2="752" y2="420" stroke="#2D2A26" stroke-width="1"/>
+
+  <text x="52" y="56" fill="#E5A93B" font-family="ui-monospace, Consolas, monospace" font-size="14" letter-spacing="3">REC-08 // RECAP ARCHIVE · FOTO PENDIENTE</text>
+  <text x="746" y="56" text-anchor="end" fill="#9A9287" font-family="ui-monospace, Consolas, monospace" font-size="13" letter-spacing="2">SQR-21 CASSETTE</text>
+
+  <g opacity="0.22" stroke="#ECE6DA" stroke-width="1.5" fill="none">
+    <circle cx="660" cy="182" r="56"/>
+    <circle cx="660" cy="182" r="24"/>
+    <circle cx="660" cy="182" r="6" fill="#EC4E20" stroke="none"/>
+    <line x1="604" y1="182" x2="584" y2="182"/>
+    <line x1="716" y1="182" x2="736" y2="182"/>
+  </g>
+
+  <g fill="#2A2621">
+    <rect x="52" y="145" width="4" height="22"/><rect x="64" y="135" width="4" height="32"/>
+    <rect x="76" y="128" width="4" height="39"/><rect x="88" y="140" width="4" height="27"/>
+    <rect x="100" y="132" width="4" height="35"/><rect x="112" y="148" width="4" height="19"/>
+    <rect x="124" y="138" width="4" height="29"/><rect x="136" y="143" width="4" height="24"/>
+  </g>
+
+  <text x="52" y="295" fill="#ECE6DA" font-family="Georgia, 'Times New Roman', serif" font-size="54" letter-spacing="1.5">IMAGINE DRAGONS</text>
+  <text x="52" y="336" fill="#EC4E20" font-family="ui-monospace, Consolas, monospace" font-size="15" letter-spacing="3">6 PISTAS · RECAP</text>
+
+  <text x="52" y="454" fill="#9A9287" font-family="ui-monospace, Consolas, monospace" font-size="12" letter-spacing="2">PROVISIONAL RESTOMOD SLEEVE · REPLACE WITH imagine-dragons.jpg</text>
+  <text x="746" y="454" text-anchor="end" fill="#E5A93B" font-family="ui-monospace, Consolas, monospace" font-size="12" letter-spacing="2">911 / AUDIO FILE</text>
+</svg>

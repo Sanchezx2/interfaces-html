@@ -121,6 +121,13 @@ export const catalogData = {
             src: "assets/audio/IfTheSunBurnsOutTonightChampions2026.mp3",
             quote: "“Aún no he terminado.”",
             note: "Pero tírate la ulti, que estamos en la última ronda."
+          },
+          {
+            name: "Ticking Away (ft. Grabbitz & bbno$)",
+            album: "Champions 2023 Anthem",
+            src: "assets/audio/recap/juegos/ticking-away.m4a",
+            quote: "“Aún no he terminado.”",
+            note: "Pero tírate la ulti, que estamos en la última ronda."
           }
         ]
       }
@@ -181,6 +188,20 @@ export const catalogData = {
             name: "Legends Never Die",
             album: "League of Legends OST",
             src: "assets/audio/LegendsNeverDie.mp3",
+            quote: "“Y me vuelven a matar, p*to.”",
+            note: "Escúchame, vaya p*ta mierda de juego. Ya no quiero jugar más, tengo sueño."
+          },
+          {
+            name: "GODS (ft. NewJeans)",
+            album: "Worlds 2023 Anthem",
+            src: "assets/audio/recap/juegos/gods-worlds-2023.m4a",
+            quote: "“Y me vuelven a matar, p*to.”",
+            note: "Escúchame, vaya p*ta mierda de juego. Ya no quiero jugar más, tengo sueño."
+          },
+          {
+            name: "Phoenix (ft. Cailin Russo & Chrissy Costanza)",
+            album: "Worlds 2019 Anthem",
+            src: "assets/audio/recap/juegos/phoenix-worlds-2019.m4a",
             quote: "“Y me vuelven a matar, p*to.”",
             note: "Escúchame, vaya p*ta mierda de juego. Ya no quiero jugar más, tengo sueño."
           }

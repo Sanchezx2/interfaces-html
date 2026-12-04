@@ -124,7 +124,10 @@ function syncCatalogLiveIndicators(state) {
     const track = activeEntry.player?.tracks?.[parsed.trackIdx];
     const quoteEl = document.getElementById("catalogQuote");
     const descEl = document.getElementById("catalogDesc");
-    if (track?.quote && quoteEl) quoteEl.textContent = track.quote;
+    if (track?.quote && quoteEl) {
+      quoteEl.textContent = track.quote;
+      quoteEl.hidden = false;
+    }
     if (track?.note && descEl) descEl.textContent = track.note;
   }
 }
@@ -217,7 +220,7 @@ function renderCatalogStage() {
         <p class="body-text catalog-desc" id="catalogDesc">${entry.desc}</p>
 
         <blockquote class="catalog-quote-block">
-          <p class="catalog-quote" id="catalogQuote">${entry.quote}</p>
+          <p class="catalog-quote" id="catalogQuote" ${entry.quote ? "" : "hidden"}>${entry.quote || ""}</p>
           <span class="catalog-tag">${entry.tag}</span>
         </blockquote>
 
