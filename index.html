@@ -23,12 +23,20 @@
 
   <div class="film-grain" aria-hidden="true"></div>
 
-  <!-- CABECERA RESTOMOD -->
+  <!-- CABECERA EDITORIAL CON ÍNDICE DE CAPÍTULOS -->
   <header class="topbar">
     <div class="brand-block">
       <div class="brand">+ 5 años <span class="dot">·</span> y los que quedan...</div>
       <span class="brand-serial">SER. 270721-LUCIA</span>
     </div>
+
+    <nav class="chapter-nav" aria-label="Capítulos">
+      <button class="chapter-link active" data-target="cap-inicio" type="button"><span>01</span> Portada</button>
+      <button class="chapter-link" data-target="cap-viaje" type="button"><span>02</span> Sonido</button>
+      <button class="chapter-link" data-target="cap-archivo" type="button"><span>03</span> Archivo</button>
+      <button class="chapter-link" data-target="cap-taller" type="button"><span>04</span> Taller</button>
+      <button class="chapter-link" data-target="cap-regalo" type="button"><span>05</span> Regalo</button>
+    </nav>
 
     <button type="button" class="chassis-plate" id="routePill" title="Abrir libro de ruta">
       <span class="rivet" aria-hidden="true"></span>
@@ -37,11 +45,11 @@
     </button>
   </header>
 
-  <!-- CONTENEDOR DE VISTAS -->
-  <main class="views-wrapper">
+  <!-- FLUJO EDITORIAL CONTINUO -->
+  <main class="editorial-flow">
 
-    <!-- VISTA 01: INICIO · 911 + ODÓMETRO VDO -->
-    <section class="view active" id="view-inicio">
+    <!-- CAPÍTULO 01: PORTADA · SALPICADERO 911 -->
+    <section class="chapter chapter-hero" id="cap-inicio">
       <div class="bg-layer">
         <video class="bg-video" autoplay muted loop playsinline poster="assets/images/porsche-bg.jpg">
           <source src="assets/video/porsche-loop.mp4" type="video/mp4">
@@ -49,11 +57,9 @@
         <div class="bg-gradient-overlay"></div>
       </div>
 
-      <!-- Marcas sutiles de telemetría -->
       <div class="telemetry-corner is-tl" aria-hidden="true">39°28'N · 06°22'W</div>
       <div class="telemetry-corner is-tr" aria-hidden="true">27.07.2021 // SPEC 911</div>
 
-      <!-- CONSOLA INFERIOR SÓLIDA: ODÓMETRO VDO + COPY -->
       <div class="viaje-content-telemetry">
         <div class="odometer-unit" aria-label="Contador de días desde el 27 de julio de 2021">
           <div class="odometer-head-row">
@@ -72,7 +78,7 @@
         </div>
 
         <div class="telemetry-copy-unit">
-          <span class="eyebrow">01 · INICIO</span>
+          <span class="eyebrow">01 · PORTADA</span>
           <h1 class="main-title">EL RINCÓN DE LUCÍA</h1>
           <p class="tagline">DEPORTIVO ELEGANTE ÚNICO ATEMPORAL</p>
           <p class="body-text">
@@ -81,123 +87,147 @@
             Un rincón hecho a medida para ti,
             donde cada recuerdo pesa tanto como cada curva.
           </p>
-          <button type="button" class="start-journey-btn" id="startJourneyBtn">ARRANCAR VIAJE →</button>
+          <button type="button" class="start-journey-btn" id="startJourneyBtn">RECORRER EL ARCHIVO ↓</button>
         </div>
       </div>
     </section>
 
-    <!-- VISTA 02: VIAJE · REVISTA EDITORIAL + RADIO BLAUPUNKT -->
-    <section class="view" id="view-viaje">
-      <div class="showcase-bg-photo" id="showcaseBgPhoto"></div>
-      <div class="showcase-bg-watermark" id="showcaseWatermark">APEX</div>
+    <!-- CAPÍTULO 02: BANDA SONORA & PARTIDAS -->
+    <section class="chapter chapter-viaje" id="cap-viaje">
+      <div class="viaje-editorial" id="viajeEditorial">
+        <div class="showcase-bg-photo" id="showcaseBgPhoto"></div>
+        <div class="showcase-bg-watermark" id="showcaseWatermark">APEX</div>
 
-      <!-- CARRETE SUPERIOR -->
-      <div class="showcase-header">
-        <div class="showcase-categories" role="tablist" aria-label="Categorías de gustos">
-          <button class="cat-tab active" data-category="juegos" type="button">Videojuegos</button>
-          <button class="cat-tab" data-category="musica" type="button">Música</button>
+        <div class="showcase-header">
+          <div class="showcase-categories" role="tablist" aria-label="Categorías de gustos">
+            <button class="cat-tab active" data-category="juegos" type="button">Videojuegos</button>
+            <button class="cat-tab" data-category="musica" type="button">Música</button>
+          </div>
+
+          <div class="showcase-reel" id="showcaseReel"></div>
+
+          <div class="showcase-header-tools">
+            <span class="showcase-index-stamp" id="showcaseIndexStamp">FICH. 01 / 04</span>
+            <button type="button" class="cinema-mode-btn" id="cinemaModeBtn" title="Ocultar interfaz">Modo Cine</button>
+          </div>
         </div>
 
-        <div class="showcase-reel" id="showcaseReel"></div>
+        <div class="showcase-stage" id="showcaseStage">
+          <div class="showcase-copy">
+            <span class="eyebrow" id="showcaseSubtitle">APEX LEGENDS · APOYO</span>
+            <h2 class="showcase-title" id="showcaseTitle">APOYO TÁCTICO</h2>
+            <p class="body-text" id="showcaseDesc"></p>
+            <div class="track-preset-panel" id="viajeTrackPanel" hidden></div>
+          </div>
 
-        <div class="showcase-header-tools">
-          <span class="showcase-index-stamp" id="showcaseIndexStamp">FICH. 01 / 04</span>
-          <button type="button" class="cinema-mode-btn" id="cinemaModeBtn" title="Ocultar interfaz">Modo Cine</button>
+          <div class="showcase-visual">
+            <img src="assets/images/lifeline-cutout.png" alt="Lifeline" id="showcaseImg">
+          </div>
+
+          <div class="showcase-quote-box">
+            <p class="showcase-quote" id="showcaseQuote"></p>
+            <span class="showcase-tag" id="showcaseTag">NUESTRAS PARTIDAS</span>
+            <div class="concert-gallery" id="concertGallery" hidden></div>
+          </div>
+
+          <div class="showcase-giant-name" id="showcaseGiantName">LIFELINE</div>
         </div>
+
+        <button type="button" class="showcase-nav-arrow is-prev" id="showcasePrevBtn" aria-label="Ficha anterior">‹</button>
+        <button type="button" class="showcase-nav-arrow is-next" id="showcaseNextBtn" aria-label="Ficha siguiente">›</button>
+        <button type="button" class="exit-cinema-btn" id="exitCinemaBtn">Salir de Modo Cine</button>
       </div>
 
-      <!-- ESCENARIO EDITORIAL + RADIO BLAUPUNKT -->
-      <div class="showcase-stage" id="showcaseStage">
-        <div class="showcase-copy">
-          <span class="eyebrow" id="showcaseSubtitle">APEX LEGENDS · APOYO</span>
-          <h2 class="showcase-title" id="showcaseTitle">APOYO TÁCTICO</h2>
-          <p class="body-text" id="showcaseDesc"></p>
-          <div class="nf-mp3-box" id="nfMp3Box" hidden></div>
-        </div>
-
-        <div class="showcase-visual">
-          <img src="assets/images/lifeline-cutout.png" alt="Lifeline" id="showcaseImg">
-        </div>
-
-        <div class="showcase-quote-box">
-          <p class="showcase-quote" id="showcaseQuote"></p>
-          <span class="showcase-tag" id="showcaseTag">NUESTRAS PARTIDAS</span>
-          <div class="concert-gallery" id="concertGallery" hidden></div>
-        </div>
-
-        <div class="showcase-giant-name" id="showcaseGiantName">LIFELINE</div>
-      </div>
-
-      <button type="button" class="showcase-nav-arrow is-prev" id="showcasePrevBtn" aria-label="Ficha anterior">‹</button>
-      <button type="button" class="showcase-nav-arrow is-next" id="showcaseNextBtn" aria-label="Ficha siguiente">›</button>
-      <button type="button" class="exit-cinema-btn" id="exitCinemaBtn">Salir de Modo Cine</button>
-    </section>
-
-    <!-- VISTA 03: JUEGOS POR PROBAR, POLAROIDS Y HOJA DE LISTA -->
-    <section class="view view-scrollable" id="view-extras">
-      <div class="extras-content">
-
-        <!-- ARCHIVO DE JUEGOS PENDIENTES -->
-        <article class="extra-card">
-          <span class="eyebrow">03 · JUEGOS QUE QUIERO QUE PRUEBES</span>
-          <h2>AVENTURAS PENDIENTES</h2>
-          <p class="body-text extra-intro">
+      <!-- ANEXO: JUEGOS POR PROBAR -->
+      <div class="chapter-inner wishlist-block">
+        <div class="section-header-rule">
+          <div>
+            <span class="eyebrow">02B · JUEGOS QUE QUIERO QUE PRUEBES</span>
+            <h2>AVENTURAS PENDIENTES</h2>
+          </div>
+          <p class="body-text">
             Juegos que me hace muchísima ilusión que pruebes o que juguemos juntos, cada uno con su banda sonora lista para cargar en la radio.
           </p>
+        </div>
 
-          <div class="wishlist-games-list" id="wishlistGamesList"></div>
-        </article>
+        <div class="wishlist-games-list" id="wishlistGamesList"></div>
+      </div>
+    </section>
 
-        <!-- ÁLBUM POLAROID -->
-        <article class="extra-card">
-          <div class="archive-head">
+    <!-- CAPÍTULO 03: ARCHIVO FOTOGRÁFICO (MURO EDITORIAL ASIMÉTRICO) -->
+    <section class="chapter" id="cap-archivo">
+      <div class="chapter-inner">
+        <div class="archive-head">
+          <div>
+            <span class="eyebrow">03 · RECUERDOS DE MÓVIL</span>
+            <h2>ARCHIVO FOTOGRÁFICO</h2>
+            <p class="body-text">
+              Fotos nuestras de móvil tratadas como copias reales sobre tapete oscuro. Pulsa cualquiera para verla sin recortes.
+            </p>
+          </div>
+          <div class="polaroid-filters" id="polaroidFilters"></div>
+        </div>
+
+        <div class="editorial-photo-wall" id="printedPhotosGrid"></div>
+      </div>
+    </section>
+
+    <!-- CAPÍTULO 04: TALLER DE PLANES (RULETA + PASES DE PADDOCK) -->
+    <section class="chapter" id="cap-taller">
+      <div class="chapter-inner taller-stack">
+
+        <!-- SELECTOR MECÁNICO DE PLANES -->
+        <article class="taller-panel">
+          <div class="section-header-rule">
             <div>
-              <span class="eyebrow">RECUERDOS DE MÓVIL</span>
-              <h2>FOTOS IMPRESAS</h2>
-              <p class="body-text extra-intro">
-                Fotos nuestras de móvil tratadas como impresiones reales: marco blanco grueso, cinta arriba y más presencia que en una esquina.
-              </p>
+              <span class="eyebrow">04A · SELECTOR DE MARCHAS</span>
+              <h2>¿QUÉ HACEMOS HOY?</h2>
             </div>
-            <div class="polaroid-filters" id="polaroidFilters"></div>
+            <p class="body-text">
+              Elige una marcha según el plan que toque y acciona el selector para sacar una propuesta al azar.
+            </p>
           </div>
 
-          <div class="polaroid-grid" id="printedPhotosGrid"></div>
-        </article>
+          <div class="gearbox-roulette">
+            <div class="gearbox-grid" id="rouletteCats" role="group" aria-label="Categorías de planes"></div>
 
-        <!-- LISTA EN HOJA DE PAPEL TÉCNICO (#ECE6DA) -->
-        <article class="extra-card paper-sheet">
-          <div class="paper-clip" aria-hidden="true"></div>
-          <div class="bucket-header">
-            <div>
-              <span class="eyebrow">COSAS PERSONALES</span>
-              <h2>MI LISTA DE COSAS POR HACER</h2>
-              <p class="body-text extra-intro">
-                Para que no se me olvide, tengo aquí mi lista.
-              </p>
+            <div class="roulette-drum" id="rouletteDisplay">
+              <div class="drum-meta-row">
+                <span class="drum-gear-badge" id="rouletteGearBadge">MARCHA 1ª</span>
+                <span class="drum-serial">SELECTOR · R911</span>
+              </div>
+              <h3 id="rouletteResultTitle">Modo: 1ª · EN CASA</h3>
+              <p class="body-text" id="rouletteResultNote">Pulsa la palanca para elegir propuesta al azar.</p>
             </div>
-            <div class="bucket-toolbar">
-              <span class="bucket-counter" id="bucketCounter">0 / 0 COMPLETADOS</span>
-              <button type="button" class="bucket-action-btn" id="toggleAddBucketBtn">+ Añadir</button>
-              <button type="button" class="bucket-action-btn is-subtle" id="resetBucketBtn" title="Restaurar lista original">Restaurar</button>
+
+            <div class="gearbox-actions">
+              <button type="button" class="roulette-lever-btn" id="spinRouletteBtn">ACCIONAR SELECTOR ↻</button>
             </div>
           </div>
+        </article>
 
-          <form class="bucket-add-form" id="bucketAddForm" hidden>
-            <input type="text" id="bucketTitleInput" placeholder="Nuevo punto..." maxlength="120" required>
-            <input type="text" id="bucketNoteInput" placeholder="Nota (opcional)" maxlength="180">
-            <button type="submit" class="bucket-submit-btn">Guardar</button>
-          </form>
+        <!-- PASES DE PADDOCK (VALES CANJEABLES DE 1 USO) -->
+        <article class="taller-panel">
+          <div class="section-header-rule">
+            <div>
+              <span class="eyebrow">04B · TICKETS DE TALLER</span>
+              <h2>PASES DE PADDOCK</h2>
+            </div>
+            <p class="body-text">
+              Vales de un solo uso sin caducidad. En cuanto canjees uno queda sellado permanentemente con fecha.
+            </p>
+          </div>
 
-          <ul class="bucket-list" id="personalBucketList"></ul>
+          <div class="paddock-grid" id="couponsGrid"></div>
         </article>
 
       </div>
     </section>
 
-    <!-- VISTA 04: REGALO · MANUAL TÉCNICO REPRODUCTOR C++ -->
-    <section class="view" id="view-regalo">
-      <div class="historia-content">
-        <span class="eyebrow">04 · REGALO</span>
+    <!-- CAPÍTULO 05: EL REGALO · REPRODUCTOR MP3 C++ -->
+    <section class="chapter chapter-regalo" id="cap-regalo">
+      <div class="chapter-inner">
+        <span class="eyebrow">05 · REGALO</span>
         <h2>TU REPRODUCTOR MP3</h2>
 
         <div class="gift-panel">
@@ -250,51 +280,44 @@
       </div>
     </section>
 
+    <footer class="site-colophon">
+      <span>EL RINCÓN DE LUCÍA · DESDE 27.07.2021</span>
+      <button type="button" class="secret-reset-btn" id="secretResetPassesBtn" title="Doble clic para reiniciar pases en pruebas">TALLER · SER.270721</button>
+    </footer>
+
   </main>
 
-  <!-- CONSOLA INFERIOR UNIFICADA: TIRA RADIO 1-DIN + DOCK + VOLUMEN -->
-  <div class="dashboard-console">
-    <aside class="radio-dock-strip" id="radioDockStrip" aria-label="Radio integrada" hidden>
-      <div class="rd-main">
-        <span class="radio-led" id="rdLed" aria-hidden="true"></span>
-        <span class="rd-badge">SQR-21</span>
-        <div class="rd-meta">
-          <span class="rd-track" id="rdTrack">SIN PISTA</span>
-          <span class="rd-sep">·</span>
-          <span class="rd-artist" id="rdArtist">EN RUTA</span>
+  <!-- RADIO GLOBAL ÚNICA BLAUPUNKT SQR-21 (SIEMPRE VISIBLE) -->
+  <aside class="blaupunkt-console" id="blaupunktConsole" aria-label="Radio integrada Blaupunkt SQR-21">
+    <div class="bp-shell">
+      <div class="bp-brand-col">
+        <div class="bp-brand-top">
+          <span class="radio-led" id="radioLed" aria-hidden="true"></span>
+          <span class="bp-brand-name">BLAUPUNKT · SQR-21</span>
         </div>
-        <span class="rd-time" id="rdTime">00:00 / 00:00</span>
-        <div class="rd-controls">
-          <button type="button" class="rd-btn" id="rdPrevBtn" aria-label="Pista anterior" title="Anterior">◄◄</button>
-          <button type="button" class="rd-btn rd-play" id="rdPlayBtn" aria-label="Reproducir o pausar">▶</button>
-          <button type="button" class="rd-btn" id="rdNextBtn" aria-label="Siguiente pista" title="Siguiente">►►</button>
-          <button type="button" class="rd-btn rd-stop" id="rdStopBtn" aria-label="Apagar radio" title="Apagar">■</button>
-        </div>
+        <div class="perf-grid bp-grill" aria-hidden="true"></div>
       </div>
-      <div class="rd-bar" id="rdBar" title="Haz clic para saltar a otro segundo">
-        <div class="rd-bar-fill" id="rdBarFill"></div>
-      </div>
-    </aside>
 
-    <div class="console-deck-row">
-      <nav class="bottom-dock" aria-label="Secciones principales">
-        <button class="dock-btn active" data-target="view-inicio" type="button">
-          <span class="dock-num">01</span>
-          <span class="dock-text">Inicio</span>
-        </button>
-        <button class="dock-btn" data-target="view-viaje" type="button">
-          <span class="dock-num">02</span>
-          <span class="dock-text">Viaje</span>
-        </button>
-        <button class="dock-btn" data-target="view-extras" type="button">
-          <span class="dock-num">03</span>
-          <span class="dock-text">Juegos &amp; Más</span>
-        </button>
-        <button class="dock-btn" data-target="view-regalo" type="button">
-          <span class="dock-num">04</span>
-          <span class="dock-text">Regalo</span>
-        </button>
-      </nav>
+      <div class="bp-lcd">
+        <img class="bp-cover" id="radioCover" src="" alt="" hidden>
+        <div class="bp-meta">
+          <div class="bp-track" id="radioTrack">BLAUPUNKT SQR-21 · EN ESPERA</div>
+          <div class="bp-artist" id="radioArtist">ELIGE UNA PISTA ARRIBA</div>
+        </div>
+        <canvas class="mp3-visualizer bp-visualizer" id="radioVisualizer" width="76" height="24" aria-hidden="true"></canvas>
+        <div class="bp-time-col">
+          <span class="bp-time" id="radioTime">00:00 / 00:00</span>
+          <span class="bp-next" id="radioNextHint">RADIO GLOBAL ACTIVA</span>
+        </div>
+      </div>
+
+      <div class="bp-controls">
+        <button type="button" class="bp-btn" id="radioPrevBtn" aria-label="Pista anterior" title="Anterior" disabled>◄◄</button>
+        <button type="button" class="bp-btn bp-play" id="radioPlayBtn" aria-label="Reproducir o pausar" disabled>▶</button>
+        <button type="button" class="bp-btn" id="radioNextBtn" aria-label="Siguiente pista" title="Siguiente" disabled>►►</button>
+        <button type="button" class="bp-btn bp-auto is-on" id="radioAutoBtn" aria-pressed="true" title="Avance automático">AUTO ON</button>
+        <button type="button" class="bp-btn bp-stop" id="radioStopBtn" aria-label="Apagar radio" title="Detener" disabled>■</button>
+      </div>
 
       <div class="console-volume">
         <label for="globalVolume">VOL</label>
@@ -302,7 +325,10 @@
         <span id="globalVolumePct">80%</span>
       </div>
     </div>
-  </div>
+    <div class="bp-progress-bar" id="radioBar" title="Haz clic para saltar a otro segundo">
+      <div class="bp-progress-fill" id="radioBarFill"></div>
+    </div>
+  </aside>
 
   <!-- MODAL MOTOR BÓXER 3D -->
   <div class="app-modal-backdrop" id="engineModal" role="dialog" aria-modal="true" aria-labelledby="engineModalTitle" hidden>
@@ -324,7 +350,7 @@
     </div>
   </div>
 
-  <!-- MODAL ROADBOOK DE RALLY (PAPEL HUESO) -->
+  <!-- MODAL ROADBOOK DE RALLY -->
   <div class="app-modal-backdrop" id="routeModal" role="dialog" aria-modal="true" aria-labelledby="routeModalTitle" hidden>
     <div class="app-modal-card roadbook-modal-card">
       <div class="roadbook-top-bar">

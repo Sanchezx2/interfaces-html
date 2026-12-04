@@ -1,4 +1,4 @@
-import { initNavigation, navigateToView } from "./navigation.js";
+import { initNavigation, navigateToChapter } from "./navigation.js";
 import { initOdometer } from "./odometer.js";
 import { initShowcase, navigateShowcaseSlide, isCinemaMode, exitCinemaMode } from "./showcase.js";
 import { initExtras, isLightboxOpen, closeLightbox } from "./extras.js";
@@ -18,7 +18,7 @@ initCarRadio();
 
 const startJourneyBtn = document.getElementById("startJourneyBtn");
 startJourneyBtn?.addEventListener("click", () => {
-  navigateToView("view-viaje");
+  navigateToChapter("cap-viaje");
 });
 
 const volumeSlider = document.getElementById("globalVolume");
@@ -72,9 +72,8 @@ document.addEventListener("keydown", (e) => {
   const isTyping = ["INPUT", "TEXTAREA", "SELECT"].includes(activeTag);
   const anyModalOpen = isLightboxOpen() || isEngineModalOpen() || isRouteModalOpen();
 
-  if (!anyModalOpen && !isTyping) {
-    const viajeActive = document.getElementById("view-viaje")?.classList.contains("active");
-    if (viajeActive && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
+  if (!anyModalOpen && !isTyping && isCinemaMode()) {
+    if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
       e.preventDefault();
       navigateShowcaseSlide(e.key === "ArrowLeft" ? -1 : 1);
       return;

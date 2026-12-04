@@ -1,4 +1,13 @@
-/* --- VISTA 01: INICIO RESTOMOD --- */
+/* --- CAPÍTULO 01: PORTADA · SALPICADERO 911 --- */
+.chapter-hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 96px 40px 104px;
+  overflow: hidden;
+}
+
 .bg-layer {
   position: absolute;
   inset: 0;
@@ -18,14 +27,14 @@
   background: linear-gradient(
     to bottom,
     rgba(18, 18, 17, 0.35) 0%,
-    rgba(18, 18, 17, 0.38) 42%,
+    rgba(18, 18, 17, 0.36) 44%,
     rgba(18, 18, 17, 0.96) 100%
   );
 }
 
 .telemetry-corner {
   position: absolute;
-  top: 72px;
+  top: 76px;
   z-index: 2;
   font-family: var(--font-mono);
   font-size: 10px;
@@ -38,11 +47,11 @@
 .telemetry-corner.is-tr { right: 40px; }
 
 .viaje-content-telemetry {
-  position: absolute;
-  bottom: 92px;
-  left: 40px;
-  right: 40px;
+  position: relative;
   z-index: 2;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
   display: grid;
   grid-template-columns: auto 1fr;
   align-items: end;
@@ -121,7 +130,6 @@
 }
 
 .odo-digit {
-  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -230,7 +238,6 @@
   font-weight: 600;
   letter-spacing: 1.4px;
   cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.12s ease;
 }
 
 .start-journey-btn:hover {

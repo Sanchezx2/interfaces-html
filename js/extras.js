@@ -1,12 +1,19 @@
-import { gamesToTryData, printedPhotosData, defaultBucketList } from "./data/extrasData.js";
+import {
+  gamesToTryData,
+  printedPhotosData,
+  rouletteCategoriesData,
+  paddockPassesData
+} from "./data/extrasData.js";
 import {
   playTrack,
   togglePlayPause,
   getCurrentAudioOwner,
-  subscribeAudioState
+  subscribeAudioState,
+  isAutoAdvanceEnabled
 } from "./audioPlayer.js";
+import { showToast } from "./toast.js";
 
-const BUCKET_STORAGE_KEY = "lucia_bucket_v1";
+const PADDOCK_STORAGE_KEY = "lucia_paddock_passes_v1";
 
 // --- LIGHTBOX COMPARTIDO ---
 let lightboxPhotos = [];
@@ -85,7 +92,7 @@ function initLightboxControls() {
   });
 }
 
-// --- JUEGOS PENDIENTES CON CARGA DIRECTA EN RADIO ---
+// --- AVENTURAS PENDIENTES CON CARGA DIRECTA EN RADIO GLOBAL ---
 function renderGamesToTry() {
   const container = document.getElementById("wishlistGamesList");
   if (!container) return;
@@ -176,6 +183,10 @@ function renderGamesToTry() {
     const startTrack = (idx) => {
       updateTrackMetadata(idx);
       const track = tracks[currentTrackIdx];
+      const nextIdx = (idx + 1) % tracks.length;
+      const prevIdx = (idx - 1 + tracks.length) % tracks.length;
+      const nextGame = gamesToTryData[(gIdx + 1) % gamesToTryData.length];
+
       playTrack({
         src: track.src,
         owner: ownerId,
@@ -183,11 +194,18 @@ function renderGamesToTry() {
           title: track.name,
           artist: game.title,
           album: track.album,
-          cover: game.player?.cover || game.img
+          cover: game.player?.cover || game.img,
+          nextLabel: tracks.length > 1 && idx + 1 < tracks.length
+            ? `NEXT → ${tracks[nextIdx].name}`
+            : `NEXT → ${nextGame.title}`
         },
-        onPrev: tracks.length > 1 ? () => startTrack((currentTrackIdx - 1 + tracks.length) % tracks.length) : null,
-        onNext: tracks.length > 1 ? () => startTrack((currentTrackIdx + 1) % tracks.length) : null,
+        onPrev: tracks.length > 1 ? () => startTrack(prevIdx) : null,
+        onNext: tracks.length > 1 ? () => startTrack(nextIdx) : null,
         onEnded: () => {
+          if (!isAutoAdvanceEnabled()) {
+            setRowPlayingUI(false);
+            return;
+          }
           if (currentTrackIdx + 1 < tracks.length) {
             startTrack(currentTrackIdx + 1);
           } else {
@@ -222,7 +240,7 @@ function renderGamesToTry() {
   });
 }
 
-// --- POLAROIDS IMPRESAS CON FILTROS ---
+// --- MURO EDITORIAL ASIMÉTRICO ---
 const POLAROID_FILTERS = [
   { id: "todas", label: "TODO" },
   { id: "conciertos", label: "CONCIERTOS" },
@@ -263,24 +281,28 @@ function renderPrintedPhotos() {
     });
   }
 
-  const filteredPhotos =
-    activePolaroidFilter === "todas"
-      ? printedPhotosData
-      : printedPhotosData.filter((p) => p.tag === activePolaroidFilter);
+  const isFiltered = activePolaroidFilter !== "todas";
+  grid.classList.toggle("is-filtered", isFiltered);
+
+  const filteredPhotos = isFiltered
+    ? printedPhotosData.filter((p) => p.tag === activePolaroidFilter)
+    : printedPhotosData;
 
   grid.innerHTML = filteredPhotos
     .map(
       (p, idx) => `
       <figure
-        class="polaroid-item reveal-item is-visible"
-        style="--rot: ${p.rot}"
+        class="polaroid-item is-${p.layout || "portrait"} reveal-item is-visible"
+        style="--rot: ${p.rot || "0deg"}; --aspect: ${p.aspect || "3 / 4"}; --photo-pos: ${p.pos || "center 20%"};"
         data-photo-index="${idx}"
         tabindex="0"
         role="button"
         aria-label="Ampliar foto: ${p.note}"
       >
         <div class="polaroid-frame-code">#${String(idx + 1).padStart(2, "0")} // 35MM</div>
-        <img src="${p.src}" alt="${p.note}" loading="lazy">
+        <div class="polaroid-img-wrap">
+          <img src="${p.src}" alt="${p.note}" loading="lazy">
+        </div>
         <figcaption class="polaroid-note">${p.note}</figcaption>
         <div class="polaroid-subnote">${p.subnote}</div>
       </figure>`
@@ -299,10 +321,200 @@ function renderPrintedPhotos() {
   });
 }
 
+// --- SELECTOR MECÁNICO DE PLANES (RULETA) ---
+function initPlanRoulette() {
+  const catsHost = document.getElementById("rouletteCats");
+  const spinBtn = document.getElementById("spinRouletteBtn");
+  const displayEl = document.getElementById("rouletteDisplay");
+  const gearBadgeEl = document.getElementById("rouletteGearBadge");
+  const titleEl = document.getElementById("rouletteResultTitle");
+  const noteEl = document.getElementById("rouletteResultNote");
+
+  if (!catsHost || !spinBtn || !titleEl || !noteEl) return;
+
+  const keys = Object.keys(rouletteCategoriesData);
+  let activeKey = keys[0];
+  let spinning = false;
+  let lastPickedIdx = -1;
+
+  const renderCats = () => {
+    catsHost.innerHTML = keys
+      .map(
+        (key) => `
+        <button
+          type="button"
+          class="gear-btn ${key === activeKey ? "active" : ""}"
+          data-roulette-cat="${key}"
+        >${rouletteCategoriesData[key].label}</button>`
+      )
+      .join("");
+
+    if (gearBadgeEl) {
+      gearBadgeEl.textContent = `MARCHA ${rouletteCategoriesData[activeKey].gear}`;
+    }
+
+    catsHost.querySelectorAll(".gear-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (spinning) return;
+        activeKey = btn.dataset.rouletteCat;
+        lastPickedIdx = -1;
+        renderCats();
+        titleEl.textContent = `Modo: ${rouletteCategoriesData[activeKey].label}`;
+        noteEl.textContent = "Pulsa la palanca para elegir propuesta al azar.";
+      });
+    });
+  };
+
+  spinBtn.addEventListener("click", () => {
+    if (spinning) return;
+    const pool = rouletteCategoriesData[activeKey]?.items || [];
+    if (!pool.length) return;
+
+    spinning = true;
+    spinBtn.disabled = true;
+    displayEl?.classList.add("is-spinning");
+
+    let targetIdx = Math.floor(Math.random() * pool.length);
+    if (pool.length > 1 && targetIdx === lastPickedIdx) {
+      targetIdx = (targetIdx + 1) % pool.length;
+    }
+    lastPickedIdx = targetIdx;
+
+    let step = 0;
+    const totalSteps = 12;
+
+    const runStep = () => {
+      const sample = step < totalSteps ? pool[step % pool.length] : pool[targetIdx];
+      titleEl.textContent = sample.title;
+      noteEl.textContent = step < totalSteps ? "GIRANDO SELECTOR..." : sample.note;
+
+      if (step < totalSteps) {
+        step += 1;
+        setTimeout(runStep, 45 + step * 10);
+      } else {
+        spinning = false;
+        spinBtn.disabled = false;
+        displayEl?.classList.remove("is-spinning");
+      }
+    };
+
+    runStep();
+  });
+
+  renderCats();
+}
+
+// --- PASES DE PADDOCK (VALES DE UN SOLO USO CON LOCALSTORAGE) ---
+function loadPassesState() {
+  try {
+    const raw = localStorage.getItem(PADDOCK_STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : {};
+    return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function savePassesState(map) {
+  try {
+    localStorage.setItem(PADDOCK_STORAGE_KEY, JSON.stringify(map));
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+function initPaddockPasses() {
+  const grid = document.getElementById("couponsGrid");
+  const secretResetBtn = document.getElementById("secretResetPassesBtn");
+  if (!grid) return;
+
+  let redeemedMap = loadPassesState();
+
+  const renderPasses = (justStampedId = null) => {
+    grid.innerHTML = paddockPassesData
+      .map((pass) => {
+        const redeemedDate = redeemedMap[pass.id];
+        const isRedeemed = Boolean(redeemedDate);
+        const stampClass = justStampedId === pass.id ? "just-stamped" : "";
+
+        return `
+          <article class="paddock-pass ${isRedeemed ? "is-redeemed" : ""} ${stampClass}">
+            <div class="pass-head">
+              <span class="pass-serial">${pass.id}</span>
+              ${
+                isRedeemed
+                  ? `<span class="pass-stamp">CANJEADO · ${redeemedDate}</span>`
+                  : `<span class="pass-status">1 USO · SIN CADUCIDAD</span>`
+              }
+            </div>
+            <h3>${pass.title}</h3>
+            <p class="pass-desc">${pass.desc}</p>
+            <div class="pass-stub">
+              <button
+                type="button"
+                class="pass-redeem-btn"
+                data-pass-id="${pass.id}"
+                ${isRedeemed ? "disabled" : ""}
+              >
+                ${isRedeemed ? `SELLADO EL ${redeemedDate}` : "CANJEAR PASE"}
+              </button>
+            </div>
+          </article>`;
+      })
+      .join("");
+
+    grid.querySelectorAll(".pass-redeem-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.passId;
+        if (redeemedMap[id]) return;
+
+        const now = new Date();
+        const dd = String(now.getDate()).padStart(2, "0");
+        const mm = String(now.getMonth() + 1).padStart(2, "0");
+        const yyyy = now.getFullYear();
+
+        redeemedMap[id] = `${dd}.${mm}.${yyyy}`;
+        savePassesState(redeemedMap);
+        renderPasses(id);
+        showToast(`Pase ${id} canjeado el ${redeemedMap[id]} ♥`);
+      });
+    });
+  };
+
+  // Botón discreto de doble pulsación en el pie para pruebas
+  if (secretResetBtn) {
+    let armedTimer = null;
+    let armed = false;
+    const defaultLabel = secretResetBtn.textContent;
+
+    secretResetBtn.addEventListener("click", () => {
+      if (!armed) {
+        armed = true;
+        secretResetBtn.textContent = "[PULSA OTRA VEZ PARA RESETEAR PASES]";
+        clearTimeout(armedTimer);
+        armedTimer = setTimeout(() => {
+          armed = false;
+          secretResetBtn.textContent = defaultLabel;
+        }, 4000);
+        return;
+      }
+
+      clearTimeout(armedTimer);
+      armed = false;
+      secretResetBtn.textContent = defaultLabel;
+      redeemedMap = {};
+      savePassesState(redeemedMap);
+      renderPasses();
+      showToast("Pases de paddock reiniciados.");
+    });
+  }
+
+  renderPasses();
+}
+
 // --- REVEAL SUAVE EN SCROLL ---
-function setupExtrasReveal() {
-  const viewExtras = document.getElementById("view-extras");
-  const revealEls = document.querySelectorAll("#view-extras .reveal-item");
+function setupScrollReveal() {
+  const revealEls = document.querySelectorAll(".reveal-item");
   if (!revealEls.length) return;
 
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -320,159 +532,17 @@ function setupExtrasReveal() {
         }
       });
     },
-    {
-      root: window.innerWidth > 1024 ? viewExtras : null,
-      threshold: 0.08
-    }
+    { threshold: 0.08 }
   );
 
   revealEls.forEach((el) => observer.observe(el));
 }
 
-// --- BUCKET LIST EN HOJA DE PAPEL ---
-function loadBucketState() {
-  try {
-    const raw = localStorage.getItem(BUCKET_STORAGE_KEY);
-    if (!raw) return defaultBucketList.map((item) => ({ ...item }));
-    const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed) || !parsed.length) {
-      return defaultBucketList.map((item) => ({ ...item }));
-    }
-    return parsed;
-  } catch {
-    return defaultBucketList.map((item) => ({ ...item }));
-  }
-}
-
-function saveBucketState(items) {
-  try {
-    localStorage.setItem(BUCKET_STORAGE_KEY, JSON.stringify(items));
-  } catch {
-    // Ignore storage errors
-  }
-}
-
-function initBucketList() {
-  const listEl = document.getElementById("personalBucketList");
-  const counterEl = document.getElementById("bucketCounter");
-  const toggleFormBtn = document.getElementById("toggleAddBucketBtn");
-  const addForm = document.getElementById("bucketAddForm");
-  const titleInput = document.getElementById("bucketTitleInput");
-  const noteInput = document.getElementById("bucketNoteInput");
-  const resetBtn = document.getElementById("resetBucketBtn");
-
-  if (!listEl) return;
-
-  let items = loadBucketState();
-
-  const renderBucket = (justCompletedIdx = -1) => {
-    const doneCount = items.filter((i) => i.done).length;
-    if (counterEl) {
-      counterEl.textContent = `${doneCount} / ${items.length} COMPLETADOS`;
-    }
-
-    listEl.innerHTML = items
-      .map(
-        (item, idx) => `
-        <li
-          class="bucket-row ${item.done ? "done" : ""} ${idx === justCompletedIdx ? "just-completed" : ""}"
-          data-bucket-index="${idx}"
-          role="checkbox"
-          aria-checked="${item.done ? "true" : "false"}"
-          tabindex="0"
-        >
-          <span class="bucket-box">${item.done ? "✓" : ""}</span>
-          <div class="bucket-text">
-            <strong>${escapeHtml(item.title)}</strong>
-            <span>${escapeHtml(item.subtitle || "")}</span>
-          </div>
-          ${
-            item.custom
-              ? `<button type="button" class="bucket-delete-btn" data-delete-index="${idx}" aria-label="Eliminar plan" title="Eliminar">✕</button>`
-              : ""
-          }
-        </li>`
-      )
-      .join("");
-
-    listEl.querySelectorAll(".bucket-row").forEach((row) => {
-      const idx = parseInt(row.dataset.bucketIndex, 10);
-      const toggleItem = () => {
-        const nowDone = !items[idx].done;
-        items[idx].done = nowDone;
-        saveBucketState(items);
-        renderBucket(nowDone ? idx : -1);
-      };
-      row.addEventListener("click", toggleItem);
-      row.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          toggleItem();
-        }
-      });
-    });
-
-    listEl.querySelectorAll(".bucket-delete-btn").forEach((delBtn) => {
-      delBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        const delIdx = parseInt(delBtn.dataset.deleteIndex, 10);
-        items.splice(delIdx, 1);
-        saveBucketState(items);
-        renderBucket();
-      });
-    });
-  };
-
-  toggleFormBtn?.addEventListener("click", () => {
-    if (!addForm) return;
-    addForm.hidden = !addForm.hidden;
-    if (!addForm.hidden) {
-      titleInput?.focus();
-    }
-  });
-
-  addForm?.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const title = titleInput?.value.trim();
-    const subtitle = noteInput?.value.trim();
-    if (!title) return;
-
-    items.push({
-      id: `custom-${Date.now()}`,
-      title,
-      subtitle: subtitle || "",
-      done: false,
-      custom: true
-    });
-    saveBucketState(items);
-    if (titleInput) titleInput.value = "";
-    if (noteInput) noteInput.value = "";
-    addForm.hidden = true;
-    renderBucket();
-  });
-
-  resetBtn?.addEventListener("click", () => {
-    items = defaultBucketList.map((item) => ({ ...item }));
-    saveBucketState(items);
-    renderBucket();
-  });
-
-  renderBucket();
-}
-
-function escapeHtml(str) {
-  return String(str)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-}
-
 export function initExtras() {
   renderGamesToTry();
   renderPrintedPhotos();
-  setupExtrasReveal();
-  initBucketList();
+  initPlanRoulette();
+  initPaddockPasses();
+  setupScrollReveal();
   initLightboxControls();
 }

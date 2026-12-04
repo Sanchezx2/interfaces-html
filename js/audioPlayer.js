@@ -18,11 +18,13 @@ audio.preload = "metadata";
 let masterVolume = loadSavedVolume();
 audio.volume = masterVolume;
 
+let autoAdvanceEnabled = true;
 let currentOwner = null;
 let currentCallbacks = null;
 let currentMeta = null;
 let currentOnPrev = null;
 let currentOnNext = null;
+let globalCanvas = null;
 let activeCanvas = null;
 
 const stateListeners = new Set();
@@ -35,6 +37,23 @@ let freqData = null;
 let visualizerRaf = null;
 let webAudioDisabled = false;
 
+export function isAutoAdvanceEnabled() {
+  return autoAdvanceEnabled;
+}
+
+export function setAutoAdvanceEnabled(val) {
+  autoAdvanceEnabled = Boolean(val);
+  notifyStateListeners();
+}
+
+export function registerGlobalVisualizer(canvasEl) {
+  globalCanvas = canvasEl || null;
+  if (!activeCanvas && globalCanvas) {
+    activeCanvas = globalCanvas;
+    drawIdleVisualizer(activeCanvas);
+  }
+}
+
 export function getAudioState() {
   const duration = Number.isFinite(audio.duration) ? audio.duration : 0;
   const currentTime = Number.isFinite(audio.currentTime) ? audio.currentTime : 0;
@@ -46,6 +65,8 @@ export function getAudioState() {
     currentTime,
     duration,
     pct,
+    autoAdvance: autoAdvanceEnabled,
+    nextLabel: currentMeta?.nextLabel || "",
     hasPrev: typeof currentOnPrev === "function",
     hasNext: typeof currentOnNext === "function"
   };
@@ -145,21 +166,22 @@ function stopVisualizerLoop() {
     cancelAnimationFrame(visualizerRaf);
     visualizerRaf = null;
   }
-  if (activeCanvas) {
-    drawIdleVisualizer(activeCanvas);
+  const target = activeCanvas || globalCanvas;
+  if (target) {
+    drawIdleVisualizer(target);
   }
 }
 
 function startVisualizerLoop() {
   stopVisualizerLoop();
-  if (!activeCanvas) return;
+  const canvas = activeCanvas || globalCanvas;
+  if (!canvas) return;
 
-  const canvas = activeCanvas;
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
 
   const renderFrame = () => {
-    if (audio.paused || activeCanvas !== canvas) {
+    if (audio.paused) {
       stopVisualizerLoop();
       return;
     }
@@ -258,7 +280,7 @@ export function stopAllAudio() {
   currentMeta = null;
   currentOnPrev = null;
   currentOnNext = null;
-  activeCanvas = null;
+  activeCanvas = globalCanvas;
   updateDocumentTitle(false);
   prevCallbacks?.onPlayState?.(false, "stopped");
   prevCallbacks?.onProgress?.(0, audio.duration || 0, 0);
@@ -311,7 +333,7 @@ export function playTrack({
   currentMeta = meta;
   currentOnPrev = onPrev;
   currentOnNext = onNext;
-  activeCanvas = onCanvas || null;
+  activeCanvas = onCanvas || globalCanvas || null;
   if (activeCanvas) {
     drawIdleVisualizer(activeCanvas);
   }

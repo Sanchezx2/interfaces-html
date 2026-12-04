@@ -1,36 +1,48 @@
-import { startShowcaseAutoplay, exitCinemaMode } from "./showcase.js";
-import { isAudioPlaying } from "./audioPlayer.js";
-import { syncCarRadioVisibility } from "./carRadio.js";
+import { exitCinemaMode } from "./showcase.js";
 
-export function navigateToView(targetId) {
-  const dockButtons = document.querySelectorAll(".dock-btn");
-  const views = document.querySelectorAll(".view");
+const CHAPTER_IDS = ["cap-inicio", "cap-viaje", "cap-archivo", "cap-taller", "cap-regalo"];
+
+export function navigateToChapter(sectionId) {
+  const target = document.getElementById(sectionId);
+  if (!target) return;
 
   exitCinemaMode();
+  target.scrollIntoView({ behavior: "smooth", block: "start" });
+}
 
-  dockButtons.forEach((b) => {
-    b.classList.toggle("active", b.dataset.target === targetId);
+function setActiveNavLink(activeId) {
+  document.querySelectorAll(".chapter-link").forEach((link) => {
+    link.classList.toggle("active", link.dataset.target === activeId);
   });
-
-  views.forEach((v) => v.classList.remove("active"));
-  const targetView = document.getElementById(targetId);
-  if (targetView) {
-    targetView.classList.add("active");
-    targetView.scrollTop = 0;
-  }
-
-  if (targetId === "view-viaje" && !isAudioPlaying()) {
-    startShowcaseAutoplay();
-  }
-
-  syncCarRadioVisibility(targetId);
 }
 
 export function initNavigation() {
-  const dockButtons = document.querySelectorAll(".dock-btn");
-  dockButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      navigateToView(btn.dataset.target);
+  const navLinks = document.querySelectorAll(".chapter-link");
+  navLinks.forEach((link) => {
+    link.addEventListener("click", () => {
+      const targetId = link.dataset.target;
+      setActiveNavLink(targetId);
+      navigateToChapter(targetId);
     });
   });
+
+  if (typeof IntersectionObserver !== "undefined") {
+    const sections = CHAPTER_IDS.map((id) => document.getElementById(id)).filter(Boolean);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible.length > 0) {
+          setActiveNavLink(visible[0].target.id);
+        }
+      },
+      {
+        rootMargin: "-25% 0px -45% 0px",
+        threshold: [0.05, 0.25, 0.5]
+      }
+    );
+
+    sections.forEach((sec) => observer.observe(sec));
+  }
 }

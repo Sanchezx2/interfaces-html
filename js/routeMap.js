@@ -52,7 +52,7 @@ function renderStageDetail(stage) {
   detailEl.innerHTML = `
     ${
       stage.img
-        ? `<img src="${stage.img}" alt="${stage.name}" class="roadbook-photo">`
+        ? `<img src="${stage.img}" alt="${stage.name}" class="roadbook-photo" style="--photo-pos: ${stage.pos || "center 18%"};">`
         : ""
     }
     <div class="roadbook-detail-head">
