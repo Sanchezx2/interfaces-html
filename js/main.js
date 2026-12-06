@@ -6,7 +6,6 @@ import { initWorkshop } from "./workshop.js";
 import { initChassisModal, isChassisModalOpen, closeChassisModal } from "./chassisModal.js";
 import { initCarRadio } from "./carRadio.js";
 import { getMasterVolume, setMasterVolume, togglePlayPause } from "./audioPlayer.js";
-import { showToast } from "./toast.js";
 
 initNavigation();
 initOdometer();
@@ -41,12 +40,6 @@ if (volumeSlider) {
     applyVolume(e.target.value);
   });
 }
-
-const downloadBtn = document.getElementById("downloadBtn");
-downloadBtn?.addEventListener("click", (e) => {
-  e.preventDefault();
-  showToast("En cuanto compile el reproductor en C++ en tu portátil, aquí tendrás el instalador listo ♥");
-});
 
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
